@@ -172,7 +172,7 @@ Singleton {
         },
         {
             "key": "end",
-            "title": I18n.t("Готово ♡", "That's it ♡"),
+            "title": I18n.t("Готово ✦", "That's it ✦"),
             "text": I18n.t("Пройти снова: ПКМ по Нимбу → «Как тут всё устроено», «тур» в поиске или Настройки → Учётная запись.", "Again: right-click the Halo → “How it all works”, “tour” in the search, or Settings → Account.")
         }
     ]

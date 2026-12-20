@@ -12,7 +12,7 @@ CatPage {
     heading: I18n.t("Шрифты", "Fonts")
     subtitle: I18n.t("Пиксельные шрифты для заголовков, текста и кода. Размеры подогнаны, чтобы буквы были чёткими.", "Pixel fonts for titles, text and code. Sizes are snapped so letters stay crisp.")
     Component.onCompleted: Fonts.refresh()
-    readonly property string sample: I18n.t("Привет, ангел ♡ 0123", "Hello, angel ♡ 0123")
+    readonly property string sample: I18n.t("Привет, ангел ✦ 0123", "Hello, angel ✦ 0123")
     CatGroup {
         name: "presets"
         title: I18n.t("Наборы шрифтов", "Font sets")
@@ -109,7 +109,7 @@ CatPage {
         }
         CatNote {
             dim: true
-            text: I18n.t("♡ — шрифт хорошо подходит для этой роли. Масштаб шрифтов — вверху этой страницы.", "♡ marks fonts that suit the role. The font scale is at the top of this page.")
+            text: I18n.t("✦ — шрифт хорошо подходит для этой роли. Масштаб шрифтов — вверху этой страницы.", "✦ marks fonts that suit the role. The font scale is at the top of this page.")
         }
     }
     CatGroup {

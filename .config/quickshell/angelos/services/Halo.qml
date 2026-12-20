@@ -25,8 +25,7 @@ Singleton {
             }
             if (Config.halo.redesignOnce)
                 return;
-            Config.halo.skin = "notch";
-            Config.halo.anim = "steps";
+            // Preserve the chosen shape and motion on first login.
             Config.halo.redesignOnce = true;
         }
     }
@@ -254,6 +253,7 @@ Singleton {
         id: chatOff
         onTriggered: root.chat = null
     }
+    signal previewArrival()
     property var flash: null
     // its card is open: it stays
     property bool flashHeld: false

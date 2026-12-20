@@ -354,7 +354,7 @@ CatPage {
         CatCustom {
             present: page.w.breaks && page.w.water
             label: I18n.t("Выпито сегодня", "Drunk today")
-            hint: Wellbeing.waterToday >= page.w.waterGoal ? I18n.t("норма есть ♡", "goal reached ♡") : I18n.t("ещё ", "") + (page.w.waterGoal - Wellbeing.waterToday) + I18n.t(" до нормы", " more to go")
+            hint: Wellbeing.waterToday >= page.w.waterGoal ? I18n.t("норма есть ✦", "goal reached ✦") : I18n.t("ещё ", "") + (page.w.waterGoal - Wellbeing.waterToday) + I18n.t(" до нормы", " more to go")
             CatBox {
                 Row {
                     width: parent.width

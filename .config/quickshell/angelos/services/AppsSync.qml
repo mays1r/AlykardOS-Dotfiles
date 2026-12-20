@@ -138,14 +138,14 @@ Singleton {
             suggest = [];
             packages = [];
             fish = false;
-            status = I18n.t("готово ♡", "done ♡");
+            status = I18n.t("готово ✦", "done ✦");
         } else {
             status = auth ? auth : I18n.t("не всё поставилось", "not everything installed");
         }
         // closed while it ran: say how it ended; a failure comes back to be seen
         if (!open && !Shell.dev) {
             if (allDone)
-                Quickshell.execDetached(["notify-send", "-a", "AlykardOS", "-i", "system-software-install", I18n.t("Программы поставлены ♡", "Apps installed ♡"), items.map(x => I18n.t(x.ru, x.en)).join(", ")]);
+                Quickshell.execDetached(["notify-send", "-a", "AlykardOS", "-i", "system-software-install", I18n.t("Программы поставлены ✦", "Apps installed ✦"), items.map(x => I18n.t(x.ru, x.en)).join(", ")]);
             else
                 open = true;
         }

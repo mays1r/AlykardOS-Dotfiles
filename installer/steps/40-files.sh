@@ -409,6 +409,7 @@ destination() {
       rel="${rel/-plain/}" ;;
     .config/quickshell/angelos/*)
       [[ "$DESKTOP_SHELL" != none ]] || return 0 ;;
+    .config/systemd/user/niri-game-mode.service) ;;
     .config/systemd/user/*)
       [[ "$ENABLE_SERVICES" == 1 ]] || return 0 ;;
     .config/voxtype/*)
@@ -457,6 +458,27 @@ install_configs() {
   done
 
   user_layer
+  # Only versions with release-only modifier binds can handle a bare Super safely.
+  local meta="$HOME_DIR/.config/niri/cfg/alykard-meta.kdl" probe
+  if [[ "$DESKTOP_SHELL" == angelos ]] && command -v niri >/dev/null; then
+    probe=$(mktemp)
+    cat > "$probe" <<'KDL'
+// Managed by AlykardOS
+binds {
+    Mod {
+        release { spawn-sh "alykard ipc call angelos metaRelease"; }
+    }
+}
+KDL
+    if [[ ! -L "$meta" ]] && { [[ ! -e "$meta" ]] || grep -Fxq '// Managed by AlykardOS' "$meta"; }; then
+      if niri validate -c "$probe" >/dev/null 2>&1; then
+        install -m 0644 "$probe" "$meta"
+      else
+        printf '%s\n' '// Managed by AlykardOS' > "$meta"
+      fi
+    fi
+    rm -f -- "$probe"
+  fi
   niri_merge_guard
 
   # The light variants also answer to the regular command names.

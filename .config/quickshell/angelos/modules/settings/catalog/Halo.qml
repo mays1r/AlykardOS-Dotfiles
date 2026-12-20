@@ -192,6 +192,29 @@ CatPage {
         title: I18n.t("Нимб", "Halo")
         icon: "sparkle"
         CatToggle {
+            label: I18n.t("Уведомления в Нимбе", "Notifications in Halo")
+            hint: I18n.t("Обычные уведомления появляются внутри острова.", "Show regular notifications inside the island.")
+            checked: Config.halo.notify
+            onToggled: c => Config.halo.notify = c
+        }
+        CatButton {
+            label: I18n.t("Движение Нимба", "Halo motion")
+            hint: Motion.eco ? I18n.t("Активна экономия энергии", "Eco mode is active") : Motion.gaming ? I18n.t("Активен игровой режим", "Game mode is active") : I18n.t("Включает полную анимацию интерфейса, уведомления и гибкую ширину.", "Enable full interface motion, notifications and adaptive width.")
+            icon: "refresh"
+            text: I18n.t("Вернуть анимации", "Restore motion")
+            onClicked: {
+                Config.halo.enabled = true;
+                Config.halo.notify = true;
+                Config.halo.fixedWidth = false;
+                Config.halo.anim = "spring";
+                Config.halo.bassGlow = true;
+                Motion.set("full");
+                Config.flush();
+                Motion.syncEffects();
+                Halo.previewArrival();
+            }
+        }
+        CatToggle {
             label: I18n.t("Включено", "Enabled")
             checked: Config.halo.enabled
             onToggled: c => Config.halo.enabled = c

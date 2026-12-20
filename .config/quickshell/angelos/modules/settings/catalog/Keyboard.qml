@@ -144,7 +144,7 @@ CatPage {
             CatBox {
                 PxField {
                     width: parent.width
-                    placeholder: I18n.t("поле для проверки — печатай тут ♡", "Type here to test ♡")
+                    placeholder: I18n.t("поле для проверки — печатай тут ✦", "Type here to test ✦")
                 }
             }
         }

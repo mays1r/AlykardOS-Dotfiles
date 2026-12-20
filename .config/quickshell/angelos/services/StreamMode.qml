@@ -125,7 +125,7 @@ Singleton {
         if (Config.stream.castHinted || !root.obsUp || Shell.setupLocked)
             return;
         Config.stream.castHinted = true;
-        const text = I18n.t("Пст… в OBS можно взять меня с края экрана на стрим: «Источник → Захват экрана (PipeWire)» → окно «%1». Сяду в уголок кадра ♡", "Psst… OBS can take me from the edge of your screen onto the stream: “Source → Screen Capture (PipeWire)” → the window “%1”. I'll sit in the corner of the frame ♡").arg(Niri.castTitle);
+        const text = I18n.t("Пст… в OBS можно взять меня с края экрана на стрим: «Источник → Захват экрана (PipeWire)» → окно «%1». Сяду в уголок кадра ✦", "Psst… OBS can take me from the edge of your screen onto the stream: “Source → Screen Capture (PipeWire)” → the window “%1”. I'll sit in the corner of the frame ✦").arg(Niri.castTitle);
         if (Angel.present && !Angel.demon)
             Angel.say(text, [], 14000);
         else

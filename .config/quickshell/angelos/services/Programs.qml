@@ -165,7 +165,7 @@ Singleton {
     function finished() {
         running = false;
         done = true;
-        status = auth ? auth : refused ? refused : failed.length ? I18n.t("не всё получилось — причина в строчках ниже", "not everything worked: the lines below say why") : I18n.t("готово ♡", "done ♡");
+        status = auth ? auth : refused ? refused : failed.length ? I18n.t("не всё получилось — причина в строчках ниже", "not everything worked: the lines below say why") : I18n.t("готово ✦", "done ✦");
         // what is there now, read again
         if (!Shell.dev) {
             refresh();

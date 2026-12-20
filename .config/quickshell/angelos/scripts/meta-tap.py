@@ -81,10 +81,12 @@ def main():
 
     selector = selectors.DefaultSelector()
     devices = {}
-    denied = False
+    denied = None
+    keyboards = set()
     last_scan = 0.0
 
     def drop(path):
+        keyboards.discard(path)
         device = devices.pop(path, None)
         if device is None:
             return
@@ -100,7 +102,6 @@ def main():
     def rescan():
         nonlocal denied
         seen = set()
-        blocked = 0
         for path in evdev.list_devices():
             seen.add(path)
             if path in devices:
@@ -108,23 +109,25 @@ def main():
             try:
                 device = evdev.InputDevice(path)
             except PermissionError:
-                blocked += 1
                 continue
             except OSError:
                 continue
             if not is_candidate(device):
                 device.close()
                 continue
+            if META.intersection(device.capabilities().get(ecodes.EV_KEY, [])):
+                keyboards.add(path)
             devices[path] = device
             selector.register(device, selectors.EVENT_READ)
         for path in list(devices):
             if path not in seen:
                 drop(path)
-        if blocked and not devices and not denied:
-            denied = True
-            say("noperm")
+        # evdev.list_devices can omit unreadable keyboards. A mouse alone
+        # must never claim the keyboard is available and suppress Niri's tap.
+        if denied != (not keyboards):
+            denied = not keyboards
+            say("noperm" if denied else "ready")
 
-    say("ready")
     while True:
         now = time.monotonic()
         if now - last_scan > 3:

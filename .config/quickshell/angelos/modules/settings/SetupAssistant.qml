@@ -200,7 +200,7 @@ Item {
                             height: body.height
                             z: 5
                             shown: root.attention === "answer" && body.height > 0 && !root.turning
-                            tag: I18n.t("сюда ♡", "here ♡")
+                            tag: I18n.t("сюда ✦", "here ✦")
                         }
                         Column {
                             id: col
@@ -377,7 +377,7 @@ Item {
                         width: nextButton.width
                         height: nextButton.height
                         shown: root.attention === "next" && !root.turning
-                        tag: I18n.t("дальше ♡", "next ♡")
+                        tag: I18n.t("дальше ✦", "next ✦")
                     }
                     Row {
                         id: buttons
@@ -720,7 +720,7 @@ Item {
             wrapMode: Text.Wrap
             kind: "title"
             font.bold: choice.checked
-            text: (choice.checked ? "♡ " : "") + choice.label
+            text: (choice.checked ? "✦ " : "") + choice.label
         }
         PxText {
             id: about
@@ -1119,7 +1119,7 @@ Item {
                 visible: parent.st === "access" || parent.st === "no-access" || parent.st === "fetching" || parent.st === "ready"
                 width: parent.width
                 wrapMode: Text.Wrap
-                text: !parent.gh ? "" : parent.st === "no-access" ? I18n.t("Вошли как ", "Logged in as ") + parent.gh.login + " ♡" : parent.st === "access" ? I18n.t("Вошли как ", "Logged in as ") + parent.gh.login + I18n.t(" — тебе открыты инструменты автора.", " — the author's tools are open to you.") : parent.st === "fetching" ? I18n.t("Скачиваю инструменты автора…", "Fetching the author's tools…") : I18n.t("Вошли как ", "Logged in as ") + parent.gh.login + " ♡ " + (Owner.enabled ? I18n.t("Админ-функции включены.", "The admin features are on.") : Owner.check === "denied" ? I18n.t("Инструменты автора на месте, но админ-прав на репозиторий у аккаунта нет.", "The author's tools are here, but this account has no admin rights on the repository.") : I18n.t("Инструменты автора на месте, проверяю админ-права…", "The author's tools are here, checking the admin rights…"))
+                text: !parent.gh ? "" : parent.st === "no-access" ? I18n.t("Вошли как ", "Logged in as ") + parent.gh.login + " ✦" : parent.st === "access" ? I18n.t("Вошли как ", "Logged in as ") + parent.gh.login + I18n.t(" — тебе открыты инструменты автора.", " — the author's tools are open to you.") : parent.st === "fetching" ? I18n.t("Скачиваю инструменты автора…", "Fetching the author's tools…") : I18n.t("Вошли как ", "Logged in as ") + parent.gh.login + " ✦ " + (Owner.enabled ? I18n.t("Админ-функции включены.", "The admin features are on.") : Owner.check === "denied" ? I18n.t("Инструменты автора на месте, но админ-прав на репозиторий у аккаунта нет.", "The author's tools are here, but this account has no admin rights on the repository.") : I18n.t("Инструменты автора на месте, проверяю админ-права…", "The author's tools are here, checking the admin rights…"))
             }
             PxButton {
                 visible: parent.st === "access"
@@ -2096,7 +2096,7 @@ Item {
                 wrapMode: Text.Wrap
                 kind: "tiny"
                 dim: true
-                text: !root.wizard || !root.wizard.appsChecked ? I18n.t("проверяю, что уже стоит…", "checking what you have…") : root.wizard.appsToInstall.length ? I18n.t("поставлю: ", "to install: ") + root.wizard.appsToInstall.length + I18n.t(" — после «Начать работу», прямо здесь, с полоской прогресса. Потом обновления доставят то, что автор добавит в отмеченные группы.", " — after “Start”, right here, with a progress bar. Later, updates bring what the author adds to the ticked groups.") : I18n.t("ставить нечего ♡", "nothing to install ♡")
+                text: !root.wizard || !root.wizard.appsChecked ? I18n.t("проверяю, что уже стоит…", "checking what you have…") : root.wizard.appsToInstall.length ? I18n.t("поставлю: ", "to install: ") + root.wizard.appsToInstall.length + I18n.t(" — после «Начать работу», прямо здесь, с полоской прогресса. Потом обновления доставят то, что автор добавит в отмеченные группы.", " — after “Start”, right here, with a progress bar. Later, updates bring what the author adds to the ticked groups.") : I18n.t("ставить нечего ✦", "nothing to install ✦")
             }
         }
     }

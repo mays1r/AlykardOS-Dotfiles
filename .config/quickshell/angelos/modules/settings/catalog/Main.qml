@@ -43,7 +43,7 @@ CatPage {
         },
         {
             "icon": "download",
-            "label": Updates.available ? I18n.t("Есть обновление ♡", "An update is here ♡") : I18n.t("Обновлено", "Up to date"),
+            "label": Updates.available ? I18n.t("Есть обновление ✦", "An update is here ✦") : I18n.t("Обновлено", "Up to date"),
             "page": "updates",
             "warn": Updates.available
         }

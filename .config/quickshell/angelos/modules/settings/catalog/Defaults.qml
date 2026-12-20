@@ -96,7 +96,7 @@ CatPage {
                     hint: modelData[1] ? "" : modelData[2]
                     CatBox {
                         PxText {
-                            text: modelData[1] ? I18n.t("готово ♡", "ready ♡") : I18n.t("нет", "no")
+                            text: modelData[1] ? I18n.t("готово ✦", "ready ✦") : I18n.t("нет", "no")
                             color: modelData[1] ? Theme.toneFor("ok", parent) : Theme.toneFor("textDim", parent)
                         }
                     }
@@ -206,7 +206,7 @@ CatPage {
                     hint: modelData[1] ? "" : modelData[2]
                     CatBox {
                         PxText {
-                            text: modelData[1] ? I18n.t("готово ♡", "ready ♡") : I18n.t("нет", "no")
+                            text: modelData[1] ? I18n.t("готово ✦", "ready ✦") : I18n.t("нет", "no")
                             color: modelData[1] ? Theme.toneFor("ok", parent) : Theme.toneFor("textDim", parent)
                         }
                     }

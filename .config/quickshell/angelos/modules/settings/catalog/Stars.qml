@@ -211,7 +211,7 @@ CatPage {
                                 PxText {
                                     width: parent.width
                                     horizontalAlignment: Text.AlignHCenter
-                                    text: sk.on ? I18n.t("надета ♡", "worn ♡") : sk.have ? I18n.t("надеть", "wear") : sk.modelData.rarity + "★"
+                                    text: sk.on ? I18n.t("надета ✦", "worn ✦") : sk.have ? I18n.t("надеть", "wear") : sk.modelData.rarity + "★"
                                     kind: "tiny"
                                     dim: !sk.on
                                 }

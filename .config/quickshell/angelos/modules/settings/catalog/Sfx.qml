@@ -212,7 +212,7 @@ CatPage {
                     "value": "y2k"
                 },
                 {
-                    "label": "Overdose ♡",
+                    "label": "Overdose ✦",
                     "value": "overdose"
                 },
                 {

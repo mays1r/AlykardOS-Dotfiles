@@ -165,7 +165,7 @@ CatPage {
                     id: thing
                     required property var modelData
                     readonly property bool open: Heaven.has(modelData.id)
-                    label: (open ? "♡ " : "") + I18n.t(modelData.ru, modelData.en)
+                    label: (open ? "✦ " : "") + I18n.t(modelData.ru, modelData.en)
                     hint: open ? I18n.t("открыто", "open") : Heaven.lockHint(modelData.id)
                     CatBox {
                         PxButton {

@@ -26,8 +26,8 @@ Singleton {
         },
         {
             "id": "angel",
-            "name": I18n.t("Ангелочек", "Angel"),
-            "hint": I18n.t("крылатое сердце с нимбом и таблеткой, все показания и сколько стоит сетап", "the winged heart with the halo and pill, every reading and what your gear cost")
+            "name": I18n.t("Багровый идол", "Crimson Idol"),
+            "hint": I18n.t("багровая реликвия с двумя глазами, все показания и сколько стоит сетап", "a crimson two-eyed relic, every reading and what your gear cost")
         },
         {
             "id": "helper",
@@ -91,7 +91,7 @@ Singleton {
         onExited: code => root.installed = code === 0
     }
     readonly property bool demon: Angel.demon
-    readonly property var palette: ({
+    readonly property var palette: emblem === "heart" ? {"#": "#641126", "o": "#ff7463", "r": "#be1636", "w": "#ffedd2"} : ({
             "#": Theme.hex(Theme.dark ? Theme.mix(Theme.accent, Theme.edge, 0.55) : Theme.edge),
             "o": Theme.hex(Theme.accent),
             "x": Theme.hex(demon && emblem === "star" ? Qt.color("#7a0a1e") : Theme.accent2),

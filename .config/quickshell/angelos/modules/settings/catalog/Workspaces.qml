@@ -11,7 +11,7 @@ import qs.modules.settings.kit
 
 CatPage {
     heading: I18n.t("Рабочие столы", "Workspaces")
-    subtitle: I18n.t("Анимации при переключении: сердечки на панели, переход между столами, NGO-попап и полоска сердечек.", "Switching animations: the hearts on the bar, the transition between desks, the popup and the heart strip.")
+    subtitle: I18n.t("Анимации при переключении: черепа на панели, переход между столами, NGO-попап и полоска черепов.", "Switching animations: the skulls on the bar, the transition between desks, the popup and the skull strip.")
     CatGroup {
         name: "desk-sprite-animation"
         id: heartsGroup
@@ -85,7 +85,7 @@ CatPage {
             hint: ({
                     "star": I18n.t("звезда-блёстка ✦: у активного стола мерцает", "A sparkle star ✦: twinkles on the active desk"),
                     "cd": I18n.t("радужный CD: у активного стола прокручивается", "A rainbow CD: spins on the active desk")
-                })[Config.workspaces.sprite] || I18n.t("пиксельное сердечко, как было", "The pixel heart, as before")
+                })[Config.workspaces.sprite] || I18n.t("пиксельный череп", "Pixel skull")
             CatBox {
                 Flow {
                     width: parent.width
@@ -94,7 +94,7 @@ CatPage {
                         model: [
                             {
                                 "id": "heart",
-                                "label": I18n.t("Сердечко", "Heart")
+                                "label": I18n.t("Череп", "Skull")
                             },
                             {
                                 "id": "star",
@@ -264,7 +264,7 @@ CatPage {
                                 width: parent.width - Theme.u * 8
                                 spacing: Theme.u
                                 PxText {
-                                    text: (hsCard.current ? "♡ " : "") + hsCard.modelData.label
+                                    text: (hsCard.current ? "✦ " : "") + hsCard.modelData.label
                                     font.bold: true
                                 }
                                 PxText {
@@ -323,7 +323,7 @@ CatPage {
                                 width: parent.width - Theme.u * 8
                                 spacing: Theme.u
                                 PxText {
-                                    text: (styleCard.current ? "♡ " : "") + styleCard.modelData.label
+                                    text: (styleCard.current ? "✦ " : "") + styleCard.modelData.label
                                     font.bold: true
                                 }
                                 PxText {
@@ -408,7 +408,7 @@ CatPage {
         icon: "sparkle"
         CatChoice {
             label: I18n.t("Показывать", "Show")
-            hint: I18n.t("«в панели» — имя мигает рядом с сердечками и не закрывает окна", "In the bar: the name flashes beside the hearts without covering windows")
+            hint: I18n.t("«в панели» — имя мигает рядом с черепами и не закрывает окна", "In the bar: the name flashes beside the skulls without covering windows")
             model: [
                 {
                     "label": I18n.t("В панели", "In the bar"),
@@ -444,8 +444,8 @@ CatPage {
             onToggled: c => Config.workspaces.phrases = c
         }
         CatToggle {
-            label: I18n.t("Полоска сердечек справа", "Heart strip on the right")
-            hint: I18n.t("Сердечки-столы у правого края при переключении.", "Heart workspaces at the right edge as you switch.")
+            label: I18n.t("Полоска черепов справа", "Heart strip on the right")
+            hint: I18n.t("Черепа-столы у правого края при переключении.", "Heart workspaces at the right edge as you switch.")
             checked: Config.workspaces.indicator
             onToggled: c => Config.workspaces.indicator = c
         }
@@ -478,7 +478,7 @@ CatPage {
                     id: r
                     required property var modelData
                     readonly property string key: modelData.output + ":" + modelData.idx
-                    label: modelData.output + " · #" + modelData.idx + (modelData.is_active ? "  ♡" : "")
+                    label: modelData.output + " · #" + modelData.idx + (modelData.is_active ? "  ✦" : "")
                     CatBox {
                         PxField {
                             width: Math.min(Theme.u * 110, parent.width)

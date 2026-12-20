@@ -950,7 +950,7 @@ Singleton {
             Achievements.note("phone.code", "riddle");
             return {
                 "kind": "info",
-                "text": tr(pick(S.riddleWin[root.who], "win")).replace("%n", piece ? piece.name : "♡"),
+                "text": tr(pick(S.riddleWin[root.who], "win")).replace("%n", piece ? piece.name : "✦"),
                 "sound": "sms"
             };
         }

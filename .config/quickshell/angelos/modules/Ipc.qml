@@ -63,6 +63,10 @@ IpcHandler {
         Shell.setupSkipRequested();
     }
     // Start menu on a screen (default: focused); what a Meta tap does
+    function metaRelease(): void {
+        if (!Shell.setupLocked && MetaTap.status !== "ready")
+            MetaTap.tap();
+    }
     function startMenu(screen: string): void {
         if (Shell.setupLocked)
             return;

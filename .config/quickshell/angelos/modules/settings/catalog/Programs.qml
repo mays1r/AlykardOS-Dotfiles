@@ -61,7 +61,7 @@ CatPage {
         }
         CatNote {
             present: !!extras.st && extras.st.groups.length === 0
-            text: I18n.t("Лишнего нет ♡", "Nothing extra ♡")
+            text: I18n.t("Лишнего нет ✦", "Nothing extra ✦")
         }
         CatCustom {
             wide: true

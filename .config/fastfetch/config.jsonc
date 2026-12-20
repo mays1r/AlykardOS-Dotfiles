@@ -113,7 +113,7 @@
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{#1;38;2;235;184;130}♡ донатов на сетап: {total}{#}' --lang ru --total --zero"
+      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{#1;38;2;235;184;130}✦ донатов на сетап: {total}{#}' --lang ru --total --zero"
     }
   ]
 }

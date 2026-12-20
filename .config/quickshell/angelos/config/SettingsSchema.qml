@@ -570,6 +570,8 @@ JsonAdapter {
     }
 
     property JsonObject network: JsonObject {
+        property bool retryWifi: true
+        property bool bluetoothOffAtLogin: true
         property bool showWifi: true        // bar/sidebar Wi-Fi indicator when a Wi-Fi adapter exists
         property bool showBluetooth: true
         property bool showWired: true       // bar: the wired connection's indicator (when there is a wired adapter)
@@ -826,7 +828,7 @@ JsonAdapter {
         property bool shotThumb: true       // a saved screenshot's picture in the pill for a few seconds: drag it out or onto the shelf
         property bool shelf: false          // drag-and-drop storage and notes, shown on request
         property bool coverTint: true       // the pill's outline and the dancing bars in the colour of the song's cover
-        property string anim: "steps"       // how the pill grows: steps (whole 8-bit jumps) | spring (a bounce)
+        property string anim: "spring"       // how the pill grows: steps (whole 8-bit jumps) | spring (a bounce)
         // the look (modules/halo HaloWindow `skin`): ears | notch | float | tamagotchi
         // (classic, win98, neon, lcd and ticker were dropped 16.10: Halo.skin falls back to notch)
         property string skin: "notch"
@@ -839,7 +841,7 @@ JsonAdapter {
         property string overFullscreen: "nothing" // over a full-screen game or film: nothing | timer (a timer's end only)
         property bool streamHide: false     // on a streamed screen: no file names, pictures or notification texts in it (off: the viewers see it all)
         property bool nightDim: true        // after sunset (the weather's city) the Halo dims a little and the cat sleeps sooner   // 16.10 redesign: an install moved once to the notch look and the steps
-        property bool fixedWidth: true      // the closed pill keeps one width whatever it shows (the text is cut to fit)
+        property bool fixedWidth: false      // the closed pill keeps one width whatever it shows (the text is cut to fit)
         property bool bassGlow: true        // the music's pill moves with the bass (services/Bass, shaders/halo_bass)
         property string bassStyle: "dither" // dither (a pixel band along the inner edge) | halo (an arc over the pill, a ring on a kick; the pill comes down 4 px)      // how the pill grows: spring (a bounce) | steps (in whole 8-bit jumps)
         // the quick buttons page, in this order (services/HaloButtons.catalog has them all)

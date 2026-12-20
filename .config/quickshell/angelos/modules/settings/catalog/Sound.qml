@@ -80,7 +80,7 @@ CatPage {
         }
         CatCustom {
             label: I18n.t("Сейчас", "Live level")
-            hint: I18n.t("скажи что-нибудь ♡ зелёный — норм, жёлтый — громко, красный — перегруз", "Say something ♡ green is fine, yellow is loud, red clips")
+            hint: I18n.t("скажи что-нибудь ✦ зелёный — норм, жёлтый — громко, красный — перегруз", "Say something ✦ green is fine, yellow is loud, red clips")
             CatBox {
                 Row {
                     width: parent.width

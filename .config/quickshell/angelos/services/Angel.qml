@@ -188,7 +188,7 @@ Singleton {
             return;
         // cooled towards the player (Story.angelStep, item 11): no more hearts from her
         if (!demon && Story.angelStep >= 2)
-            msg = String(msg).replace(/\s*♡/g, "");
+            msg = String(msg).replace(/\s*✦/g, "");
         text = msg;
         actions = !acts ? [] : Array.isArray(acts) ? acts : [acts];
         said(msg);
@@ -579,8 +579,8 @@ Singleton {
         {
             "re": /экранн|сколько.*(сижу|сидел|времен)|перерыв|напомина|попить|вод[уы]|глаз|screen time|break|remind|water/,
             "page": "wellbeing",
-            "ru": "Сколько ты за компьютером, лимит и мои напоминания про воду и перерывы — в «Благополучии» ♡",
-            "en": "How long you're at the computer, a limit, and my water and break reminders are in Wellbeing ♡"
+            "ru": "Сколько ты за компьютером, лимит и мои напоминания про воду и перерывы — в «Благополучии» ✦",
+            "en": "How long you're at the computer, a limit, and my water and break reminders are in Wellbeing ✦"
         }
     ]
     // whole questions first, then without the filler words, then word by word
@@ -988,13 +988,13 @@ Singleton {
                 return root.say(cool);
             // (drafts — the author's lines replace them)
             if (how === "limbo")
-                root.say(Story.render(I18n.t("Я тебя нашла. Ты так долго сидел{g:|а|(а)} в сером… Пойдём домой ♡", "I found you. You sat in the grey so long… Let's go home ♡")));
+                root.say(Story.render(I18n.t("Я тебя нашла. Ты так долго сидел{g:|а|(а)} в сером… Пойдём домой ✦", "I found you. You sat in the grey so long… Let's go home ✦")));
             else if (how === "pact")
                 root.say(Story.render(I18n.t("Я вернулась… Но ты что-то подписал{g:|а|(а)} там, внизу. Я вижу это на тебе.", "I'm back… But you signed something down there. I can see it on you.")));
             else if (how === "amnesty")
-                root.say(Story.render(I18n.t("Я вернулась! Пока тебя не было, внизу всё перестроили — теперь там девять кругов. Не падай больше, ладно? ♡", "I'm back! While you were away they rebuilt it all down there — nine circles now. Don't fall again, okay? ♡")));
+                root.say(Story.render(I18n.t("Я вернулась! Пока тебя не было, внизу всё перестроили — теперь там девять кругов. Не падай больше, ладно? ✦", "I'm back! While you were away they rebuilt it all down there — nine circles now. Don't fall again, okay? ✦")));
             else if (how === "stars")
-                root.say(Story.render(I18n.t("Ты прош{g:ёл|ла|ёл(ла)} через самое дно — и выш{g:ел|ла|ел(ла)} к звёздам. Я здесь ♡", "You went through the very bottom — and out to the stars. I'm here ♡")));
+                root.say(Story.render(I18n.t("Ты прош{g:ёл|ла|ёл(ла)} через самое дно — и выш{g:ел|ла|ел(ла)} к звёздам. Я здесь ✦", "You went through the very bottom — and out to the stars. I'm here ✦")));
             else if (root.streamer && !root._undone)
                 root.say(root.sline(Lines.stream.angelBack, "sback"));
             else
@@ -1609,7 +1609,7 @@ Singleton {
         function onSettingsOpenChanged() {
             if (Shell.settingsOpen && Config.ready && !Config.y2k.helperGreeted) {
                 Config.y2k.helperGreeted = true;
-                root.say(I18n.t("Привет! Я Ангелочек ♡ Тут всё настраивается — разделы слева, подробности за стрелками «›».", "Hi! I'm Angel ♡ Everything is set up here — the sections on the left, the details behind the “›” arrows."));
+                root.say(I18n.t("Привет! Я Ангелочек ✦ Тут всё настраивается — разделы слева, подробности за стрелками «›».", "Hi! I'm Angel ✦ Everything is set up here — the sections on the left, the details behind the “›” arrows."));
             } else if (Shell.settingsOpen)
                 pageTip.restart();
         }
@@ -1638,7 +1638,7 @@ Singleton {
         target: Notifs
         function onArrived(info) {
             if (Notifs.isScreenshot(info))
-                root.react(root.demon ? I18n.t("Щёлк. Компромат сохранён.", "Click. Blackmail material saved.") : I18n.t("Щёлк! Скриншот уже в буфере — вставляй куда хочешь ♡", "Click! The screenshot is on the clipboard ♡"), null, true);
+                root.react(root.demon ? I18n.t("Щёлк. Компромат сохранён.", "Click. Blackmail material saved.") : I18n.t("Щёлк! Скриншот уже в буфере — вставляй куда хочешь ✦", "Click! The screenshot is on the clipboard ✦"), null, true);
             else if (info.critical)
                 root.react(root.demon ? I18n.t("О, что-то горит. Люблю, когда горит.", "Oh, something's on fire. I love it when things burn.") : I18n.t("Ой… Что-то важное — посмотри уведомление!", "Oh… something important — check the notification!"));
         }

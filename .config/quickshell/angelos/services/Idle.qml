@@ -14,7 +14,7 @@ Singleton {
     property bool preview: false        // started by hand from Settings: any input exits
     readonly property var effects: ["decrypt", "rain", "beams", "wave", "typewriter", "hearts", "glitch"]
     readonly property string defaultArt: [
-        "                           ·  ˚ ♡ ˚  ·",
+        "                           ·  ˚ ✦ ˚  ·",
         " █████╗ ███╗   ██╗ ██████╗ ███████╗██╗      ██████╗ ███████╗",
         "██╔══██╗████╗  ██║██╔════╝ ██╔════╝██║     ██╔═══██╗██╔════╝",
         "███████║██╔██╗ ██║██║  ███╗█████╗  ██║     ██║   ██║███████╗",
@@ -22,7 +22,7 @@ Singleton {
         "██║  ██║██║ ╚████║╚██████╔╝███████╗███████╗╚██████╔╝███████║",
         "╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝ ╚═════╝ ╚══════╝",
         "",
-        "        ♡ ~ internet angel operating system ~ ♡"
+        "        ✦ ~ internet angel operating system ~ ✦"
     ].join("\n")
     readonly property string text: (Config.idle.text || "").replace(/\t/g, "    ").trim() !== "" ? Config.idle.text.replace(/\t/g, "    ") : defaultArt
 

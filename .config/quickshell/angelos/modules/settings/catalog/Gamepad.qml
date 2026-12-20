@@ -241,7 +241,7 @@ CatPage {
         }
         CatNote {
             present: !!page.pad
-            text: page.pad ? page.pad.name + "  ·  " + page.pad.vendor + ":" + page.pad.product + (page.batteries.length ? "  ·  ♥ " + page.batteries.map(b => b.capacity + "%").join(" / ") : "") : ""
+            text: page.pad ? page.pad.name + "  ·  " + page.pad.vendor + ":" + page.pad.product + (page.batteries.length ? "  ·  ◆ " + page.batteries.map(b => b.capacity + "%").join(" / ") : "") : ""
             dim: true
         }
         // ---- the pad ----
@@ -418,7 +418,7 @@ CatPage {
                             Pill {
                                 onInk: true
                                 width: Theme.u * 12
-                                label: "♥"
+                                label: "◆"
                                 on: page.pressed("BTN_MODE")
                             }
                             Pill {
@@ -459,7 +459,7 @@ CatPage {
                     PxButton {
                         compact: true
                         accent: true
-                        text: I18n.t("обе ♥", "both ♥")
+                        text: I18n.t("обе ◆", "both ◆")
                         onClicked: page.rumble(1, 1)
                     }
                 }

@@ -67,7 +67,7 @@ Singleton {
                     seen[fam] = true;
                     if (f.installed)
                         out.push({
-                            "label": fam + (f.roles.includes(role) ? " ♡" : "") + (f.cyrillic ? "" : I18n.t(" (латиница)", " (Latin only)")),
+                            "label": fam + (f.roles.includes(role) ? " ✦" : "") + (f.cyrillic ? "" : I18n.t(" (латиница)", " (Latin only)")),
                             "value": fam
                         });
                 }

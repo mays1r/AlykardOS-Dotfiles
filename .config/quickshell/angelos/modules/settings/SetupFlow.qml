@@ -46,7 +46,7 @@ Scope {
         {
             "id": "hello",
             "icon": "heart",
-            "title": I18n.t("Привет ♡", "Hello ♡"),
+            "title": I18n.t("Привет ✦", "Hello ✦"),
             "text": I18n.t("Несколько коротких вопросов — и можно работать. Всё, что выберешь, потом меняется в Настройках.", "A few short questions and you're ready. Everything you pick here can be changed in Settings later.")
         },
         {
@@ -126,7 +126,7 @@ Scope {
         {
             "id": "laptop",
             "icon": "battery",
-            "title": I18n.t("Это ноутбук ♡", "This is a laptop ♡"),
+            "title": I18n.t("Это ноутбук ✦", "This is a laptop ✦"),
             "text": I18n.t("Батарея — сердечки на панели. На батарее AlykardOS может стихать, чтобы её хватило надольше, а заряжать — бережно. Жесты тачпада и клавиши яркости уже работают.", "The battery shows as hearts on the bar. On battery AlykardOS can quiet down to make it last, and charge gently. The touchpad gestures and the brightness keys work already."),
             "blocks": ["battery/eco", "battery/charge-limit"],
             "attention": "next",
@@ -176,14 +176,14 @@ Scope {
         {
             "id": "ready",
             "icon": "check",
-            "title": I18n.t("Всё готово ♡", "You're ready ♡"),
+            "title": I18n.t("Всё готово ✦", "You're ready ✦"),
             "text": Config.setup.from === "mac" ? I18n.t("Самое нужное. Mod — это ⌘ Command (на обычной клавиатуре — клавиша Windows).", "The keys you'll need. Mod is ⌘ Command (the Windows key on a PC keyboard).") : I18n.t("Самое нужное. Mod — это клавиша Windows.", "The keys you'll need. Mod is the Windows key."),
             "attention": "next"
         },
         {
             "id": "install",
             "icon": "package",
-            "title": setupInstall.done ? (setupInstall.failed.length || setupInstall.auth ? I18n.t("Почти всё ♡", "Almost there ♡") : I18n.t("Программы стоят ♡", "The apps are in ♡")) : I18n.t("Ставлю программы…", "Installing the apps…"),
+            "title": setupInstall.done ? (setupInstall.failed.length || setupInstall.auth ? I18n.t("Почти всё ✦", "Almost there ✦") : I18n.t("Программы стоят ✦", "The apps are in ✦")) : I18n.t("Ставлю программы…", "Installing the apps…"),
             "text": setupInstall.done ? (setupInstall.auth ? I18n.t("Без пароля администратора программы не поставить. Попробуй ещё раз или пропусти — потом: Настройки → Обновления.", "The apps can't go in without the admin password. Try again or skip: later, Settings → Updates.") : setupInstall.failed.length ? I18n.t("Не все поставились — можно повторить, а можно идти дальше.", "Not all of them made it: try again, or go on.") : I18n.t("Всё на месте. Можно начинать.", "Everything is in place. Let's start.")) : I18n.t("Пароль спросят один раз. Рабочий стол откроется, когда всё встанет.", "The password is asked once. The desktop opens when everything is in."),
             "attention": setupInstall.done ? "next" : "",
             "when": setupInstall.active

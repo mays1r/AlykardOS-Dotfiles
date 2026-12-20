@@ -543,7 +543,7 @@ Singleton {
                 state = s;
                 go("side", q);
                 if (waitsFor("side") === "click")
-                    Angel.say(I18n.t("Эй… можно спросить? Нажми на меня ♡", "Hey… can I ask you something? Click me ♡"), null, 7000);
+                    Angel.say(I18n.t("Эй… можно спросить? Нажми на меня ✦", "Hey… can I ask you something? Click me ✦"), null, 7000);
             } else {
                 state = s;
             }

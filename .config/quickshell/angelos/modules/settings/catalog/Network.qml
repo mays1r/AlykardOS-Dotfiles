@@ -86,6 +86,12 @@ CatPage {
             text: I18n.t("Wi-Fi-адаптер не найден. Если он есть — возможно, нужен драйвер или он выключен кнопкой на ноутбуке.", "No Wi-Fi adapter found. If there is one, it may need a driver or be switched off by a laptop key.")
         }
         CatToggle {
+            label: I18n.t("Автоподключение при входе", "Reconnect at login")
+            hint: I18n.t("Повторить подключение к сохранённым сетям, если Wi-Fi включён.", "Retry saved automatic connections when Wi-Fi is on.")
+            checked: Config.network.retryWifi
+            onToggled: c => Config.network.retryWifi = c
+        }
+        CatToggle {
             present: Wifi.hasWifi
             label: I18n.t("Wi-Fi включён", "Wi-Fi on")
             hint: !Wifi.hardwareEnabled ? I18n.t("выключен кнопкой на ноутбуке", "Switched off by a laptop key") : ""
@@ -98,7 +104,7 @@ CatPage {
         }
         CatNote {
             present: Wifi.hasWifi && Wifi.enabled && Wifi.networks.length === 0
-            text: I18n.t("ищу сети… ♡", "Looking for networks… ♡")
+            text: I18n.t("ищу сети… ✦", "Looking for networks… ✦")
             dim: true
         }
         CatCustom {

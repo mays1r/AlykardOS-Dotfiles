@@ -45,7 +45,7 @@ CatPage {
             PxText {
                 kind: "tiny"
                 dim: true
-                text: (dev.d.pairing ? I18n.t("сопрягаю…", "pairing…") : dev.busy ? I18n.t("подключаюсь…", "connecting…") : dev.d.connected ? I18n.t("подключено", "connected") : dev.d.paired ? I18n.t("сопряжено", "paired") : dev.d.address) + (dev.d.batteryAvailable ? " · ♥ " + Math.round(dev.d.battery * 100) + "%" : "")
+                text: (dev.d.pairing ? I18n.t("сопрягаю…", "pairing…") : dev.busy ? I18n.t("подключаюсь…", "connecting…") : dev.d.connected ? I18n.t("подключено", "connected") : dev.d.paired ? I18n.t("сопряжено", "paired") : dev.d.address) + (dev.d.batteryAvailable ? " · ◆ " + Math.round(dev.d.battery * 100) + "%" : "")
             }
         }
         Row {
@@ -106,6 +106,12 @@ CatPage {
         title: Bt.adapter ? Bt.adapter.name || "Bluetooth" : "Bluetooth"
         icon: "bluetooth"
         present: Bt.available
+        CatToggle {
+            label: I18n.t("Выключать Bluetooth при входе", "Turn Bluetooth off at login")
+            hint: I18n.t("После входа его можно включить вручную.", "You can turn it on again manually.")
+            checked: Config.network.bluetoothOffAtLogin
+            onToggled: c => Config.network.bluetoothOffAtLogin = c
+        }
         CatToggle {
             label: I18n.t("Bluetooth включён", "Bluetooth on")
             hint: Bt.blocked ? I18n.t("выключен кнопкой на ноутбуке", "Switched off by a laptop key") : ""
@@ -207,7 +213,7 @@ CatPage {
         present: Bt.available && Bt.enabled && (Bt.discovering || Bt.nearby.length > 0)
         CatNote {
             present: Bt.nearby.length === 0
-            text: I18n.t("ищу… ♡", "Searching… ♡")
+            text: I18n.t("ищу… ✦", "Searching… ✦")
             dim: true
         }
         CatCustom {

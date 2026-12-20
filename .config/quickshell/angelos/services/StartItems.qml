@@ -52,7 +52,7 @@ Singleton {
             "run": () => Shell.openSettings("")
         },
         {
-            "label": Updates.available ? I18n.t("Обновление готово ♡", "Update available ♡") : I18n.t("Обновление", "Update"),
+            "label": Updates.available ? I18n.t("Обновление готово ✦", "Update available ✦") : I18n.t("Обновление", "Update"),
             "icon": "download",
             "run": () => Shell.openSettings("updates")
         },
@@ -150,7 +150,7 @@ Singleton {
             },
             "updates": {
                 "icon": "download",
-                "label": Updates.available ? I18n.t("Обновление готово ♡", "Update available ♡") : I18n.t("Обновление", "Update"),
+                "label": Updates.available ? I18n.t("Обновление готово ✦", "Update available ✦") : I18n.t("Обновление", "Update"),
                 "accent": Updates.available,
                 "run": () => Shell.openSettings("updates")
             },

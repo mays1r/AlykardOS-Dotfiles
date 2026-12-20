@@ -12,6 +12,13 @@ import qs.config
 Singleton {
     id: root
 
+    readonly property bool nativeRelease: nativeConfig.text().includes("metaRelease")
+    FileView {
+        id: nativeConfig
+        path: Quickshell.env("HOME") + "/.config/niri/cfg/alykard-meta.kdl"
+        watchChanges: true
+        onFileChanged: reload()
+    }
     property string status: "off"      // off | starting | ready | noperm | noevdev | error
     // a dev instance next to the live one would open a second menu on every tap
     readonly property bool wanted: Config.ready && (Theme.desktop10 || Config.bar.metaTap || Config.bar.keySheetHold) && (!Shell.dev || Quickshell.env("ANGELOS_DEV_TAP") === "1")

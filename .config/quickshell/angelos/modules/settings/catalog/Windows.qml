@@ -133,7 +133,7 @@ CatPage {
                                 width: parent.width - Theme.u * 8
                                 spacing: Theme.u
                                 PxText {
-                                    text: (atCard.current ? "♡ " : "") + atCard.modelData.label
+                                    text: (atCard.current ? "✦ " : "") + atCard.modelData.label
                                     font.bold: true
                                 }
                                 PxText {
@@ -1089,7 +1089,7 @@ CatPage {
                                     visible: browserRow.chromium && !browserRow.asking
                                     compact: true
                                     icon: "document"
-                                    text: browserRow.copied ? I18n.t("Скопировано ♡", "Copied ♡") : I18n.t("Копировать путь", "Copy path")
+                                    text: browserRow.copied ? I18n.t("Скопировано ✦", "Copied ✦") : I18n.t("Копировать путь", "Copy path")
                                     onClicked: {
                                         Quickshell.execDetached(["wl-copy", browserRow.b.theme || ""]);
                                         browserRow.copied = true;
@@ -1179,7 +1179,7 @@ CatPage {
                         compact: true
                         accent: !telegramStatus.info.asked
                         icon: "sparkle"
-                        text: telegramRow.copied ? I18n.t("Путь скопирован ♡", "Path copied ♡") : I18n.t("Скопировать путь темы", "Copy the theme's path")
+                        text: telegramRow.copied ? I18n.t("Путь скопирован ✦", "Path copied ✦") : I18n.t("Скопировать путь темы", "Copy the theme's path")
                         onClicked: {
                             telegramApply.running = true;
                             telegramRow.copied = true;
@@ -1228,7 +1228,7 @@ CatPage {
                         compact: true
                         accent: !steamStatus.info.active
                         icon: "sparkle"
-                        text: steamStatus.info.active ? I18n.t("Активна ♡", "Active ♡") : steamRow.said || I18n.t("Сделать активной", "Make it active")
+                        text: steamStatus.info.active ? I18n.t("Активна ✦", "Active ✦") : steamRow.said || I18n.t("Сделать активной", "Make it active")
                         onClicked: if (!steamStatus.info.active)
                             steamApply.running = true
                     }
@@ -1287,7 +1287,7 @@ CatPage {
                         visible: discordRow.info.vencord === true
                         accent: !discordRow.info.active
                         icon: "sparkle"
-                        text: discordRow.info.active ? I18n.t("Активна ♡", "Active ♡") : discordRow.said || I18n.t("Сделать активной", "Make it active")
+                        text: discordRow.info.active ? I18n.t("Активна ✦", "Active ✦") : discordRow.said || I18n.t("Сделать активной", "Make it active")
                         onClicked: if (!discordRow.info.active)
                             discordApply.running = true
                     }

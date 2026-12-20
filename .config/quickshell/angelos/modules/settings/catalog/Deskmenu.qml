@@ -389,7 +389,7 @@ CatPage {
                                 anchors.bottomMargin: Theme.u * 3
                                 kind: "tiny"
                                 font.bold: styleCard.checked
-                                text: (styleCard.checked ? "♡ " : "") + DeskMenu.styleLabel(styleCard.modelData)
+                                text: (styleCard.checked ? "✦ " : "") + DeskMenu.styleLabel(styleCard.modelData)
                             }
                         }
                     }

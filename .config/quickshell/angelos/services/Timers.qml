@@ -181,7 +181,7 @@ Singleton {
                 restTip = Wellbeing.restTip();
             body = (restTip ? restTip.text + "\n" : "") + (it.label ? it.label + " · " : "") + I18n.t("остановить: кнопка «Помодоро» в Нимбе", "to stop: the Pomodoro button in the Halo") + late;
         } else {
-            head = I18n.t("Время вышло ♡", "Time's up ♡");
+            head = I18n.t("Время вышло ✦", "Time's up ✦");
             body = I18n.t("Таймер ", "Timer ") + human(it.total) + (it.label ? " — " + it.label : "") + late;
         }
         // Do not disturb (a stream turns it on) hides the card: the harp still rings, as asked

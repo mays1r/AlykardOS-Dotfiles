@@ -392,7 +392,7 @@ Singleton {
         id: applier
         stderr: StdioCollector {
             onStreamFinished: {
-                root.log = text ? text : root.reverting ? I18n.t("вернула как было ♡", "Put back as it was ♡") : I18n.t("применено ♡ (до перезапуска niri — сохрани, чтобы запомнить)", "Applied ♡ Save to config to keep changes after restarting niri.");
+                root.log = text ? text : root.reverting ? I18n.t("вернула как было ✦", "Put back as it was ✦") : I18n.t("применено ✦ (до перезапуска niri — сохрани, чтобы запомнить)", "Applied ✦ Save to config to keep changes after restarting niri.");
                 root.reverting = false;
             }
         }
@@ -432,7 +432,7 @@ Singleton {
                     if (r.error)
                         root.log = I18n.t("не сохранено: ", "Not saved: ") + r.error;
                     else
-                        root.log = [I18n.t("сохранено ♡ переживёт перезагрузку. Бэкап: ", "Saved ♡ it survives a reboot. Backup: ") + r.backup].concat(r.notes.map(root.noteText).filter(s => s)).join("\n");
+                        root.log = [I18n.t("сохранено ✦ переживёт перезагрузку. Бэкап: ", "Saved ✦ it survives a reboot. Backup: ") + r.backup].concat(r.notes.map(root.noteText).filter(s => s)).join("\n");
                 } catch (e) {
                     root.log = text.trim();
                 }

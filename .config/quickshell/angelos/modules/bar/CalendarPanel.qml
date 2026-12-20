@@ -153,7 +153,7 @@ BarPopup {
                     spacing: Theme.u * 2
                     PxText {
                         visible: Notifs.history.length === 0
-                        text: I18n.t("  никто не пишет… ♡", "  No activity… ♡")
+                        text: I18n.t("  никто не пишет… ✦", "  No activity… ✦")
                         dim: true
                         height: Theme.u * 20
                     }

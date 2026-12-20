@@ -127,7 +127,7 @@ Singleton {
     function alert(name) {
         const left = duration(secondsLeft);
         const what = name === "critical" ? I18n.t("Батарея почти пуста", "Battery almost empty") : name === "veryLow" ? I18n.t("Батарея садится", "Battery very low") : I18n.t("Батарея разряжается", "Battery low");
-        const body = I18n.t("Осталось " + percent + " %", percent + "% left") + (left ? I18n.t(", примерно " + left, ", about " + left) : "") + I18n.t(". Подключи зарядку ♡", ". Plug in the charger ♡");
+        const body = I18n.t("Осталось " + percent + " %", percent + "% left") + (left ? I18n.t(", примерно " + left, ", about " + left) : "") + I18n.t(". Подключи зарядку ✦", ". Plug in the charger ✦");
         notify.exec(["notify-send", "-a", "AlykardOS", "-u", name === "low" ? "normal" : "critical", "-h", "string:x-angelos-sound:" + (name === "low" ? "notify" : "error"), "-i", iconDir + (name === "low" ? "battery-low.svg" : "battery-empty.svg"), what, body]);
     }
     Process {

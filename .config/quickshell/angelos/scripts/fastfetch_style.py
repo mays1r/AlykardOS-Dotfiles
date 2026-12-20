@@ -190,14 +190,14 @@ def logo_text(art, width, captions):
     return "\n".join(out) + "\n", w, len(out), (w - width) // 2
 
 
-def hearts(colours, glyph="♥"):
+def hearts(colours, glyph="◆"):
     return " ".join("{#%s}%s" % (sgr(c), glyph) for c in colours) + "{#}"
 
 
 # ---- what moves (scripts/fastfetch_anim.py plays it): per picture, in its art pixels ----
 
 # the Start emblems' wings (x0, x1, y0, y1): they flap
-EMBLEM_WINGS = {"heart": [[0, 4, 4, 9], [14, 18, 4, 9]]}
+EMBLEM_WINGS = {}
 
 
 def halo_of(rows, key):
@@ -225,9 +225,8 @@ def motion(kind, rows, colors, hell, emblem=""):
     spark = [colors.get("accent2", "#c9b6ff"), "#ffffff"]
     if kind == "girl":
         return {"sparkles": 2, "spark": spark, "pulse": ["l"]}
-    if kind == "heart":
-        return {"glint": True, "sparkles": 2, "spark": spark, "flap": [[0, 10, 5, 15], [29, 39, 5, 15]],
-                "halo": [12, 27, 0, 2], "twinkle": ["b"], "pulse": ["e"]}
+    if kind == "heart" or emblem == "heart":
+        return {"pulse": ["r", "o"], "twinkle": ["w"]}
     fx = {"glint": True, "sparkles": 2, "spark": spark}
     halo = halo_of(rows, "y")
     if halo:
@@ -325,7 +324,7 @@ def paper_picture(style, emblem_rows, emblem_pal, colors, hell, lang, text_rows,
         for a in art:
             lines.append(bg + " " * left + a + bg + " " * (PAPER - w - left) + "\x1b[0m")
     heads = {
-        "receipt": ("♡ " + tr(lang, "МАГАЗИН ALYKARDOS", "ALYKARDOS STORE") + " ♡", "⛧ " + tr(lang, "ДОГОВОР", "CONTRACT") + " ⛧"),
+        "receipt": ("✦ " + tr(lang, "МАГАЗИН ALYKARDOS", "ALYKARDOS STORE") + " ✦", "⛧ " + tr(lang, "ДОГОВОР", "CONTRACT") + " ⛧"),
         "scroll": ("✦ " + tr(lang, "СВИТОК ГЕРОЯ", "THE HERO'S SCROLL") + " ✦", "⛧ " + tr(lang, "СВИТОК ГРЕШНИКА", "THE SINNER'S SCROLL") + " ⛧"),
         "bios": ("AlykardOS BIOS v2004", "⛧ AlykardOS BIOS v2004 ⛧"),
     }
@@ -508,7 +507,7 @@ def modules(style, colors, hell):
         return [{"type": "command", "key": " ", "text": gear(fmt, nth=i, lang=lang)} for i in range(SLOTS)]
 
     if style == "mini":
-        head = "{#%s}%s AlykardOS{#} {#%s}·{#} {user-name}@{host-name}" % (sgr(accent, True), "⛧" if hell else "♡", sgr(dim))
+        head = "{#%s}%s AlykardOS{#} {#%s}·{#} {user-name}@{host-name}" % (sgr(accent, True), "⛧" if hell else "✦", sgr(dim))
         return [{"type": "title", "format": head}] + circle + [
             {"type": "os", "key": "os", "format": "{pretty-name}"},
             {"type": "uptime", "key": "up", "format": UPTIME},
@@ -523,7 +522,7 @@ def modules(style, colors, hell):
     if style == "window":
         bar = "─" * 15
         name = str(colors.get("windowTitle") or (hell or {}).get("windowTitle") or "AlykardOS.exe")
-        top = "{#%s}╭─{#} {#%s}%s %s{#} {#%s}%s ─ □ ✕{#}" % (sgr(accent), sgr(title, True), "⛧" if hell else "♡", name, sgr(accent), bar)
+        top = "{#%s}╭─{#} {#%s}%s %s{#} {#%s}%s ─ □ ✕{#}" % (sgr(accent), sgr(title, True), "⛧" if hell else "✦", name, sgr(accent), bar)
         side = "│ "
         mods = [{"type": "custom", "format": top},
                 {"type": "title", "format": "{#%s}│{#} {#%s}{user-name}{#}@{host-name}" % (sgr(accent), sgr(title, True))}]
@@ -572,7 +571,7 @@ def modules(style, colors, hell):
         hello = tr(lang, "привет, ", "hi, ") if not hell else tr(lang, "ну здравствуй, ", "well hello, ")
         rest = tr(lang, "вот что у нас тут:", "here's what we've got:") if not hell else tr(lang, "посмотрим, что у тебя:", "let's see what you've got:")
         mods = ["break",
-                {"type": "title", "format": "{#%s}◀ %s{user-name}! %s{#}" % (sgr(accent, True), hello, "⛧" if hell else "♡")},
+                {"type": "title", "format": "{#%s}◀ %s{user-name}! %s{#}" % (sgr(accent, True), hello, "⛧" if hell else "✦")},
                 # on a line of its own: with a long name or the demon's hello the line ran past 80 columns (#63)
                 {"type": "custom", "format": "{#%s}  %s{#}" % (sgr(dim), rest)},
                 {"type": "custom", "format": "{#%s}%s{#}" % (sgr(dim), "┄" * 34)}] + circle + [
@@ -610,7 +609,7 @@ def modules(style, colors, hell):
         mods.append({"type": "custom", "format": "{#%s}── %s %s{#}" % (sgr(dim), tr(lang, "суперчаты", "superchats"), "─" * 18)})
         mods += [{"type": "command", "key": " ", "text": gear("{tier} {price} {#} {name}", nth=i, lang=lang)} for i in range(SLOTS)]
         mods.append({"type": "command", "key": " ",
-                     "text": gear("{#%s}%s %s: {total}{#}" % (sgr(gold, True), "⛧" if hell else "♡", tr(lang, "донатов на сетап", "donated to the setup")),
+                     "text": gear("{#%s}%s %s: {total}{#}" % (sgr(gold, True), "⛧" if hell else "✦", tr(lang, "донатов на сетап", "donated to the setup")),
                                   total=True, zero=True, lang=lang)})
         return mods
 
@@ -643,7 +642,7 @@ def modules(style, colors, hell):
             mods.append({"type": "custom", "format": on + tr(lang, "подпись: ________ (кровью)", "signed: ________ (in blood)")})
         else:
             mods.append({"type": "custom", "format": on + centred("▌▍█▏▌▋▍▏█▌▎▍▋▌▏█▍▌▎▋▌█▍▏▋▌", W)})
-            mods.append({"type": "custom", "format": on + centred(tr(lang, "СПАСИБО ЗА ПОКУПКУ ♡", "THANK YOU FOR SHOPPING ♡"), W)})
+            mods.append({"type": "custom", "format": on + centred(tr(lang, "СПАСИБО ЗА ПОКУПКУ ✦", "THANK YOU FOR SHOPPING ✦"), W)})
         return mods
 
     if style == "passport":
@@ -748,7 +747,7 @@ def config(style, colors, logo, hell=None):
         cfg["logo"] = {"type": "file-raw", "source": str(path), "width": w, "height": h, "padding": pad}
     else:
         cfg["logo"] = {"type": "none"}
-    sep = {"angel": " ⛧ " if hell else " ♡ ", "stream": ": "}.get(style, "  ")
+    sep = {"angel": " ⛧ " if hell else " ✦ ", "stream": ": "}.get(style, "  ")
     # sizes with one decimal: "755.0 GiB / 927.5 GiB" (#63)
     disp = {"separator": sep, "color": {"keys": sgr(accent), "title": sgr(title), "separator": sgr(dim)}, "size": {"ndigits": 1}}
     if keyw:

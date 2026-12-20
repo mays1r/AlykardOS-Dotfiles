@@ -155,7 +155,7 @@ CatPage {
         }
         CatNote {
             present: !!PluginStudio.session.updated
-            text: I18n.t("Плагин обновлён и перезагружен ♡ Можно дорабатывать дальше.", "Plugin updated and reloaded ♡ You can keep improving it.")
+            text: I18n.t("Плагин обновлён и перезагружен ✦ Можно дорабатывать дальше.", "Plugin updated and reloaded ✦ You can keep improving it.")
         }
         CatCustom {
             wide: true
@@ -254,7 +254,7 @@ CatPage {
                     spacing: Theme.u * 4
                     PxText {
                         readonly property var p: PluginStudio.providers.find(x => x.value === Config.developer.provider)
-                        text: (p ? p.label : Config.developer.provider) + " · " + (PluginStudio.model || I18n.t("модель по умолчанию", "default model")) + (PluginStudio.effort ? " · " + PluginStudio.effort : "") + " · " + (PluginStudio.isCli ? (!PluginStudio.cliState.installed ? I18n.t("CLI не установлен", "CLI not installed") : PluginStudio.cliState.loggedIn ? I18n.t("вход выполнен ♡", "signed in ♡") : I18n.t("нужно войти", "sign-in needed")) : (PluginStudio.hasKey ? I18n.t("ключ сохранён", "key saved") : I18n.t("нужен API-ключ", "API key needed")))
+                        text: (p ? p.label : Config.developer.provider) + " · " + (PluginStudio.model || I18n.t("модель по умолчанию", "default model")) + (PluginStudio.effort ? " · " + PluginStudio.effort : "") + " · " + (PluginStudio.isCli ? (!PluginStudio.cliState.installed ? I18n.t("CLI не установлен", "CLI not installed") : PluginStudio.cliState.loggedIn ? I18n.t("вход выполнен ✦", "signed in ✦") : I18n.t("нужно войти", "sign-in needed")) : (PluginStudio.hasKey ? I18n.t("ключ сохранён", "key saved") : I18n.t("нужен API-ключ", "API key needed")))
                         wrapMode: Text.Wrap
                         width: Math.min(implicitWidth, parent.width)
                     }
@@ -314,7 +314,7 @@ CatPage {
                                     PxText {
                                         width: parent.width
                                         elide: Text.ElideRight
-                                        text: (mcard.current ? "♡ " : "") + (mcard.modelData.id === "" ? I18n.t("По умолчанию", "Default") : mcard.modelData.label)
+                                        text: (mcard.current ? "✦ " : "") + (mcard.modelData.id === "" ? I18n.t("По умолчанию", "Default") : mcard.modelData.label)
                                         font.bold: true
                                     }
                                     PxText {
@@ -324,7 +324,7 @@ CatPage {
                                         dim: true
                                         text: mcard.modelData.id === "" ? mcard.modelData.label : ({
                                                 "fast": I18n.t("быстрая, для простых плагинов", "fast, for simple plugins"),
-                                                "balanced": I18n.t("баланс скорости и качества ♡", "speed and quality ♡"),
+                                                "balanced": I18n.t("баланс скорости и качества ✦", "speed and quality ✦"),
                                                 "smart": I18n.t("умнее, для сложной логики", "smarter, for complex logic"),
                                                 "deep": I18n.t("самая мощная, дольше и дороже", "the strongest, slower and pricier")
                                             })[mcard.modelData.speed] || mcard.modelData.id
@@ -393,7 +393,7 @@ CatPage {
                             width: parent.width
                             wrapMode: Text.Wrap
                             color: PluginStudio.hasKey ? Theme.toneFor("ok", parent) : Theme.toneFor("textDim", parent)
-                            text: !PluginStudio.cliState.installed ? (Config.developer.provider === "codex-cli" ? I18n.t("Codex CLI не найден. Установи: sudo pacman -S openai-codex (или npm i -g @openai/codex).", "Codex CLI not found. Install it: sudo pacman -S openai-codex (or npm i -g @openai/codex).") : I18n.t("Claude Code не найден. Установи его: https://claude.com/claude-code", "Claude Code not found. Install it from https://claude.com/claude-code")) : PluginStudio.cliState.loggedIn ? I18n.t("Вход выполнен", "Signed in") + (PluginStudio.cliState.method ? " (" + PluginStudio.cliState.method + ")" : "") + " ♡" : I18n.t("Не выполнен вход.", "Not signed in.")
+                            text: !PluginStudio.cliState.installed ? (Config.developer.provider === "codex-cli" ? I18n.t("Codex CLI не найден. Установи: sudo pacman -S openai-codex (или npm i -g @openai/codex).", "Codex CLI not found. Install it: sudo pacman -S openai-codex (or npm i -g @openai/codex).") : I18n.t("Claude Code не найден. Установи его: https://claude.com/claude-code", "Claude Code not found. Install it from https://claude.com/claude-code")) : PluginStudio.cliState.loggedIn ? I18n.t("Вход выполнен", "Signed in") + (PluginStudio.cliState.method ? " (" + PluginStudio.cliState.method + ")" : "") + " ✦" : I18n.t("Не выполнен вход.", "Not signed in.")
                         }
                         Flow {
                             width: parent.width
@@ -969,7 +969,7 @@ CatPage {
     CatGroup {
         name: "plugin-installed"
         id: installedGroup
-        title: I18n.t("Плагин установлен ♡", "Plugin installed ♡")
+        title: I18n.t("Плагин установлен ✦", "Plugin installed ✦")
         icon: "heart"
         present: page.installed
         CatNote {

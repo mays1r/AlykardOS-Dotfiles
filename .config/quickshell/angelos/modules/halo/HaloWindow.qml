@@ -660,6 +660,26 @@ PanelWindow {
     readonly property real wantR: expanded ? 0 : Serp.on ? Serp.radius : px(8)  // serp-skin
     // the open card's content starts under the window's title bar
     readonly property real cardTop: Serp.on ? Serp.px(38) : frame.chrome + frame.titleHeight + u * 4  // serp-skin: the slim header
+    // Flash objects change even when two notifications reuse the same key.
+    property real arrivalScale: 1
+    Connections {
+        target: Halo
+        function onFlashChanged() {
+            if (Halo.flash && Halo.flash.kind === "notif")
+                win.animateArrival();
+        }
+        function onPreviewArrival() { win.animateArrival(); }
+    }
+    function animateArrival() {
+        if (Halo.on(modelData.name) && !expanded && !Motion.calm)
+            arrival.restart();
+    }
+    SequentialAnimation {
+        id: arrival
+        NumberAnimation { target: win; property: "arrivalScale"; to: 0.94; duration: 85; easing.type: Easing.OutQuad }
+        NumberAnimation { target: win; property: "arrivalScale"; to: 1; duration: 275; easing.type: Easing.OutBack; easing.overshoot: 1.4 }
+        onStopped: win.arrivalScale = 1
+    }
     property real w: wantW
     // snug at rest the sides differ: the pill moves by half the difference, the middle stays put
     property real restShift: rest && !expanded && !(main || vol || seeking) && restRow.inRow ? (restRow.rightW - restRow.leftW) / 2 : 0
@@ -976,6 +996,8 @@ PanelWindow {
         }
         PxPill {
             id: pill
+            scale: win.expanded || Motion.calm ? 1 : win.arrivalScale
+            transformOrigin: Item.Top
             visible: win.open
             // the spring in whole art pixels: the window draws when the edge moves a pixel, not each
             // frame of a 200 Hz screen (03.11)
@@ -3121,7 +3143,7 @@ PanelWindow {
             hell: win.hell
             enabled: !done
             icon: done ? "check" : tip && tip.kind === "water" ? "drop" : tip && tip.kind === "eyes" ? "eye" : "heart"
-            text: done ? I18n.t("Засчитано в Благополучии ♡", "Counted in Wellbeing ♡") : tip && tip.kind === "water" ? I18n.t("Стакан выпит", "Drank a glass") : tip && tip.kind === "eyes" ? I18n.t("Смотрю вдаль", "Looking away") : I18n.t("Иду размяться", "Going to stretch")
+            text: done ? I18n.t("Засчитано в Благополучии ✦", "Counted in Wellbeing ✦") : tip && tip.kind === "water" ? I18n.t("Стакан выпит", "Drank a glass") : tip && tip.kind === "eyes" ? I18n.t("Смотрю вдаль", "Looking away") : I18n.t("Иду размяться", "Going to stretch")
             onClicked: {
                 Wellbeing.restTaken(tip.kind);
                 win.tipDone = Halo.rang;

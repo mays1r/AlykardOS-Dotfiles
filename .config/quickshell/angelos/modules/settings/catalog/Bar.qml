@@ -255,10 +255,10 @@ CatPage {
         }
         CatChoice {
             label: I18n.t("Столы на панели", "Workspaces on the bar")
-            hint: I18n.t("сердечки, иконки открытых приложений или всё вместе", "hearts, icons of open apps, or both")
+            hint: I18n.t("черепа, иконки открытых приложений или всё вместе", "skulls, icons of open apps, or both")
             model: [
                 {
-                    "label": I18n.t("Сердечки", "Hearts"),
+                    "label": I18n.t("Черепа", "Skulls"),
                     "value": "hearts",
                     "icon": "heart"
                 },
@@ -839,7 +839,7 @@ CatPage {
             onToggled: c => Config.bar.metaTapFullscreen = c
         }
         CatNote {
-            present: Config.bar.metaTap && MetaTap.status !== "ready"
+            present: Config.bar.metaTap && !MetaTap.nativeRelease && MetaTap.status !== "ready"
             text: ({
                     "noperm": I18n.t("Нет доступа к клавиатурам. Добавь себя в группу input: sudo usermod -aG input $USER и перезайди.", "No access to keyboards. Join the input group: sudo usermod -aG input $USER, then log in again."),
                     "noevdev": I18n.t("Нужен python-evdev: sudo pacman -S python-evdev", "python-evdev is required: sudo pacman -S python-evdev"),
@@ -851,7 +851,7 @@ CatPage {
         CatNote {
             present: Config.bar.metaTap
             dim: true
-            text: I18n.t("AlykardOS сам слушает клавиатуру (только чтение): запоминает лишь «Win нажата» и «нажато что-то ещё», никуда не пишет.", "AlykardOS listens to the keyboard itself (read only): it keeps only «Win pressed» and «something else pressed», and writes nothing down.")
+            text: MetaTap.nativeRelease ? I18n.t("Win доступна через Niri. Запасное сочетание — Ctrl+Esc.", "Niri supports Win. Ctrl+Esc also opens Start.") : I18n.t("Ctrl+Esc открывает Пуск даже без доступа к клавиатуре.", "Ctrl+Esc opens Start even without direct keyboard access.")
         }
     }
     // the avatar and the deep settings of every Start look (StartTuner, services/StartPrefs)
@@ -939,7 +939,7 @@ CatPage {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.bottom: parent.bottom
                                 anchors.bottomMargin: Theme.u * 4
-                                text: (logoCard.checked ? "♡ " : "") + logoCard.modelData.label
+                                text: (logoCard.checked ? "✦ " : "") + logoCard.modelData.label
                                 kind: "tiny"
                                 font.bold: logoCard.checked
                             }
@@ -959,7 +959,7 @@ CatPage {
                         model: [
                             {
                                 "value": "heart",
-                                "label": I18n.t("Сердце", "Heart")
+                                "label": I18n.t("Багровый идол", "Crimson Idol")
                             },
                             {
                                 "value": "pill",
@@ -997,7 +997,7 @@ CatPage {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.bottom: parent.bottom
                                 anchors.bottomMargin: Theme.u * 4
-                                text: (emblemCard.checked ? "♡ " : "") + emblemCard.modelData.label
+                                text: (emblemCard.checked ? "✦ " : "") + emblemCard.modelData.label
                                 kind: "tiny"
                                 font.bold: emblemCard.checked
                             }

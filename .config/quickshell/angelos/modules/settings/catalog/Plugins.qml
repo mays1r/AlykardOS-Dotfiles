@@ -102,7 +102,7 @@ CatPage {
             page.removeLog = why;
         }
         function onCreated(id, ok) {
-            page.createLog = ok ? I18n.t("создан ~/.config/angelos/plugins/", "Created ~/.config/angelos/plugins/") + id + " ♡" : I18n.t("не получилось (такая папка уже есть?)", "Could not create plugin. Does the folder already exist?");
+            page.createLog = ok ? I18n.t("создан ~/.config/angelos/plugins/", "Created ~/.config/angelos/plugins/") + id + " ✦" : I18n.t("не получилось (такая папка уже есть?)", "Could not create plugin. Does the folder already exist?");
         }
     }
     CatGroup {
@@ -233,7 +233,7 @@ CatPage {
         }
         CatNote {
             present: CommunityPlugins.message !== "" && !CommunityPlugins.busy
-            text: CommunityPlugins.message + " ♡"
+            text: CommunityPlugins.message + " ✦"
         }
         CatNote {
             textKind: "tiny"

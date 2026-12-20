@@ -21,9 +21,9 @@ LOGO = DIR / "logo.txt"
 ORIGINAL = DIR / "logo-original.txt"
 STAMP = DIR / ".angelos-logo"          # hash of the last logo.txt written here
 WIDTH, HEIGHT = 40, 16
-TEXT = ["\x1b[1;38;2;255;111;176m✧ INTERNET ANGEL ✧\x1b[0m",
-        "\x1b[38;2;201;182;255mN E E D Y  G I R L  O V E R D O S E\x1b[0m"]
-TEXT_WIDTH = [18, 35]
+TEXT = ["\x1b[1;38;2;255;89;100m✦ ALYKARDOS ✦\x1b[0m",
+        "\x1b[38;2;245;203;182mN O C T U R N E\x1b[0m"]
+TEXT_WIDTH = [13, 15]
 
 
 def digest(data):
@@ -96,15 +96,14 @@ def main():
         return 0
     if current and not ORIGINAL.exists():
         shutil.copyfile(LOGO, ORIGINAL)
-    if a.restore or a.emblem == "heart":
+    if a.restore:
         if ORIGINAL.exists():
             data = ORIGINAL.read_bytes()
             if data != current:
                 write(data)
             print("original")
             return 0
-        if a.restore:
-            return 0
+        return 0
     rows, palette = json.loads(a.rows), json.loads(a.palette)
     if not rows or not isinstance(rows, list) or not isinstance(palette, dict):
         print("nothing to draw", file=sys.stderr)

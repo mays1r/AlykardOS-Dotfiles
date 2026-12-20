@@ -7,20 +7,20 @@
 // ---- emblems: 19 wide; the first `halo` rows are the halo (horns while the demon rules) ----
 const emblems = {
     heart: {
-        halo: 4,
+        halo: 0,
         rows: [
-            "......yyyyyyy......",
-            ".....y.......y.....",
-            "......yyyyyyy......",
-            "...................",
-            "#.....##...##.....#",
-            "#w#..#wo#.#oo#..#w#",
-            "#ww###ooo#ooo###ww#",
-            ".#www#ooooooo#www#.",
-            "..#w#.#ooooo#.#w#..",
-            "...##..#ooo#..##...",
-            "........#o#........",
-            ".........#........."
+            "........###........",
+            "......##orr##......",
+            ".....#orrrrro#.....",
+            "....#or##rrorr#....",
+            "....#r#ww#rrrr#....",
+            "...#rrr##rr###r#...",
+            "...#rrrorrr#w#r#...",
+            "...#rr#rrrrr#rr#...",
+            "....#r#oo##rrr#....",
+            "....#rr##ww#rr#....",
+            ".....##rr##r##.....",
+            ".......#####......."
         ]
     },
     pill: {

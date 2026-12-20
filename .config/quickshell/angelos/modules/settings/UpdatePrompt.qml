@@ -61,7 +61,7 @@ PanelWindow {
         anchors.centerIn: parent
         width: Theme.u * 200
         height: titleHeight + col.implicitHeight + Theme.pad * 2 + Theme.u * 8
-        title: Updates.restored ? I18n.t("AlykardOS: прежняя версия ♡", "AlykardOS: the previous version ♡") : I18n.t("AlykardOS обновлён ♡", "AlykardOS is updated ♡")
+        title: Updates.restored ? I18n.t("AlykardOS: прежняя версия ✦", "AlykardOS: the previous version ✦") : I18n.t("AlykardOS обновлён ✦", "AlykardOS is updated ✦")
         icon: "download"
         onCloseClicked: win.answer(false)
 

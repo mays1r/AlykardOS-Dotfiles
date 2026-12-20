@@ -93,7 +93,7 @@ PanelWindow {
                     onClicked: win.answer("no")
                 }
                 PxButton {
-                    text: I18n.t("Да, помогу ♡", "Yes, I'll help ♡")
+                    text: I18n.t("Да, помогу ✦", "Yes, I'll help ✦")
                     icon: "heart"
                     accent: true
                     onClicked: win.answer("yes")

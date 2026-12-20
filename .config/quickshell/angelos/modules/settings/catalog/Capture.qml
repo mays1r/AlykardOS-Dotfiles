@@ -563,7 +563,7 @@ CatPage {
                                     source: page.stamp > 0 ? "file://" + Config.cacheDir + "/capture-" + card.modelData.id + ".png?" + page.stamp : ""
                                 }
                                 PxText {
-                                    text: (card.current ? "♡ " : "") + card.modelData.label
+                                    text: (card.current ? "✦ " : "") + card.modelData.label
                                     font.bold: true
                                 }
                                 PxText {

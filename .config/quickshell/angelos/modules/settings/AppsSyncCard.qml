@@ -20,7 +20,7 @@ PxWindow {
 
     width: Theme.u * 220
     height: titleHeight + col.implicitHeight + Theme.pad * 2 + Theme.u * 8
-    title: AppsSync.allDone ? I18n.t("Поставлено ♡", "Installed ♡") : I18n.t("Новое от автора", "New from the author")
+    title: AppsSync.allDone ? I18n.t("Поставлено ✦", "Installed ✦") : I18n.t("Новое от автора", "New from the author")
     icon: "download"
     onCloseClicked: AppsSync.close()
 

@@ -35,8 +35,9 @@ Image {
     // cell, in the box of ours — at most a third larger; smaller than that, or a name the set
     // lacks, and it is ours (a custom `bitmap` too)
     property string iconStyle: Config.appearance.iconStyle || "angelos"
+    readonly property bool relic: name.startsWith("heart")
     readonly property var _alt: {
-        if ((bitmap && bitmap.length) || iconStyle === "angelos")
+        if (relic || (bitmap && bitmap.length) || iconStyle === "angelos")
             return null;
         const rows = IconSets.get(iconStyle, name);
         if (!rows)
@@ -62,7 +63,7 @@ Image {
     }, palette || {}), hollow)
 
     // Desktop 10: Windows' own line icons (Fluent System Icons) for the names that have one
-    readonly property string desktop10LineIcon: Theme.desktop10 && !(bitmap && bitmap.length) ? Win10Icons.fromPixel(name) : ""
+    readonly property string desktop10LineIcon: !relic && Theme.desktop10 && !(bitmap && bitmap.length) ? Win10Icons.fromPixel(name) : ""
     source: desktop10LineIcon ? Win10Icons.url(desktop10LineIcon, Theme.hex(ink)) : _svg.url
     // (Windows' icons are square: the bitmap's longer side)
     readonly property int _lineSide: Math.round(Math.max(_svg.width, _svg.height) * _px)

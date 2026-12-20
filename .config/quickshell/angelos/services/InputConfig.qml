@@ -236,7 +236,7 @@ Singleton {
     }
 
     function write(t) {
-        writer.command = ["sh", "-c", 'set -e; f="$1"; b="$2/backups/$(date +%Y%m%d-%H%M%S)-input"; mkdir -p "$b"; cp -n "$f" "$b/"; printf "%s" "$3" > "$f"; if ! niri validate >/dev/null 2>"$b/validate.log"; then cp "$b/input.kdl" "$f"; echo "niri validate не прошёл, откатил" >&2; exit 1; fi; echo "сохранено ♡ (бэкап: $b)"', "sh", file, Config.stateDir, t];
+        writer.command = ["sh", "-c", 'set -e; f="$1"; b="$2/backups/$(date +%Y%m%d-%H%M%S)-input"; mkdir -p "$b"; cp -n "$f" "$b/"; printf "%s" "$3" > "$f"; if ! niri validate >/dev/null 2>"$b/validate.log"; then cp "$b/input.kdl" "$f"; echo "niri validate не прошёл, откатил" >&2; exit 1; fi; echo "сохранено ✦ (бэкап: $b)"', "sh", file, Config.stateDir, t];
         writer.running = true;
     }
 

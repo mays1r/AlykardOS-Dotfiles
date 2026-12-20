@@ -2616,7 +2616,7 @@ Scope {
             const id = Presets.save("  Мой стрим  ");
             Presets.apply("author");
             Config.bar.edge = barWas;
-            const author = Presets.active === "author" && Config.y2k.jokes && Config.wallpaper.live && Config.windows.cobweb && Config.y2k.sparkles && Config.appearance.motion === "full" && Config.appearance.blur && Config.appearance.shadows && Config.wallpaper.transition !== "none";
+            const author = Presets.active === "author" && Config.halo.enabled && Config.halo.notify && !Config.halo.fixedWidth && Config.halo.anim === "spring" && Config.y2k.jokes && Config.wallpaper.live && Config.windows.cobweb && Config.y2k.sparkles && Config.appearance.motion === "full" && Config.appearance.blur && Config.appearance.shadows && Config.wallpaper.transition !== "none";
             Presets.apply("light");
             Presets.apply("author");
             Presets.apply("author");

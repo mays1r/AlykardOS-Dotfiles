@@ -48,7 +48,14 @@
         "appearance.mode": "dark",
         "appearance.motion": "full",
         "appearance.blur": true,
-        "appearance.shadows": true
+        "appearance.shadows": true,
+        "halo.enabled": true,
+        "halo.notify": true,
+        "halo.anim": "spring",
+        "halo.fixedWidth": false,
+        "halo.bassGlow": true,
+        "bar.logoEmblem": "heart",
+        "workspaces.sprite": "heart"
       }
     },
     {
@@ -93,7 +100,14 @@
         "lyrics.typewriter": true,
         "lyrics.enabled": true,
         "workspaces.heartAnim": "slide",
-        "bar.startLabel": "AlykardOS"
+        "bar.startLabel": "AlykardOS",
+        "halo.enabled": true,
+        "halo.notify": true,
+        "halo.anim": "spring",
+        "halo.fixedWidth": false,
+        "halo.bassGlow": true,
+        "bar.logoEmblem": "heart",
+        "workspaces.sprite": "heart"
       }
     },
     {

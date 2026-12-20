@@ -274,7 +274,7 @@ CatPage {
         icon: "layers"
         CatNote {
             present: DesktopWidgets.widgets.length === 0
-            text: I18n.t("пока пусто ♡", "nothing yet ♡")
+            text: I18n.t("пока пусто ✦", "nothing yet ✦")
             dim: true
         }
         CatCustom {

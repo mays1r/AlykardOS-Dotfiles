@@ -184,7 +184,7 @@ CatPage {
         icon: "sparkle"
         CatToggle {
             id: heartsRow
-            label: I18n.t("Летающие сердечки", "Floating hearts")
+            label: I18n.t("Летающие черепа", "Floating skulls")
             hint: I18n.t("Сердечки плывут по экрану блокировки.", "Hearts drift across the lock screen.")
             preview: "LockScreen"
             checked: Config.lock.hearts
@@ -197,7 +197,7 @@ CatPage {
         CatToggle {
             id: reactRow
             label: I18n.t("Реакции на ввод", "Typing reactions")
-            hint: I18n.t("сердечко на каждый символ, разбитое сердце при ошибке, фейерверк при входе", "A heart per character, a broken heart on a mistake, a burst on unlock")
+            hint: I18n.t("череп на каждый символ, расколотый череп при ошибке, фейерверк при входе", "A skull per character, a cracked skull on a mistake, a burst on unlock")
             preview: "LockScreen"
             checked: Config.lock.reactions
             onToggled: c => {
@@ -261,7 +261,7 @@ CatPage {
             label: I18n.t("Название «стрима»", "Stream title")
             hint: I18n.t("Подпись над «эфиром» на экране блокировки.", "The caption over the lock screen's «stream».")
             text: Config.lock.streamTitle
-            placeholder: I18n.t("ангел ушёл на перерыв ♡ скоро вернусь", "angel is on a break ♡ be right back")
+            placeholder: I18n.t("ангел ушёл на перерыв ✦ скоро вернусь", "angel is on a break ✦ be right back")
             onEdited: Config.lock.streamTitle = text
         }
         CatToggle {
@@ -450,7 +450,7 @@ CatPage {
                     sddmGroup.log = text.trim().split("\n").slice(-1)[0]
             }
             onExited: code => {
-                sddmGroup.log = code === 0 ? I18n.t("готово: тема входа установлена ♡", "done: the login theme is installed ♡") : sddmGroup.log || I18n.t("не вышло (пароль не введён?)", "it did not work (no password given?)");
+                sddmGroup.log = code === 0 ? I18n.t("готово: тема входа установлена ✦", "done: the login theme is installed ✦") : sddmGroup.log || I18n.t("не вышло (пароль не введён?)", "it did not work (no password given?)");
                 sddmStatus.running = true;
             }
         }
@@ -465,7 +465,7 @@ CatPage {
                     try {
                         r = JSON.parse(text);
                     } catch (e) {}
-                    sddmGroup.log = r.set ? I18n.t("готово: при следующем входе — «", "done: the next login shows “") + sddmGroup.looks.find(l => l.id === sddmGroup.pick).name + I18n.t("» ♡", "” ♡") : I18n.t("не вышло — обновите тему входа кнопкой рядом", "it did not work: update the login theme with the button beside it");
+                    sddmGroup.log = r.set ? I18n.t("готово: при следующем входе — «", "done: the next login shows “") + sddmGroup.looks.find(l => l.id === sddmGroup.pick).name + I18n.t("» ✦", "” ✦") : I18n.t("не вышло — обновите тему входа кнопкой рядом", "it did not work: update the login theme with the button beside it");
                     sddmStatus.running = true;
                 }
             }
@@ -667,7 +667,7 @@ CatPage {
             }
         }
         CatNote {
-            text: sddmGroup.log !== "" ? sddmGroup.log : sddmGroup.info.sddm === false ? I18n.t("SDDM не установлен", "SDDM is not installed") : sddmGroup.info.installed && !sddmGroup.canSwitch ? I18n.t("тема входа старая: обновите её один раз — дальше облики меняются без пароля", "the login theme is an old one: update it once, then the looks change without a password") : I18n.t("сейчас: ", "now: ") + (sddmGroup.info.current || "—") + (sddmGroup.info.current === "angelos" ? " · " + ((sddmGroup.looks.find(l => l.id === sddmGroup.info.look) || {}).name || "") + " ♡" : "")
+            text: sddmGroup.log !== "" ? sddmGroup.log : sddmGroup.info.sddm === false ? I18n.t("SDDM не установлен", "SDDM is not installed") : sddmGroup.info.installed && !sddmGroup.canSwitch ? I18n.t("тема входа старая: обновите её один раз — дальше облики меняются без пароля", "the login theme is an old one: update it once, then the looks change without a password") : I18n.t("сейчас: ", "now: ") + (sddmGroup.info.current || "—") + (sddmGroup.info.current === "angelos" ? " · " + ((sddmGroup.looks.find(l => l.id === sddmGroup.info.look) || {}).name || "") + " ✦" : "")
             dim: sddmGroup.log === ""
         }
     }

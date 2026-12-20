@@ -285,7 +285,7 @@ Singleton {
         return [
             {
                 "id": "done",
-                "label": kind === "water" ? I18n.t("Попил{g:|а|и} ♡", "Done ♡") : kind === "move" ? I18n.t("Иду!", "Going!") : I18n.t("Смотрю вдаль", "Looking away"),
+                "label": kind === "water" ? I18n.t("Попил{g:|а|и} ✦", "Done ✦") : kind === "move" ? I18n.t("Иду!", "Going!") : I18n.t("Смотрю вдаль", "Looking away"),
                 "icon": kind === "water" ? "drop" : "heart"
             },
             {

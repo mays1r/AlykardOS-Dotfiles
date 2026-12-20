@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 q=.config/quickshell/angelos
 bash -n install.sh
+python3 scripts/check-nocturne-login.py
 for f in installer/{lib,steps}/*.sh; do bash -n "$f"; done
 sh -n "$q/bin/angelos"
 tmp=$(mktemp -d)

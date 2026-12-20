@@ -520,7 +520,7 @@ CatPage {
             font.bold: card.checked
             // P5 paints the picked card black: the words go paper
             color: card.p5 ? (card.checked ? Theme.p5Paper : Theme.p5Black) : Theme.text
-            text: (card.checked ? "♡ " : "") + card.modelData.label
+            text: (card.checked ? "✦ " : "") + card.modelData.label
         }
         PxIcon {
             visible: card.locked
@@ -567,7 +567,7 @@ CatPage {
         }
         CatButton {
             label: I18n.t("Блестящий курсор", "Glitter cursor")
-            hint: !Cursors.glitterOk ? Heaven.lockHint("cursor.glitter") : Cursors.theme === "AlykardOS-Glitter" ? I18n.t("стоит ♡ другие курсоры — выше", "In use ♡ other cursors are above") : I18n.t("AlykardOS Pixel с мерцающими искорками, во всех программах", "AlykardOS Pixel with twinkling sparks, in every app")
+            hint: !Cursors.glitterOk ? Heaven.lockHint("cursor.glitter") : Cursors.theme === "AlykardOS-Glitter" ? I18n.t("стоит ✦ другие курсоры — выше", "In use ✦ other cursors are above") : I18n.t("AlykardOS Pixel с мерцающими искорками, во всех программах", "AlykardOS Pixel with twinkling sparks, in every app")
             enabled: !Cursors.busy && Cursors.theme !== "AlykardOS-Glitter" && Cursors.glitterOk
             icon: "cursor"
             text: Cursors.busy ? I18n.t("Ставлю…", "Installing…") : I18n.t("Поставить", "Use it")

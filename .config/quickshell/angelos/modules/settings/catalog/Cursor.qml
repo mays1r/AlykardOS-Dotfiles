@@ -37,7 +37,7 @@ CatPage {
             width: parent.width - Theme.u * 8
             spacing: Theme.u * 2
             PxText {
-                text: (card.current ? (card.hell ? "⛧ " : "♡ ") : "") + card.modelData.name
+                text: (card.current ? (card.hell ? "⛧ " : "✦ ") : "") + card.modelData.name
                 font.bold: true
             }
             // preview strip: arrow, hand, text, wait, grab, forbidden

@@ -52,7 +52,7 @@ Item {
             light: root.hell ? Theme.hellText : "#ffffff"
             fill3: root.hell ? Theme.hellTextDim : root.redStar ? "#e0203a" : Theme.mix(Theme.accent3, Qt.color("#ffd84a"), 0.6)
             bad: root.hell ? Theme.hellAccent : "#e0203a"
-            palette: root.hell ? ({
+            palette: root.emblemName === "heart" ? {"#": "#641126", "o": "#ff7463", "r": "#be1636", "w": "#ffedd2"} : root.hell ? ({
                     "p": Theme.hex(Theme.hellTextDim),
                     "x": Theme.hex(Theme.hellBlood)
                 }) : ({
