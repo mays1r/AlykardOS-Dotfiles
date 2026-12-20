@@ -229,7 +229,7 @@ Scope {
                     kind: "tiny"
                     dim: true
                     opacity: 0.7
-                    text: I18n.t("Мастер не отвечает? Ctrl+Alt+F3, войди и набери: angelos setup skip", "Wizard stuck? Ctrl+Alt+F3, log in and type: angelos setup skip")
+                    text: I18n.t("Мастер не отвечает? Ctrl+Alt+F3, войди и набери: alykard setup skip", "Wizard stuck? Ctrl+Alt+F3, log in and type: alykard setup skip")
                 }
 
                 // the first run's minute before the questions (SetupIntro), over all of it

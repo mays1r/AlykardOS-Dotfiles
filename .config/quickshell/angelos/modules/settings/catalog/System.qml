@@ -942,7 +942,7 @@ CatPage {
         property bool busy: false
         CatButton {
             label: I18n.t("Отчёт для issue", "A report for an issue")
-            hint: reportGroup.result ? I18n.t("готово: ", "done: ") + reportGroup.result.archive.replace(Config.home, "~") + I18n.t(" — прикрепи его к issue на GitHub", " — attach it to a GitHub issue") : I18n.t("версии, лог оболочки, краш-отчёты и настройки в одном архиве; путь к дому и имя заменены, личное (история запусков, имена столов, данные плагинов) не попадает. То же в терминале: angelos report", "Versions, the shell log, crash reports and settings in one archive; your home path and name are replaced, personal bits (launch history, workspace names, plugin data) stay out. Same in a terminal: angelos report")
+            hint: reportGroup.result ? I18n.t("готово: ", "done: ") + reportGroup.result.archive.replace(Config.home, "~") + I18n.t(" — прикрепи его к issue на GitHub", " — attach it to a GitHub issue") : I18n.t("версии, лог оболочки, краш-отчёты и настройки в одном архиве; путь к дому и имя заменены, личное (история запусков, имена столов, данные плагинов) не попадает. То же в терминале: alykard report", "Versions, the shell log, crash reports and settings in one archive; your home path and name are replaced, personal bits (launch history, workspace names, plugin data) stay out. Same in a terminal: alykard report")
             enabled: !reportGroup.busy
             icon: "package"
             text: reportGroup.busy ? I18n.t("Собираю…", "Packing…") : I18n.t("Собрать отчёт", "Make a report")
@@ -1026,7 +1026,7 @@ CatPage {
         present: GameDebug.allowed
         CatButton {
             label: I18n.t("Панель отладки игры", "The game's debug panel")
-            hint: I18n.t("Всё состояние игры и любая переменная, любой круг и сцена, эффекты, облики и звуки, снимок сохранения — в отдельном окне. Или `angelos debug`.", "The whole state of the game and every variable, any circle and scene, the effects, looks and sounds, a snapshot of the save — in a window of its own. Or `angelos debug`.")
+            hint: I18n.t("Всё состояние игры и любая переменная, любой круг и сцена, эффекты, облики и звуки, снимок сохранения — в отдельном окне. Или `alykard debug`.", "The whole state of the game and every variable, any circle and scene, the effects, looks and sounds, a snapshot of the save — in a window of its own. Or `alykard debug`.")
             icon: "chip"
             text: I18n.t("Открыть", "Open")
             onClicked: GameDebug.open = true

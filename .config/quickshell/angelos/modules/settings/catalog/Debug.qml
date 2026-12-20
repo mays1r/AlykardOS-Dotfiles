@@ -175,7 +175,7 @@ CatPage {
         }
         CatButton {
             text: I18n.t("Замер 10 с", "Measure 10 s")
-            hint: I18n.t("что грузит процессор; отчёт — angelos perfReport", "What loads the CPU; the report: angelos perfReport")
+            hint: I18n.t("что грузит процессор; отчёт — alykard perfReport", "What loads the CPU; the report: alykard perfReport")
             onClicked: Perf.start(10)
         }
         CatButton {

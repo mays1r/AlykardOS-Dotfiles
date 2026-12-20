@@ -1,68 +1,68 @@
 #!/bin/sh
-# AlykardOS control. `angelos help` lists IPC functions.
-#   angelos launcher | settings [page] | setup [skip] | lock | session | clipboard | lyrics
-#   angelos settingsView win11|p5 | settingsSkin classic|windose|stream
-#   angelos theme light|dark|auto|toggle | wallpaper <path|random>
-#   angelos startMenu | sidebar | idle | lockPreview | fontPreset arcade|soft|block|angelos
-#   angelos browser — the default browser (Mod+B; Settings → Default apps), an installed one when it isn't
-#   angelos files [DIR] — the default file manager (Mod+E; Settings → Default apps: Strata), on DIR or home
-#   angelos ws <n|up|down|prev> | alttab next|prev|cancel|apps|appsback|appwin|appwinback | lens in|out|close|toggle | start | restart | stop | run | status | log | report | sprites | switch angelos|noctalia
+# AlykardOS control. `alykard help` lists IPC functions.
+#   alykard launcher | settings [page] | setup [skip] | lock | session | clipboard | lyrics
+#   alykard settingsView win11|p5 | settingsSkin classic|windose|stream
+#   alykard theme light|dark|auto|toggle | wallpaper <path|random>
+#   alykard startMenu | sidebar | idle | lockPreview | fontPreset arcade|soft|block|angelos
+#   alykard browser — the default browser (Mod+B; Settings → Default apps), an installed one when it isn't
+#   alykard files [DIR] — the default file manager (Mod+E; Settings → Default apps: Strata), on DIR or home
+#   alykard ws <n|up|down|prev> | alttab next|prev|cancel|apps|appsback|appwin|appwinback | lens in|out|close|toggle | start | restart | stop | run | status | log | report | sprites | switch angelos|noctalia
 #   AlykardOS is also a game played over your desktop (an angel, a demon, a story that follows
-#   your choices). Out of it at once, any time: `angelos game off` or Mod+Ctrl+Shift+Escape;
-#   back: `angelos game on`. `angelos game status | reset` (the save, ~/.config/angelos/save.json).
-#   Achievements (the game on only): `angelos ach status | list | events | validate | streak`.
-#   The Angel's diary (its key is an achievement's): `angelos diary open [page] | list | validate`.
-#   angelos perf [seconds] | --stand | --profile | --budget — what the shell spends and where (scripts/perf.py)
-#   angelos motion full|calm|off — how much moves: calm = no flashes, shaking or sudden loud
+#   your choices). Out of it at once, any time: `alykard game off` or Mod+Ctrl+Shift+Escape;
+#   back: `alykard game on`. `alykard game status | reset` (the save, ~/.config/angelos/save.json).
+#   Achievements (the game on only): `alykard ach status | list | events | validate | streak`.
+#   The Angel's diary (its key is an achievement's): `alykard diary open [page] | list | validate`.
+#   alykard perf [seconds] | --stand | --profile | --budget — what the shell spends and where (scripts/perf.py)
+#   alykard motion full|calm|off — how much moves: calm = no flashes, shaking or sudden loud
 #   sounds; off = no animations at all (the shell, niri, hell), an optimisation mode
-#   angelos pixelWall [status] | on | off | size N | colors N | dither N — any wallpaper redrawn in
+#   alykard pixelWall [status] | on | off | size N | colors N | dither N — any wallpaper redrawn in
 #   big pixels (Settings → Wallpaper → Pixel wallpaper), a copy per screen; the file is not touched
-#   angelos studio [edit [picture]] | close | status — the wallpaper editor
-#   angelos scene edit [picture] | close | web [picture] | mcp — the author's live-wallpaper scene
+#   alykard studio [edit [picture]] | close | status — the wallpaper editor
+#   alykard scene edit [picture] | close | web [picture] | mcp — the author's live-wallpaper scene
 #   editor (a window of the shell; web: the same as a page in a browser) and its MCP server
-#   angelos author status|fetch|login — the author's own tools (the chapter editor), only for
+#   alykard author status|fetch|login — the author's own tools (the chapter editor), only for
 #   the GitHub account with access to the author's private repository; gh keeps the login
-#   angelos recovery — the last startup failure and its outcome
-#   angelos rescue — the shell did not start: the reason from the log, another try, the way back
+#   alykard recovery — the last startup failure and its outcome
+#   alykard rescue — the shell did not start: the reason from the log, another try, the way back
 #   to before the last update. Opens by itself in a terminal after five failed starts in a minute
-#   angelos setup — the setup wizard again (full screen, with Close); `angelos setup skip` — out of the
+#   alykard setup — the setup wizard again (full screen, with Close); `alykard setup skip` — out of the
 #   first-run wizard at once, also from a text console (Ctrl+Alt+F3) when it is broken
-#   angelos keys [status] | pixel | macos | desktop10 | sync — the niri key profile of a theme (cfg/keybinds-*.kdl):
-#   it follows `angelos settingsSkin …` by itself while the shell runs; sync = the one settings.json asks for
-#   angelos grab <url> | grabAudio <url> — one video link (or its sound) through yt-dlp into ~/Downloads;
-#   angelos discord <file> — a video squeezed under Discord's limit onto the Halo's shelf
-#   angelos updates [status] | check | update — Settings → Updates from the terminal: follows the
+#   alykard keys [status] | pixel | macos | desktop10 | sync — the niri key profile of a theme (cfg/keybinds-*.kdl):
+#   it follows `alykard settingsSkin …` by itself while the shell runs; sync = the one settings.json asks for
+#   alykard grab <url> | grabAudio <url> — one video link (or its sound) through yt-dlp into ~/Downloads;
+#   alykard discord <file> — a video squeezed under Discord's limit onto the Halo's shelf
+#   alykard updates [status] | check | update — Settings → Updates from the terminal: follows the
 #   run to its end and says what happened (without a running shell the update runs right here)
-#   angelos events [signal] — follow AlykardOS (stream, awake, realm, circle, locked, angelSaid…) line by
-#   line; angelos eventsNow — the same state right now, as JSON
-#   angelos awake on|off|toggle|status — stay awake: no idle screen, lock or sleep (also by itself
+#   alykard events [signal] — follow AlykardOS (stream, awake, realm, circle, locked, angelSaid…) line by
+#   line; alykard eventsNow — the same state right now, as JSON
+#   alykard awake on|off|toggle|status — stay awake: no idle screen, lock or sleep (also by itself
 #   while streaming or with a full-screen window: Settings → Lock → Stay awake)
-#   angelos privacy [toggle] | on | off | status | app [toggle|add|remove|forget] [APP_ID] — privacy on
+#   alykard privacy [toggle] | on | off | status | app [toggle|add|remove|forget] [APP_ID] — privacy on
 #   stream: the apps of a list go black in screencasts (Mod+Shift+X; the focused window's app into
 #   the list or out of it: Mod+Ctrl+Shift+X; Settings → Streaming → Stream mode)
-#   angelos brightness up|down|0…100 | kbdLight up|down|cycle — a laptop's backlight and keyboard light
-#   angelos laptop info | battery | eco on|off|auto | touchpad on|off|toggle | airplane | project … |
-#   lid close|open | tablet on|off | rotate … — the rest of a laptop (`angelos laptop help`)
-#   angelos peripherals [list | refresh] — the charge of the mouse, the keyboard, the headphones
+#   alykard brightness up|down|0…100 | kbdLight up|down|cycle — a laptop's backlight and keyboard light
+#   alykard laptop info | battery | eco on|off|auto | touchpad on|off|toggle | airplane | project … |
+#   lid close|open | tablet on|off | rotate … — the rest of a laptop (`alykard laptop help`)
+#   alykard peripherals [list | refresh] — the charge of the mouse, the keyboard, the headphones
 #   (the bar's ampoules; Settings → Devices → Device charge)
-#   angelos devices [list | info [ID] | check FILE… | status] — the devices' driver: mice
+#   alykard devices [list | info [ID] | check FILE… | status] — the devices' driver: mice
 #   (Settings → Devices → Device driver; docs/devices.md)
-#   angelos cobweb [status | grow [id] [minutes] | demo | clear [id|all] | qte [id]] — the cobwebs
+#   alykard cobweb [status | grow [id] [minutes] | demo | clear [id|all] | qte [id]] — the cobwebs
 #   on windows (Settings → Windows → Cobwebs)
-#   angelos autostart [list] | add APP | add-command NAME COMMAND… | on|off ID | remove ID — what
+#   alykard autostart [list] | add APP | add-command NAME COMMAND… | on|off ID | remove ID — what
 #   starts at login (~/.config/autostart; Settings → Apps → Autostart)
-#   angelos programs list | plan ITEM… | remove --events ITEM… | cleanup-status | cleanup --events
+#   alykard programs list | plan ITEM… | remove --events ITEM… | cleanup-status | cleanup --events
 #   orphans|cache|flatpak — installed programs, removing one, cleaning up (Settings → Apps → Programs)
-#   angelos preset [list] | show ID | apply ID | undo | save NAME | delete ID — presets of settings:
+#   alykard preset [list] | show ID | apply ID | undo | save NAME | delete ID — presets of settings:
 #   the author's (author, calm, work, light) and your own (Settings → Presets)
-#   angelos vault [status] | install ID | login ID | unlock ID | lock | sync | find TEXT | open —
+#   alykard vault [status] | install ID | login ID | unlock ID | lock | sync | find TEXT | open —
 #   password managers in the launcher (ID: bw, rbw, op; Settings → Apps → Passwords; `pw NAME`)
-#   angelos spell [status] | on | off | install CODE | remove CODE | learn WORD | forget WORD |
+#   alykard spell [status] | on | off | install CODE | remove CODE | learn WORD | forget WORD |
 #   check < TEXT | langs — spelling in notes and replies (Settings → Devices → Spelling)
-#   angelos apps [open] | status | check | skip — what the author added since this system was set up
+#   alykard apps [open] | status | check | skip — what the author added since this system was set up
 #   (apps, system packages, fish): a window with a tick each, installed right there — one admin
 #   password, no terminal
-#   angelos sddm [status] | build | install [--palette ngo|system] [--look L] | look L — the login
+#   alykard sddm [status] | build | install [--palette ngo|system] [--look L] | look L — the login
 #   screen (SDDM) in one of AlykardOS's looks (stream heaven retro hell quiet); install asks for the
 #   admin password (pkexec), `look` after that needs none
 SHELL_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/angelos"
@@ -179,7 +179,7 @@ end_instance() {
   for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 "$1" 2>/dev/null || return 0; sleep 0.2; done
   kill -KILL "$1" 2>/dev/null
 }
-# a copy started outside the service (older login, `angelos run` by hand, a plain
+# a copy started outside the service (older login, `alykard run` by hand, a plain
 # `qs -c angelos`) would keep the service's copy from starting (-n), or leave a second
 # dock and bar. Quickshell restarted after a crash runs as `quickshell` with no arguments,
 # so `pkill -x qs` misses it — `qs list` knows it by its config.
@@ -229,7 +229,7 @@ failed_start() {
     niri msg action spawn -- "$@" >/dev/null 2>&1 || setsid -f "$@" >/dev/null 2>&1
     return 0
   done
-  echo "AlykardOS: five failed starts in a minute and no terminal for the rescue window; run: angelos rescue" >&2
+  echo "AlykardOS: five failed starts in a minute and no terminal for the rescue window; run: alykard rescue" >&2
 }
 
 case "$1" in
@@ -407,7 +407,7 @@ case "$1" in
       rc=$?
       [ -n "$out" ] && printf '%s\n' "$out" >&2
       if [ $rc = 1 ]; then
-        echo "AlykardOS: not restarted — the shell would not load. Fix the errors above (or: angelos restart --force)" >&2
+        echo "AlykardOS: not restarted — the shell would not load. Fix the errors above (or: alykard restart --force)" >&2
         # the Settings' «Restart the shell» runs this detached: nobody reads stderr there, so the
         # click did nothing at all (#112) — say it on screen, the errors kept in a file
         mkdir -p "$RUN_DIR" && printf '%s\n' "$out" >"$RUN_DIR/restart-errors.txt"
@@ -485,7 +485,7 @@ case "$1" in
       echo "AlykardOS: not running"
     fi
     n="$(find "${XDG_CACHE_HOME:-$HOME/.cache}/quickshell/crashes" -mindepth 1 -maxdepth 1 -newer "$RUN_DIR" 2>/dev/null | wc -l)"
-    [ "$n" = 0 ] || echo "crashes this login: $n (angelos report packs them)"
+    [ "$n" = 0 ] || echo "crashes this login: $n (alykard report packs them)"
     exit 0 ;;
   log)     qs_shell log -f ;;
   # the author's two repositories (owner/admin-sync.sh; nothing without owner/):
@@ -500,7 +500,7 @@ case "$1" in
       status) exec bash "$s" status "$repo" ;;
       admin) exec bash "$s" sync "$repo" ;;
       install-hook) exec bash "$s" install-hook "$repo" ;;
-      *) echo "angelos dotfiles status|admin|install-hook"; exit 2 ;;
+      *) echo "alykard dotfiles status|admin|install-hook"; exit 2 ;;
     esac ;;
   report)  shift; exec python3 "$SHELL_DIR/scripts/report.py" "$@" ;;
   # the shell did not start: why, another try, back to before the last update (scripts/rescue.sh)
@@ -602,16 +602,16 @@ case "$1" in
         [ -n "$pic" ] && pic="$(realpath -- "$pic" 2>/dev/null || printf '%s' "$pic")"
         qs_shell ipc call angelos scene "${2:-edit}${pic:+ $pic}" ;;
       web)  shift; shift; exec python3 "$ed/scene-editor.py" "$@" ;;   # the same as a page in a browser window
-      mcp)  [ -f "$SHELL_DIR/owner/scene-editor/scene-mcp.py" ] || { echo "the scene's MCP server is the author's tool (angelos author)" >&2; exit 1; }
+      mcp)  [ -f "$SHELL_DIR/owner/scene-editor/scene-mcp.py" ] || { echo "the scene's MCP server is the author's tool (alykard author)" >&2; exit 1; }
             exec python3 "$SHELL_DIR/owner/scene-editor/scene-mcp.py" ;;
-      *)    echo "usage: angelos scene edit [picture] | close | status | web [picture] | mcp" >&2; exit 2 ;;
+      *)    echo "usage: alykard scene edit [picture] | close | status | web [picture] | mcp" >&2; exit 2 ;;
     esac ;;
   novel)
     # the novel's dialogue editor runs without the shell (the author's tool: owner/, see
     # `angelos author`); the rest goes over IPC
     if [ "${2:-}" = edit ]; then
       [ -f "$SHELL_DIR/owner/novel-editor/nov-editor.py" ] && exec python3 "$SHELL_DIR/owner/novel-editor/nov-editor.py"
-      echo "the chapter editor is the author's tool, not part of AlykardOS (angelos author)" >&2
+      echo "the chapter editor is the author's tool, not part of AlykardOS (alykard author)" >&2
       exit 1
     fi
     shift
@@ -648,7 +648,7 @@ case "$1" in
     case "${2:-status}" in
       status|sync|init|path) exec python3 "$SHELL_DIR/scripts/keyprofile.py" "${2:-status}" ;;
       pixel|macos|desktop10) exec python3 "$SHELL_DIR/scripts/keyprofile.py" apply "$2" ;;
-      *) echo "angelos keys [status] | pixel | macos | desktop10 | sync" >&2; exit 2 ;;
+      *) echo "alykard keys [status] | pixel | macos | desktop10 | sync" >&2; exit 2 ;;
     esac ;;
   author)
     # the author's tools (the chapter editor, owner/): status | fetch | login — only for a
@@ -721,7 +721,7 @@ case "$1" in
     qs_shell ipc call angelos keysheet ;;
   pin)
     # a picture pinned over the windows (services/ShotPins): `angelos pin <picture>`
-    [ -n "${2:-}" ] || { echo "angelos pin <picture>" >&2; exit 2; }
+    [ -n "${2:-}" ] || { echo "alykard pin <picture>" >&2; exit 2; }
     qs_shell ipc call angelos shotPin "$(realpath -- "$2")" ;;
   quicklook)
     # Quick Look: `angelos quicklook <file>`

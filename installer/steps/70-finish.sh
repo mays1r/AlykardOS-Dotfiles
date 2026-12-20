@@ -34,8 +34,10 @@ validate() {
 }
 
 summary() {
+  local desktop_label=none
+  if [[ "$DESKTOP_SHELL" == angelos ]]; then desktop_label=AlykardOS; fi
   hr
-  say "$(_ 'Done.' 'Готово.')  profile=${MODE}  shell=${DESKTOP_SHELL}  home=${HOME_DIR}"
+  say "$(_ 'Done.' 'Готово.')  profile=${MODE}  shell=${desktop_label}  home=${HOME_DIR}"
   if [[ "$DESKTOP_SHELL" == angelos ]] && given ANGELOS_THEME; then
     say "$(_ "Theme: $ANGELOS_THEME (later: Settings → Appearance)" "Тема: $ANGELOS_THEME (потом: Настройки → Оформление)")"
   fi

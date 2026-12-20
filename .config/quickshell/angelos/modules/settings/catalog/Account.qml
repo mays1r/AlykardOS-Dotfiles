@@ -242,7 +242,7 @@ CatPage {
         icon: "phone"
         CatToggle {
             label: I18n.t("Окно телефона", "The phone's window")
-            hint: I18n.t("Уведомления и сообщения телефона, его экран и приложения окнами, камера и микрофон — через KDE Connect и отладку по Wi-Fi. Открыть: поиск «Телефон» или angelos phonelink", "The phone's notifications and messages, its screen and apps as windows, its camera and mic — through KDE Connect and wireless debugging. Open: search «Phone» or angelos phonelink")
+            hint: I18n.t("Уведомления и сообщения телефона, его экран и приложения окнами, камера и микрофон — через KDE Connect и отладку по Wi-Fi. Открыть: поиск «Телефон» или alykard phonelink", "The phone's notifications and messages, its screen and apps as windows, its camera and mic — through KDE Connect and wireless debugging. Open: search «Phone» or alykard phonelink")
             checked: Config.system.phoneLink !== false
             onToggled: v => Config.system.phoneLink = v
         }
