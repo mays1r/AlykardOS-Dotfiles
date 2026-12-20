@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the angelOS live ISO (the shell: GitHub's main; the image profile: this tree's iso/) in a throwaway Arch
+# Legacy live ISO builder, separate from the AlykardOS dotfiles installer (the shell: GitHub's main; the image profile: this tree's iso/) in a throwaway Arch
 # container: mkarchiso needs root, the host needs only docker. The system inside the image is
 # installed by install.sh itself (iso/profile/airootfs/root/customize_airootfs.sh), so the ISO and
 # the script never drift apart.

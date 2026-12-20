@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reduce niri effects in games, optionally for any window covering an output.
+"""AlykardOS game mode reduces Niri effects for games or windows covering an output.
 
 AlykardOS's Settings → Appearance → Motion "off" (settings.json appearance.motion) keeps niri's
 animations off all the time, effects untouched; AlykardOS runs this once when it changes. A

@@ -1,3 +1,7 @@
+# AlykardOS · Nocturne
+
+Run `bash install.sh --check` before publishing desktop changes. Keep the installer and the English quick start in sync.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

@@ -1,4 +1,4 @@
-# angelOS desktop shell (installed with DESKTOP_SHELL=angelos)
+# AlykardOS desktop dependencies for the full Quickshell profile
 quickshell
 qt6-declarative
 qt6-5compat

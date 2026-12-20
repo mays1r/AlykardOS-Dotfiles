@@ -1,4 +1,4 @@
-# Third-party parts
+# AlykardOS · Third-party notices
 
 Upstream statement (AngelOS only, before the Nocturne changes; the unverified files below were removed or replaced):
 

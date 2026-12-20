@@ -1,4 +1,5 @@
-# Secrets / junk
+# Local AlykardOS state and private files
+*.qslog.old
 /.config/quickshell/angelos/owner/
 /.config/angelos/
 *.qslog
