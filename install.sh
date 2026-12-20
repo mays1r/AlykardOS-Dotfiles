@@ -144,6 +144,7 @@ PYEND
   else echo 'niri not installed. Validation skipped.'; fi
   exit 0
 fi
+source "$ROOT/installer/isolated.sh"
 case "${1:-}" in
   ""|-h|--help) ;;
   *) echo "AlykardOS: bash install.sh [--check|--help]" >&2; exit 2 ;;

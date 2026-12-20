@@ -50,7 +50,7 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/angelos"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 TXN="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/update-txn.py"
 NIRI_BIN="${NIRI_BIN:-niri}"   # tests point it elsewhere
-SYSTEM_UPGRADE="${SYSTEM_UPGRADE:-1}"
+SYSTEM_UPGRADE=0  # The dedicated user only updates its own dotfiles.
 PACMAN_DB="${PACMAN_DB:-/var/lib/pacman}"
 # UPDATE_UID: the tests run as a user even in CI's root container (the pkexec path)
 

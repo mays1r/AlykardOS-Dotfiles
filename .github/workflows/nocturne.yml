@@ -22,6 +22,26 @@ jobs:
       - name: Hardware profiles and Niri validation
         run: |
           bash install.sh --check
+      - name: Separate login smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/check-isolation.sh
+          useradd -m -U -s /bin/bash alykard
+          h=/home/alykard
+          mkdir "$h/src"
+          cp -a . "$h/src/"
+          touch "$h/.nocturne-profile"
+          chown -R alykard:alykard "$h"
+          cd "$h/src"
+          runuser -u alykard -- ./install.sh
+          test -x "$h/.local/bin/alykard"
+          test -f "$h/.config/quickshell/angelos/shell.qml"
+          test -f "$h/Pictures/Alykard/Eclipse.jpg"
+          runuser -u alykard -- niri validate -c "$h/.config/niri/config.kdl"
+          runuser -u alykard -- bash -c 'mkdir -p ~/.config/angelos; echo "{}" > ~/.config/angelos/settings.json'
+          runuser -u alykard -- ./install.sh
+          grep -Fx '{}' "$h/.config/angelos/settings.json"
       - name: Quickshell offscreen UI
         env:
           LEAK_MAX_KB: 8192

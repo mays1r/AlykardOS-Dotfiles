@@ -1,13 +1,17 @@
 # AlykardOS · Nocturne
 
-CachyOS dotfiles for Niri and Quickshell by [mays1r](https://github.com/mays1r).
+CachyOS · Niri · Quickshell | mays1r
 
-## Install
-
-Back up your dotfiles first. Run as your regular user.
+Requires system-wide Niri, Quickshell and desktop dependencies. Run from your regular login.
 
 ```sh
 git clone https://github.com/mays1r/AlykardOS-Dotfiles.git
 cd AlykardOS-Dotfiles
-./install.sh
+./install.sh --create
 ```
+
+Confirm with `CREATE` and set a password for the new local user. Log out and select **alykard → Niri**. Log back into your original account to return.
+
+Separate home, app data and user services. System packages and drivers are shared. No display manager replacement.
+
+`--audit` checks prior installer logs and Niri without installing. `--resume` retries interrupted provisioning of the dedicated account. For updates, run `git pull --ff-only && ./install.sh` inside the dedicated user's clone.
