@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Installer for AlykardOS — the pastel Niri rice (CachyOS / Arch).
+# AlykardOS · Nocturne by mays1r (CachyOS / Arch), based on AngelOS.
+# bash install.sh --check : validate this checkout without installing it.
 #
 # Run it with no arguments for the interactive setup: a pastel "stream" in the terminal
 # (gum menus, a hearts progress bar; gum is installed first when it is missing). Or drive it
@@ -18,7 +19,7 @@
 #                                  the theme (default yes); later: Settings → Appearance → Golden Gate
 #   FISH_DEFAULT=1|0               fish as the login shell. When fish is not installed yet it is
 #                                  installed, added to /etc/shells and made the login shell (chsh);
-#                                  asked interactively (default yes), unattended default 1. When fish
+#                                  off by default in Nocturne. When fish
 #                                  is there already nothing changes, unless FISH_DEFAULT=1 is given.
 #                                  fish's look comes with it: the pure prompt, fastfetch, eza, fzf…
 #                                  (packages/fish.txt)
@@ -58,20 +59,20 @@
 #   KB_VARIANT=,phonetic           optional XKB variants, one per layout, comma separated
 #   VOXTYPE_LANGUAGE=ru            dictation language (default: derived from KB_LAYOUTS)
 #   INSTALL_SDDM=1|0               SDDM login screen with the AlykardOS theme
-#                                  (default 1, or 0 together with SKIP_PACKAGES=1)
+#                                  (default 0 in Nocturne)
 #   MAIN_SCREEN=DP-1               the main screen (a niri output): the login's password field and
 #                                  the pointer, the lock (asked with two screens or more)
 #   DEVICE_ACCESS=1|0              let the user at the seat read the charge of wireless mice from
 #                                  their dongles: a udev rule that opens only the maker's interface
-#                                  without input (extras/hid-access; default 1, or 0 together with
-#                                  SKIP_PACKAGES=1)
+#                                  and grant input group and uinput access. Default 0.
+#                                  Only opt in if you need direct input access.
 #   SMOOTH_MEMORY=1|0              kernel memory settings that keep the picture from freezing when
-#                                  RAM fills up (extras/smooth-memory, a sysctl file; default 1)
+#                                  RAM fills up (extras/smooth-memory, a sysctl file; default 0)
 #   SKIP_PACKAGES=0|1              skip `pacman -Syu`
-#   ANGEL_NIRI=1|0                 angel-niri, AlykardOS's fork of niri (minimize, pixel looks, the
+#   ANGEL_NIRI=1|0                 angel-niri, MixaDoDs' fork of niri (minimize, pixel looks, the
 #                                  stream's privacy looks and pause, tearing in games): downloaded
 #                                  (SHA256-checked) or built, started from the next login instead
-#                                  of the niri package (default 1; undo:
+#                                  of the niri package (default 0; undo:
 #                                  ~/.config/quickshell/angelos/scripts/angel-niri-install.sh off)
 #   INSTALL_VOXTYPE=0|1            voice input binary (checksum-verified download)
 #   DOWNLOAD_VOXTYPE_MODEL=0|1     Whisper large-v3-turbo model (~1.6 GB)
@@ -122,12 +123,24 @@ set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 # Nocturne: keep stock Niri and the current login setup unless explicitly requested.
 : "${ANGEL_NIRI:=0}" "${INSTALL_SDDM:=0}" "${FISH_DEFAULT:=0}" "${DEVICE_ACCESS:=0}"
-: "${INTRO_SOUNDS:=0}" "${MINIMIZE_HOOK:=0}"
+: "${INTRO_SOUNDS:=0}" "${MINIMIZE_HOOK:=0}" "${SMOOTH_MEMORY:=0}"
 if [[ "${1:-}" == --check ]]; then
   bash "$ROOT/scripts/verify-nocturne.sh"
   printf 'AlykardOS · mays1r · '
   sh "$ROOT/.config/quickshell/angelos/scripts/alykard-hardware.sh"
-  if command -v niri >/dev/null; then niri validate -c "$ROOT/.config/niri/config.kdl"
+  if command -v niri >/dev/null; then
+    tmp_niri="$(mktemp -d)"
+    trap 'rm -rf -- "$tmp_niri"' EXIT
+    cp -R "$ROOT/.config/niri/." "$tmp_niri/"
+    python3 - "$tmp_niri" <<'PYEND'
+from pathlib import Path
+import sys
+for f in Path(sys.argv[1]).rglob('*.kdl'):
+    s = f.read_text()
+    if '@HOME@' in s:
+        f.write_text(s.replace('@HOME@', sys.argv[1]))
+PYEND
+    niri validate -c "$tmp_niri/config.kdl"
   else echo 'niri not installed. Validation skipped.'; fi
   exit 0
 fi

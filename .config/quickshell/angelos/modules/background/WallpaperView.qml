@@ -292,7 +292,8 @@ Item {
     ShaderEffectSource {
         id: fromSrc
         textureSize: Qt.size(Math.ceil(root.width * root.dpr), Math.ceil(root.height * root.dpr))
-        sourceItem: fromImg
+        // Release the outgoing full-screen render target once its transition ends.
+        sourceItem: root.progress < 1 ? fromImg : null
         hideSource: true
         live: root.progress < 1
         visible: false

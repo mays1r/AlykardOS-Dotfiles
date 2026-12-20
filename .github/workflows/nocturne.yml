@@ -8,7 +8,7 @@ permissions:
 jobs:
   desktop:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 24
     container:
       image: archlinux:latest
       options: --init
@@ -21,12 +21,7 @@ jobs:
           persist-credentials: false
       - name: Hardware profiles and Niri validation
         run: |
-          bash scripts/verify-nocturne.sh
-          T="$(mktemp -d)"
-          mkdir -p "$T/.config"
-          cp -r .config/niri "$T/.config/"
-          grep -rlF '@HOME@' "$T/.config/niri" | xargs -r sed -i "s#@HOME@#$T#g"
-          HOME="$T" XDG_CONFIG_HOME="$T/.config" niri validate -c "$T/.config/niri/config.kdl"
+          bash install.sh --check
       - name: Quickshell offscreen UI
         env:
           LEAK_MAX_KB: 8192

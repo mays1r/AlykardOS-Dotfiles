@@ -127,7 +127,7 @@ pacman_install() {
                 "Не поставились: ${PKG_FAILED[*]}  →  sudo pacman -S ${PKG_FAILED[*]}  (он скажет почему)")"
   fi
   # AlykardOS Meta tap reads the keyboards via evdev (issue #6); the group applies after re-login
-  [[ "$DESKTOP_SHELL" == angelos ]] && ! grep -qw input <<<"$(id -nG "$(id -un)")" && sudo usermod -aG input "$(id -un)" || true
+  [[ "$DESKTOP_SHELL" == angelos && "$DEVICE_ACCESS" == 1 ]] && ! grep -qw input <<<"$(id -nG "$(id -un)")" && sudo usermod -aG input "$(id -un)" || true
   # the same group may make a virtual mouse (mouse-coalesce in games): /dev/uinput is root's alone
   # unless a rule says so (Steam brings one; without Steam nothing did)
   # Bluetooth comes with AlykardOS (bluez) but a fresh system leaves its service off: the bar's
@@ -137,7 +137,7 @@ pacman_install() {
     sudo systemctl enable --now bluetooth.service >/dev/null 2>&1 || true
   fi
   local rule=/etc/udev/rules.d/70-angelos-uinput.rules
-  if [[ "$DESKTOP_SHELL" == angelos && ! -f "$rule" ]]; then
+  if [[ "$DESKTOP_SHELL" == angelos && "$DEVICE_ACCESS" == 1 && ! -f "$rule" ]]; then
     printf '# AlykardOS: the input group makes virtual input devices (mouse-coalesce)\nKERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"\n' |
       sudo tee "$rule" >/dev/null && sudo udevadm control --reload 2>/dev/null && sudo udevadm trigger --name-match=uinput 2>/dev/null || true
   fi

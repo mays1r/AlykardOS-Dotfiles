@@ -41,3 +41,23 @@ assert not json.loads((q/'data/sponsor.json').read_text())['endpoint']
 assert 'mays1r/AlykardOS-Dotfiles' in (q/'scripts/dotfiles-update.sh').read_text()
 PY
 echo 'Nocturne checks passed'
+# Test actual renderer dispatch in an isolated subshell with 15.3 GiB reported.
+sed -n '/^shell_env() {/,/^}/p' "$q/bin/angelos" > "$tmp/renderer.sh"
+simulate() (
+    export HOME="$tmp" SHELL_DIR="$PWD/$q" CONF_DIR="$tmp"
+    export ALYKARD_PROFILE="$1"
+    unset ANGELOS_SETTINGS_WARM ALYKARD_KEEP_MENU QSG_RHI_BACKEND QT_PLUGIN_PATH
+    if [[ -n ${2:-} ]]; then export ANGELOS_SETTINGS_WARM="$2"; fi
+    awk() { echo 16043212; }
+    set +e
+    source "$tmp/renderer.sh"
+    shell_env
+    printf '%s|%s|%s' "$ANGELOS_SETTINGS_WARM" "${ALYKARD_KEEP_MENU:-0}" "${QSG_RHI_BACKEND:-auto}"
+)
+[[ $(simulate intel-uhd) == '0|1|auto' ]]
+[[ $(simulate standard) == '1|0|auto' ]]
+[[ $(simulate intel-uhd 1) == '1|0|auto' ]]
+[[ $(simulate nvidia) == '1|0|auto' ]]
+echo vulkan > "$tmp/renderer"
+[[ $(simulate nvidia) == '1|0|vulkan' ]]
+echo 'Renderer checks passed'

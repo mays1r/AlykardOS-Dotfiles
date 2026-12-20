@@ -9,7 +9,7 @@ step() { STEPS+=("$1|$2|$3|$4"); }
 TMP_FILES=()
 TMP_DIRS=()
 cleanup() {
-  music_stop
+  if declare -F music_stop >/dev/null; then music_stop; fi
   [[ -n "${SUDO_KEEP:-}" ]] && kill "$SUDO_KEEP" 2>/dev/null
   ((${#TMP_FILES[@]})) && rm -f -- "${TMP_FILES[@]}"
   ((${#TMP_DIRS[@]})) && rm -rf -- "${TMP_DIRS[@]}"
