@@ -1,0 +1,30 @@
+name: Materialize Nocturne
+on:
+  push:
+    branches: [nocturne-import]
+    paths: ['nocturne/assemble.py']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'mays1r/AlykardOS-Dotfiles' && github.actor == 'mays1r'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import pinned base and apply Nocturne
+        run: |
+          set -euo pipefail
+          python3 nocturne/assemble.py "$RUNNER_TEMP/port"
+          cd "$RUNNER_TEMP/port"
+          git init -q
+          git add -f .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Nocturne based on AngelOS 58216c9"
+          cd "$GITHUB_WORKSPACE"
+          git fetch "$RUNNER_TEMP/port" HEAD
+          git read-tree --reset -u FETCH_HEAD
+          git restore --staged --worktree --source=HEAD .github/workflows/import.yml nocturne
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import AngelOS 58216c9 with AlykardOS Nocturne and Intel UHD profile'
+          git push origin HEAD:refs/heads/nocturne-import
