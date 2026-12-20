@@ -1,0 +1,23 @@
+{
+  "name": "AlykardOS",
+  "description": "Steam in AlykardOS's colours: heaven, hell and every circle, every palette — it follows the desktop on the fly. Written by AlykardOS (scripts/steam-theme.py); edits here are overwritten.",
+  "author": "AlykardOS",
+  "version": "1.0.0",
+  "tags": [
+    "AlykardOS",
+    "pixel",
+    "dark",
+    "light"
+  ],
+  "Steam-WebKit": "webkit.css",
+  "Patches": [
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": [
+        "colors.css",
+        "angelos.css"
+      ],
+      "TargetJs": "angelos.js"
+    }
+  ]
+}

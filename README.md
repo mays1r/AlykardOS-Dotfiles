@@ -1,64 +1,45 @@
-# ✦ AlykardOS · Nocturne 0.2
+# AlykardOS · Nocturne
+**mays1r**  /  CachyOS + Niri  /  Quickshell  /  RU · EN
 
-**mays1r** · CachyOS / Niri / Quickshell · RU + EN
+![Eclipse, Nocturne](Pictures/Alykard/Eclipse.jpg)
 
-Минималистичная панель в цветах тёмной стали, вина и слоновой кости. Вдохновение — Hellsing, Claymore и Berserk. Архитектурный ориентир — [AngelOS](https://github.com/MixaDoDs/AngelOS-Dotfiles). Код и оформление написаны отдельно для AlykardOS.
+Fork of [AngelOS by MixaDoDs](https://github.com/MixaDoDs/AngelOS-Dotfiles/tree/58216c915228ff14fb7e1d63889cfc2cdc87ab7e) · [MIT](LICENSE) · [Third-party notices](THIRD-PARTY.md)
 
-## Старт / Quick start
+## Установка для тестирования
+
+Это полная оболочка. Перед запуском сохрани свои dotfiles. Если стоит прототип 0.2, убери из своего Niri его автозапуск `spawn-at-startup "qs" "-c" "alykard"`. Не запускай обе панели одновременно.
 
 ```bash
-git clone https://github.com/mays1r/AlykardOS-Dotfiles.git
-cd AlykardOS-Dotfiles
+git clone https://github.com/mays1r/AlykardOS-Dotfiles.git Alykard-Nocturne
+cd Alykard-Nocturne
+bash install.sh --check
 bash install.sh
 ```
 
-Запускай от своего пользователя. В меню выбери язык, при необходимости установи зависимости (5), проверь конфиг (1), запусти предпросмотр (2). Каждый пункт выполняется отдельным запуском. Ctrl+C закрывает предпросмотр. Для установки выбери 3, затем запусти `qs -c alykard`.
+Запускай из терминала от своего пользователя. Проверка --check не устанавливает пакеты. Полный установщик может обновить систему, установить пакеты и изменить конфиги Niri, приложений и автозапуск. Прочитай сводку перед подтверждением. Установка SDDM, замена оболочки входа на fish и переход на angel-niri по умолчанию отключены в этой редакции. Обычный Niri поддерживает базовый рабочий стол. Для функций форка, включая специальные эффекты курсора и сворачивание, задай ANGEL_NIRI=1 при установке.
 
-Run as your normal user. Choose English, then dependencies (5), check (1), preview (2) or install (3). Run the menu again for each action. Stop preview with Ctrl+C. Start the installed panel with `qs -c alykard`.
+Для Nocturne выбери классический рабочий стол. В настройках доступны четыре стороны панели и язык RU/EN. Если был установлен AngelOS, его настройки сохраняются. Для применения нового облика выбери «Пресеты → Nocturne» и обои Pictures/Alykard/Eclipse.jpg. Технические пути ~/.config/angelos, ~/.config/quickshell/angelos и сервис angelos сохранены для совместимости. Установщик использует собственные резервные копии. Запускать два полных профиля одновременно нельзя.
 
-| Command | Действие / Action |
-|---|---|
-| bash install.sh --deps | Установка пакетов через pacman / Install dependencies |
-| bash install.sh --check | Проверка зависимостей и примера Niri / Check dependencies and sample config |
-| bash install.sh --preview | Предпросмотр из репозитория / Preview from checkout |
-| bash install.sh --panel | Установить только панель / Install panel only |
-| bash install.sh --update | Сохранить копию и обновить из текущей папки / Back up and replace from checkout |
-| bash install.sh --restore snapshot.XXXXXXXX | Вернуть копию по имени из журнала установки / Restore by printed backup name |
+### Производительность
 
-## Управление / Controls
-
-✦ открывает Fuzzel. RU/EN меняет язык панели независимо от установщика. Стрелка перемещает панель по кругу сверху → справа → снизу → слева. Выбор общий для всех экранов и хранится в ~/.config/alykard-panel.ini.
-
-✦ opens Fuzzel. RU/EN switches the panel language independently of the installer. The arrow cycles clockwise through all four edges. Settings persist across restarts and apply to all screens.
-
-## Niri
-
-Текущие настройки Niri не меняются. Для автозапуска добавь один раз в свой config.kdl после проверки панели / Optional autostart in your existing config.kdl:
-
-```kdl
-spawn-at-startup "qs" "-c" "alykard"
-```
-
-Если уже запущена другая панель, обе будут видны. В .config/niri лежит отдельный пример с Mod+Return (Kitty), Mod+D (Fuzzel) и Mod+Tab (обзор). В нём нет автоблокировки. Сохрани свои настройки экранов и клавиатуры.
-
-The bundled Niri sample has no automatic locking. Keep your existing monitor, input and lock settings. Other panels remain running.
-
-## Обновление / Update
+На i3-1215U с графикой Intel настройки создаются по запросу, а лаунчер остаётся готовым при достаточной памяти. На гибридной машине с NVIDIA действует прежняя логика Qt/EGL. Для всех платформ Nocturne оставляет анимацию интерфейса и тени, убирает постоянные эффекты сцены и предлагает статичный фон. Эффекты можно вернуть в настройках. Нет принудительной смены драйверов, разгона или глобального ограничения FPS.
 
 ```bash
-git pull --ff-only
-bash install.sh --update
+~/.local/bin/alykard hardware
+~/.local/bin/alykard settings
+~/.local/bin/alykard perf 30
 ```
 
-Перезапусти панель. Копии хранятся в ~/.local/state/alykard. Для удаления останови панель, убери строку автозапуска и перемести ~/.config/quickshell/alykard в резервное место. Пути учитывают XDG_CONFIG_HOME и XDG_STATE_HOME.
+Сравнивай CPU и PSS после прогрева в одной и той же сессии с одинаковыми мониторами и приложениями. Цифры в perf-budget.json — ориентиры upstream, не замеры на твоём ПК. Для диагностики можно задать ALYKARD_PROFILE=standard или intel-uhd в окружении процесса оболочки. Явное ANGELOS_SETTINGS_WARM=0 или 1 важнее автопрофиля.
 
-Restart the panel. Backups live in ~/.local/state/alykard. To uninstall, stop the panel, remove its autostart entry and move ~/.config/quickshell/alykard out of the config directory.
+### Обновление
 
-## Tests
+В каталоге клона выполни `git pull --ff-only`, затем `bash install.sh`. Для старого прототипа сохранена ветка [prototype-0.2](https://github.com/mays1r/AlykardOS-Dotfiles/tree/prototype-0.2). Оригинальные инструкции AngelOS для справки лежат в README.upstream.md и README.ru.upstream.md.
 
-```bash
-bash scripts/check.sh
-python scripts/test_panel.py  # PySide6-Essentials
-```
+## English
 
-Qt tests cover the panel component. Live Quickshell and Niri testing is still pending.
+Full desktop fork for testing. Back up your dotfiles and disable the old 0.2 panel autostart first. Use the commands above as a regular user. The installer can upgrade the system, install packages and change Niri, startup and application settings. Review its summary before accepting. SDDM, fish as login shell and the optional compositor fork are off by default. Pick the classic desktop, then Nocturne in Presets. Existing AngelOS settings and technical paths are shared. Use the hardware and perf commands above to check the selected profile and measure the running desktop.
+
+## Credits
+
+AlykardOS modifications, Nocturne theme and Eclipse artwork © 2026 mays1r, MIT. Upstream code © 2026 MixaDoDs and respective contributors, with all original notices retained. Three wallpapers and four samples marked as unverified upstream are excluded. The four sound cues are synthesized locally during assembly. The upstream CI definition is preserved as documentation. No private upstream owner tools are bundled.
