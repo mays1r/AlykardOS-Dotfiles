@@ -5,12 +5,14 @@
 
 Fork of [AngelOS by MixaDoDs](https://github.com/MixaDoDs/AngelOS-Dotfiles/tree/58216c915228ff14fb7e1d63889cfc2cdc87ab7e) · [MIT](LICENSE) · [Third-party notices](THIRD-PARTY.md)
 
+[Проверки Arch Linux, Niri и Quickshell](https://github.com/mays1r/AlykardOS-Dotfiles/actions/runs/50606883134) · [Desktop checks](https://github.com/mays1r/AlykardOS-Dotfiles/actions/runs/50606883134)
+
 ## Установка для тестирования
 
 Это полная оболочка. Перед запуском сохрани свои dotfiles. Если стоит прототип 0.2, убери из своего Niri его автозапуск `spawn-at-startup "qs" "-c" "alykard"`. Не запускай обе панели одновременно.
 
 ```bash
-git clone https://github.com/mays1r/AlykardOS-Dotfiles.git Alykard-Nocturne
+git clone --branch nocturne-import https://github.com/mays1r/AlykardOS-Dotfiles.git Alykard-Nocturne
 cd Alykard-Nocturne
 bash install.sh --check
 bash install.sh
