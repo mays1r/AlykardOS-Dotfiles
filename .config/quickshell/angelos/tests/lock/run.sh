@@ -56,7 +56,7 @@ cat >"$H/.config/angelos/settings.json" <<JSON
 {"setup": {"complete": true}, "stream": {"auto": false}, "y2k": {"sounds": false, "helper": false, "boot": false},
  "bar": {"metaTap": false}, "updates": {"autoCheck": false}, "system": {"nautilusDefaults": true},
  "appearance": {"px": 2, "fontScale": 1}, "wallpaper": {"fallback": "$wall"},
- "lock": {"stream": true, "replayDelay": 5}}
+ "lock": {"stream": true, "replay": true, "replayDelay": 5}}
 JSON
 
 log="${ANGELOS_TEST_LOG:-$T/qs.log}"

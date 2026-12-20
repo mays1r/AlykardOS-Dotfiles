@@ -2610,13 +2610,13 @@ Scope {
             const light = Presets.active === "light" && Config.appearance.motion === "off" && !Config.appearance.blur && !Config.wallpaper.live;
             Presets.apply("calm");
             // what «Лёгкий» switched off and «Спокойный» doesn't name is back at its default
-            const calm = Presets.active === "calm" && Config.appearance.motion === "calm" && Config.appearance.blur && Config.wallpaper.live && !Config.y2k.jokes;
+            const calm = Presets.active === "calm" && Config.appearance.motion === "calm" && Config.appearance.blur && !Config.wallpaper.live && !Config.y2k.jokes;
             const barWas = Config.bar.edge;
             Config.bar.edge = barWas === "top" ? "bottom" : "top";
             const id = Presets.save("  Мой стрим  ");
             Presets.apply("author");
             Config.bar.edge = barWas;
-            const author = Presets.active === "author" && Config.y2k.jokes;
+            const author = Presets.active === "author" && Config.y2k.jokes && Config.wallpaper.live;
             const differs = Presets.plan(id).length;
             Presets.apply(id);
             const mine = Presets.own.length === 1 && Presets.own[0].name === "Мой стрим" && Presets.active === "calm" && Config.bar.edge !== barWas && Presets.plan(id).length === 0 && !("game.enabled" in Presets.own[0].set) && !("setup.complete" in Presets.own[0].set);
@@ -2701,7 +2701,7 @@ Scope {
             const auto = Autostart.mine.length === 1 && Autostart.system.length === 1 && Autostart.has("chat") && Autostart.has("chat.desktop") && !Autostart.has("nope");
             Autostart.entries = [];
             report("programs", asked && pfailed && pclear && sizes === "|2 КБ|5 МБ|3,0 ГБ" && auto, "a removal asked " + asked + ", a failure kept " + pfailed + ", cleared " + pclear + "; sizes " + sizes + "; autostart split " + auto);
-            report("presets", began === "author" && nLight > 0 && nLight === lightPlan && light && calm && author && differs > 0 && mine && undone && gone && Presets.ipc("list").includes('"active":"author"'), "starts as " + began + "; light " + light + " (" + nLight + " settings); calm after it " + calm + "; author " + author + "; mine " + mine + " (" + differs + " differed); undone " + undone + "; removed " + gone);
+            report("presets", began === "nocturne" && nLight > 0 && nLight === lightPlan && light && calm && author && differs > 0 && mine && undone && gone && Presets.ipc("list").includes('"active":"author"'), "starts as " + began + "; light " + light + " (" + nLight + " settings); calm after it " + calm + "; author " + author + "; mine " + mine + " (" + differs + " differed); undone " + undone + "; removed " + gone);
             phase = "new-1012";
             return;
         }

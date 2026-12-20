@@ -90,6 +90,8 @@ driver() { # NAME FROM UNTIL
   cp "$T/settings.json" "$h/home/.config/angelos/settings.json"
   # the releases' wallpapers, as an install leaves them (Desktop 10's default background, previews)
   [[ -d "$DIR/../../../Pictures/AngelOS" ]] && mkdir -p "$h/home/Pictures" && ln -s "$(cd "$DIR/../../../Pictures/AngelOS" && pwd)" "$h/home/Pictures/AngelOS"
+  mkdir -p "$h/home/Pictures"
+  ln -s "$(cd "$DIR/../../../Pictures/Alykard" && pwd)" "$h/home/Pictures/Alykard"
   env -i PATH="$T/bin:$PATH" LANG=C.UTF-8 HOME="$h/home" USER="${USER:-angel}" \
     XDG_CONFIG_HOME="$h/home/.config" XDG_STATE_HOME="$h/home/.local/state" \
     XDG_CACHE_HOME="$h/home/.cache" XDG_DATA_HOME="$h/home/.local/share" XDG_RUNTIME_DIR="$h/rt" \
