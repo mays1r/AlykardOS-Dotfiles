@@ -2616,7 +2616,12 @@ Scope {
             const id = Presets.save("  Мой стрим  ");
             Presets.apply("author");
             Config.bar.edge = barWas;
-            const author = Presets.active === "author" && Config.y2k.jokes && Config.wallpaper.live;
+            const author = Presets.active === "author" && Config.y2k.jokes && Config.wallpaper.live && Config.windows.cobweb && Config.y2k.sparkles && Config.appearance.motion === "full" && Config.appearance.blur && Config.appearance.shadows && Config.wallpaper.transition !== "none";
+            Presets.apply("light");
+            Presets.apply("author");
+            Presets.apply("author");
+            const restored = Presets.active === "author" && Presets.undo() && Presets.active === "light";
+            Presets.apply("author");
             const differs = Presets.plan(id).length;
             Presets.apply(id);
             const mine = Presets.own.length === 1 && Presets.own[0].name === "Мой стрим" && Presets.active === "calm" && Config.bar.edge !== barWas && Presets.plan(id).length === 0 && !("game.enabled" in Presets.own[0].set) && !("setup.complete" in Presets.own[0].set);
@@ -2701,7 +2706,7 @@ Scope {
             const auto = Autostart.mine.length === 1 && Autostart.system.length === 1 && Autostart.has("chat") && Autostart.has("chat.desktop") && !Autostart.has("nope");
             Autostart.entries = [];
             report("programs", asked && pfailed && pclear && sizes === "|2 КБ|5 МБ|3,0 ГБ" && auto, "a removal asked " + asked + ", a failure kept " + pfailed + ", cleared " + pclear + "; sizes " + sizes + "; autostart split " + auto);
-            report("presets", began === "nocturne" && nLight > 0 && nLight === lightPlan && light && calm && author && differs > 0 && mine && undone && gone && Presets.ipc("list").includes('"active":"author"'), "starts as " + began + "; light " + light + " (" + nLight + " settings); calm after it " + calm + "; author " + author + "; mine " + mine + " (" + differs + " differed); undone " + undone + "; removed " + gone);
+            report("presets", began === "nocturne" && nLight > 0 && nLight === lightPlan && light && calm && author && restored && differs > 0 && mine && undone && gone && Presets.ipc("list").includes('"active":"author"'), "starts as " + began + "; light " + light + " (" + nLight + " settings); calm after it " + calm + "; author " + author + "; mine " + mine + " (" + differs + " differed); undone " + undone + "; removed " + gone);
             phase = "new-1012";
             return;
         }

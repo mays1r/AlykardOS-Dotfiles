@@ -325,7 +325,7 @@ def paper_picture(style, emblem_rows, emblem_pal, colors, hell, lang, text_rows,
         for a in art:
             lines.append(bg + " " * left + a + bg + " " * (PAPER - w - left) + "\x1b[0m")
     heads = {
-        "receipt": ("♡ " + tr(lang, "МАГАЗИН ANGELOS", "ANGELOS STORE") + " ♡", "⛧ " + tr(lang, "ДОГОВОР", "CONTRACT") + " ⛧"),
+        "receipt": ("♡ " + tr(lang, "МАГАЗИН ALYKARDOS", "ALYKARDOS STORE") + " ♡", "⛧ " + tr(lang, "ДОГОВОР", "CONTRACT") + " ⛧"),
         "scroll": ("✦ " + tr(lang, "СВИТОК ГЕРОЯ", "THE HERO'S SCROLL") + " ✦", "⛧ " + tr(lang, "СВИТОК ГРЕШНИКА", "THE SINNER'S SCROLL") + " ⛧"),
         "bios": ("AlykardOS BIOS v2004", "⛧ AlykardOS BIOS v2004 ⛧"),
     }
@@ -648,7 +648,7 @@ def modules(style, colors, hell):
 
     if style == "passport":
         # the data page: the fields beside the photo, the belongings, the machine-readable lines
-        head = tr(lang, "ПАСПОРТ · ANGELOS", "PASSPORT · ANGELOS") if not hell else "⛧ " + tr(lang, "ПАСПОРТ ГРЕШНИКА", "A SINNER'S PASSPORT") + " ⛧"
+        head = tr(lang, "ПАСПОРТ · ALYKARDOS", "PASSPORT · ALYKARDOS") if not hell else "⛧ " + tr(lang, "ПАСПОРТ ГРЕШНИКА", "A SINNER'S PASSPORT") + " ⛧"
         mods = [{"type": "custom", "format": "{#%s}%s{#}" % (sgr(accent, True), head)}] + circle + [
             {"type": "title", "key": tr(lang, "имя", "name"), "format": "{user-name}"},
             {"type": "title", "key": tr(lang, "выдан", "issued"), "format": "{host-name}"},
@@ -662,7 +662,7 @@ def modules(style, colors, hell):
         mods += gear_rows(keyw)
         mods += [{"type": "command", "key": tr(lang, "оценено", "valued"), "text": gear("{#%s}{total}{#}" % sgr(gold, True), total=True, zero=True, lang=lang)},
                  {"type": "title", "format": "{#%s}P<ANG<<{user-name}<<<<<<<<<<<<{#}" % sgr(dim)},
-                 {"type": "custom", "format": "{#%s}2004<<<<<<<ANGELOS<<<<<<<<<<<<{#}" % sgr(dim)}]
+                 {"type": "custom", "format": "{#%s}2004<<<<<<<ALYKARDOS<<<<<<<<<<<<{#}" % sgr(dim)}]
         return mods
 
     if style in ("scroll", "bios"):
@@ -807,7 +807,7 @@ def ours(path):
         text = path.read_text(errors="replace")
     except OSError:
         return True             # nothing there: ours to write
-    return text.startswith(MARK) or SHIPPED in text
+    return text.startswith((MARK, "// angelOS fastfetch style:")) or SHIPPED in text
 
 
 def write(path, text):

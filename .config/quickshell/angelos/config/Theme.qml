@@ -197,9 +197,9 @@ Singleton {
             nocturne: {
                 name: "Nocturne · mays1r",
                 dark: {
-                    desk: "#121117", face: "#211e25", faceAlt: "#38313b",
-                    text: "#f7edde", textDim: "#c4b7b7", accent: "#ef8194",
-                    accent2: "#c6c8d2", title1: "#82233c", title2: "#491c2d",
+                    desk: "#101014", face: "#1a191e", faceAlt: "#302d34",
+                    text: "#fff2dc", textDim: "#c5b8af", accent: "#e86b7d",
+                    accent2: "#dac3a4", title1: "#851c37", title2: "#410f20",
                     edge: "#110f15", sunken: "#17151c", shadow: "#09090d"
                 },
                 light: {

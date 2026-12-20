@@ -28,7 +28,7 @@
       "set": {
         "appearance.flavor": "nocturne",
         "appearance.opacity": 0.94,
-        "bar.startLabel": "Alykard",
+        "bar.startLabel": "AlykardOS",
         "bar.workspaceStyle": "icons",
         "wallpaper.live": false,
         "wallpaper.video": false,
@@ -59,13 +59,13 @@
       "hintRu": "Живой фон, помощник и дополнительные эффекты AlykardOS",
       "hintEn": "Live wallpaper, helper and extra AlykardOS effects",
       "pointsRu": [
-        "все анимации и эффекты",
+        "анимации, тени и переходы",
         "живые обои с событиями",
         "ангел шутит и подсказывает",
         "паутина, блёстки, лирика на панели"
       ],
       "pointsEn": [
-        "every animation and effect",
+        "motion, shadows and transitions",
         "live wallpapers with their events",
         "the angel jokes and gives tips",
         "cobwebs, sparkles, lyrics on the bar"
@@ -77,7 +77,23 @@
         "wallpaper.live": true,
         "wallpaper.video": true,
         "wallpaper.sceneSounds": true,
-        "y2k.settingsMusic": true
+        "y2k.settingsMusic": true,
+        "appearance.motion": "full",
+        "appearance.blur": true,
+        "appearance.shadows": true,
+        "wallpaper.transition": "mosaic-dither",
+        "wallpaper.liveEvents": true,
+        "wallpaper.liveStars": true,
+        "wallpaper.liveMeteors": true,
+        "wallpaper.liveWater": true,
+        "wallpaper.liveLights": true,
+        "y2k.heavenFx": true,
+        "windows.cobweb": true,
+        "lock.pixelate": true,
+        "lyrics.typewriter": true,
+        "lyrics.enabled": true,
+        "workspaces.heartAnim": "slide",
+        "bar.startLabel": "AlykardOS"
       }
     },
     {

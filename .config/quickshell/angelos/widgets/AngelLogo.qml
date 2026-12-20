@@ -101,7 +101,7 @@ Item {
 
             PxText {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "angel"
+                text: "Alykard"
                 font.family: Theme.fontTitle
                 font.pixelSize: root.fontSize
                 color: root.angel ? Theme.accent : Theme.text
@@ -115,7 +115,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: os.implicitWidth + root.pixel * 6
                 height: root.fontSize + root.pixel * 2
-                color: Theme.accent
+                color: Config.appearance.flavor === "nocturne" && Theme.dark ? Theme.title1 : Theme.accent
                 hiColor: Theme.mix(Theme.accent, "#ffffff", 0.45)
                 loColor: Theme.mix(Theme.accent, Theme.edge, 0.5)
                 PxText {
@@ -125,7 +125,7 @@ Item {
                     font.family: Theme.fontTitle
                     font.pixelSize: root.fontSize
                     font.bold: true
-                    color: Theme.selectText
+                    color: Config.appearance.flavor === "nocturne" && Theme.dark ? "#fff2dc" : Theme.selectText
                 }
             }
 

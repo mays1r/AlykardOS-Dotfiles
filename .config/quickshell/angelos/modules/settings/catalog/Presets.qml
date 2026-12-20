@@ -121,7 +121,7 @@ CatPage {
                                     id: go
                                     anchors.right: parent.right
                                     accent: !card.on
-                                    enabled: !card.on
+                                    enabled: !card.on || card.modelData.id === "author"
                                     text: I18n.t("Применить", "Apply")
                                     onClicked: Presets.apply(card.modelData.id)
                                 }
@@ -133,7 +133,7 @@ CatPage {
         }
         CatNote {
             dim: true
-            text: I18n.t("Набор меняет только вид: движение, эффекты, прозрачность, ангела, обои, блокировку. Остальное — твоё.", "A preset changes only the look: motion, effects, glass, the angel, wallpapers, lock. The rest stays yours.")
+            text: Motion.eco ? I18n.t("Эффекты приостановлены. Отключи экономию энергии в настройках питания.", "Effects paused. Turn off Eco mode in Power settings.") : Motion.gaming && Motion.still ? I18n.t("Игровой режим временно отключил эффекты.", "Game mode has temporarily paused effects.") : I18n.t("Набор меняет только вид: движение, эффекты, прозрачность, ангела, обои, блокировку. Остальное — твоё.", "A preset changes only the look: motion, effects, glass, the angel, wallpapers, lock. The rest stays yours.")
         }
         CatButton {
             present: Presets.canUndo

@@ -59,6 +59,10 @@ Singleton {
     // niri's animations: niri-game-mode is the one that writes them (cfg/game-mode.kdl); it
     // reads this setting, a run now applies it (the watching service keeps it)
     // The watcher reads the settings file, so flush the debounced change first.
+    function syncEffects() {
+        if (Config.ready)
+            sync.restart();
+    }
     onReductionChanged: if (Config.ready)
         sync.restart()
     onChosenChanged: if (Config.ready)
@@ -77,6 +81,6 @@ Singleton {
     }
     Process {
         id: niri
-        command: ["sh", "-c", "command -v niri-game-mode >/dev/null && exec niri-game-mode >/dev/null 2>&1; exit 0"]
+        command: [Quickshell.env("HOME") + "/.local/bin/niri-game-mode"]
     }
 }

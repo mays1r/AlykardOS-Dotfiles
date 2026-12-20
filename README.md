@@ -10,7 +10,9 @@ cd AlykardOS-Dotfiles
 ./install.sh --create
 ```
 
-Confirm with `CREATE` and set a password for the new local user. Log out and select **alykard → Niri**. Log back into your original account to return.
+Confirm with `CREATE` and set a password for the new local user. Log out and select **alykard → Niri (AlykardOS)**. Log back into your original account to return.
+
+Existing account missing its session? Run `./install.sh --session` from your regular login.
 
 Separate home, app data and user services. System packages and drivers are shared. No display manager replacement.
 

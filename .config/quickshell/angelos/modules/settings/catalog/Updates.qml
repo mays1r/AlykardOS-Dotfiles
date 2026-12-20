@@ -153,7 +153,7 @@ CatPage {
         }
         CatNote {
             present: !!Updates.repo && !Updates.blocked && !Updates.needsRestart
-            text: Updates.systemPackages >= 0 && !Updates.busy ? I18n.t("Система обновлена вместе с AlykardOS (пакетов: ", "The system was updated along with AlykardOS (packages: ") + Updates.systemPackages + ")." : I18n.t("«Обновить» сначала обновляет систему (pacman -Syu, спросит пароль администратора), потом AlykardOS — чтобы новой оболочке хватило свежих Quickshell и Qt.", "Update upgrades the system first (pacman -Syu, asks for the admin password), then AlykardOS — so the new shell gets a fresh enough Quickshell and Qt.")
+            text: I18n.t("Обновляются только файлы AlykardOS в этом профиле. Системные пакеты обновляются отдельно.", "Only AlykardOS files in this profile are updated. Update system packages separately.")
         }
         CatNote {
             present: Updates.needsRestart

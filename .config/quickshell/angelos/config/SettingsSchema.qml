@@ -52,7 +52,7 @@ JsonAdapter {
         property bool showMedia: true
         property bool showSeconds: false
         property string clockFormat: "auto" // auto (12 h in English, 24 h in Russian) | 24 | 12
-        property string startLabel: "Alykard"
+        property string startLabel: "AlykardOS"
         property string startButtonStyle: "classic" // the bar's Start button: classic (bevelled, the logo) | capsule (an XP-like "start" pill in the accent)
         property string startStyle: "classic" // classic (Win98 list) | win11 (centred, pinned grid) | tiles (Windows 10: all apps + live tiles) | fullscreen (iPhone-like app grid) | xmb (PSP) | spotlight (a search pill)
         property var startPinned: []        // desktop entry ids pinned in Start

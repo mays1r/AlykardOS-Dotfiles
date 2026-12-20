@@ -11,7 +11,7 @@ fonts, so the letters are the same size as the text wordmarks (Classic 95, Angel
 
 A dev tool: its output is pasted into widgets/Logos.js (no fonts needed at run time).
 AngelLogo scales an art pixel to fontSize / 9 × `scale`, the grid of the 9 px title
-font, so the rows here line up with "angel" set in it (each mark keeps the whole line
+font, so the rows here line up with "Alykard" set in it (each mark keeps the whole line
 box — ascent to descent — and pads it evenly, centred like the text).
 
   wordmark-art.py --pixeloid DIR --jacquard FILE [--preview out.png] [--js]
@@ -67,7 +67,7 @@ def rows(g):
 
 
 def windose(pix_bold):
-    angel = render(pix_bold, 9, "angel")
+    angel = render(pix_bold, 9, "Alykard")
     s = render(pix_bold, 9, "S")
     h = angel.shape[0]
     top = int(np.nonzero(s.any(1))[0].min())        # cap height rows
@@ -150,13 +150,13 @@ PALETTE = {  # preview colours (a pink dark theme); the shell uses the theme's
 def preview(marks, out, pix_regular):
     scale = 2       # an 18 px title: the 9 px grid at 2 screen px
     blocks = []
-    # the reference: "angel" + "OS" set in the title font as AngelLogo does (18 px)
+    # the reference: "Alykard" + "OS" set in the title font as AngelLogo does (18 px)
     ft = ImageFont.truetype(pix_regular, 18)
     ref = Image.new("RGBA", (200, 30), (0, 0, 0, 0))
     d = ImageDraw.Draw(ref)
     d.fontmode = "1"
-    d.text((0, 2), "angel", font=ft, fill=PALETTE["o"])
-    d.text((int(ft.getlength("angel")), 2), "OS", font=ImageFont.truetype(pix_regular.replace(".ttf", "-Bold.ttf"), 18), fill=PALETTE["x"])
+    d.text((0, 2), "Alykard", font=ft, fill=PALETTE["o"])
+    d.text((int(ft.getlength("Alykard")), 2), "OS", font=ImageFont.truetype(pix_regular.replace(".ttf", "-Bold.ttf"), 18), fill=PALETTE["x"])
     blocks.append(("angel (text)", ref))
     for name, (rws, sc) in marks.items():
         px = scale * sc

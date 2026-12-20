@@ -32,6 +32,62 @@ isolated_home() {
 as_profile() {
   sudo -H -u "$account" -- /usr/bin/env -i HOME="$dest" USER="$account" LOGNAME="$account" LANG=C.UTF-8 PATH=/usr/bin:/bin "$@"
 }
+install_session() {
+  local launcher=/usr/local/bin/alykard-niri-session
+  local entry=/usr/share/wayland-sessions/niri-alykardos.desktop
+  [[ -x /usr/bin/niri ]] || stop 'System Niri is missing.'
+  as_profile /usr/bin/test -x "$dest/.local/bin/alykard" || stop 'Missing AlykardOS launcher.'
+  as_profile /usr/bin/bash -c 'cd "$HOME" && /usr/bin/niri validate -c "$HOME/.config/niri/config.kdl"'
+  local file
+  for file in "$launcher" "$entry"; do
+    [[ ! -L "$file" && ( ! -e "$file" || -f "$file" ) ]] || stop "Unexpected session path: $file"
+    if [[ -f "$file" ]] && ! grep -Fxq '# Managed by AlykardOS' "$file"; then
+      if [[ "$file" == "$launcher" ]]; then
+        cmp -s "$file" - <<'OLD' || stop "Unrecognized launcher: $file"
+#!/bin/sh
+[ "$(id -un)" = "alykard" ] || exit 1
+exec /usr/bin/niri "$@"
+OLD
+      else
+        cmp -s "$file" - <<'OLD' || stop "Unrecognized session: $file"
+[Desktop Entry]
+Name=Niri (AlykardOS)
+Comment=AlykardOS desktop on Niri
+Exec=/usr/local/bin/alykard-niri-session
+Type=Application
+DesktopNames=niri
+OLD
+      fi
+    fi
+  done
+  sudo /usr/bin/install -D -m 0755 -o root -g root /dev/stdin "$launcher" <<'LAUNCH'
+#!/bin/sh
+# Managed by AlykardOS
+set -eu
+[ "$(/usr/bin/id -un)" = alykard ] && [ "$HOME" = /home/alykard ] && [ -f "$HOME/.nocturne-profile" ] || exit 1
+cd "$HOME"
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+export XDG_CONFIG_HOME="$HOME/.config" XDG_CURRENT_DESKTOP=niri XDG_SESSION_TYPE=wayland
+unset NIRI_CONFIG
+mkdir -p "$HOME/.local/state/alykard"
+exec >>"$HOME/.local/state/alykard/session.log" 2>&1
+date -Is
+if [ -x /usr/bin/niri-session ]; then
+    exec /usr/bin/niri-session
+fi
+exec /usr/bin/niri --session
+LAUNCH
+  sudo /usr/bin/install -D -m 0644 -o root -g root /dev/stdin "$entry" <<'DESKTOP'
+[Desktop Entry]
+# Managed by AlykardOS
+Name=Niri (AlykardOS)
+Comment=AlykardOS Nocturne
+Exec=/usr/local/bin/alykard-niri-session
+Type=Application
+DesktopNames=niri;
+DESKTOP
+  echo 'Select alykard + Niri (AlykardOS). To return, choose your original account and session.'
+}
 provision() {
   [[ $EUID != 0 && -t 0 ]] || stop 'Run as your normal user in a terminal.'
   cd /
@@ -53,6 +109,10 @@ provision() {
   fi
   [[ $(getent passwd "$account" | cut -d: -f6) == "$dest" && ! -L "$dest" ]] || stop 'Unexpected home.'
   as_profile /usr/bin/test -f "$dest/.nocturne-profile" || stop 'Not a Nocturne account.'
+  if [[ $1 == --session ]]; then
+    install_session
+    return
+  fi
   local checkout="$dest/AlykardOS-Dotfiles"
   if ! as_profile /usr/bin/test -d "$checkout/.git"; then
     as_profile /usr/bin/git clone -- "$repo" "$checkout"
@@ -60,12 +120,12 @@ provision() {
   as_profile /usr/bin/bash -c 'cd "$HOME/AlykardOS-Dotfiles" && ./install.sh --check && ./install.sh'
   echo "Set the password for the separate alykard login (also resets it on --resume)."
   sudo /usr/bin/passwd "$account"
-  echo 'Log out and select alykard + Niri. Log back into your original account to return.'
+  install_session
 }
 case "${1:-}" in
   --audit) audit; exit 0 ;;
-  --create|--resume) provision "$1"; exit 0 ;;
-  --help|-h) echo 'Original login: --audit | --check | --create | --resume. Dedicated alykard login: ./install.sh'; exit 0 ;;
+  --create|--resume|--session) provision "$1"; exit 0 ;;
+  --help|-h) echo 'Original login: --audit | --check | --create | --resume | --session. Dedicated alykard login: ./install.sh'; exit 0 ;;
   "") isolated_home ;;
   *) stop 'Unknown option. Use --help.' ;;
 esac
