@@ -1,0 +1,4 @@
+include "cfg/layout.kdl"
+include "cfg/keys.kdl"
+spawn-at-startup "qs" "-c" "alykard"
+include optional=true "cfg/user.kdl"

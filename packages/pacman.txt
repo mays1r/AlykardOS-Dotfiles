@@ -1,0 +1,4 @@
+niri
+quickshell
+fuzzel
+kitty
