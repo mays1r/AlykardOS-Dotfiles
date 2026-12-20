@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """AlykardOS Recovery: the game's progress and every setting, kept on the user's own GitHub (a
-private repository, angelos-save) or in a file, and brought back on another computer or after a
+private repository, alykardos-save) or in a file, and brought back on another computer or after a
 reinstall. gh holds the login; AlykardOS keeps no token.
 
   recovery.py status                 JSON {gh, login, repo, exists, last, files}
@@ -32,7 +32,7 @@ HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
 STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state")
 CACHE = Path(os.environ.get("XDG_CACHE_HOME") or HOME / ".cache")
-REPO = "angelos-save"
+REPO = "alykardos-save"
 KEEP = [
     CONFIG / "angelos/settings.json",
     CONFIG / "angelos/save.json",
@@ -138,7 +138,7 @@ def git(repo_dir, *args):
 
 
 def clone(login):
-    d = CACHE / "angelos/recovery-repo"
+    d = CACHE / "alykardos/recovery-repo"
     url = f"https://github.com/{login}/{REPO}.git"
     if (d / ".git").exists():
         git(d, "remote", "set-url", "origin", url)

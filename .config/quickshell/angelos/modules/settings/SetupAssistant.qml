@@ -1144,7 +1144,7 @@ Item {
                     width: parent.width
                     wrapMode: Text.Wrap
                     color: Recovery.exists ? Theme.accent : Theme.text
-                    text: !Recovery.checked || Recovery.login === "" ? I18n.t("Ищу твоё сохранение AlykardOS…", "Looking for your AlykardOS save…") : Recovery.exists ? I18n.t("Нашёл твоё сохранение: ", "Found your save: ") + (Recovery.last || "?") + I18n.t(". Вернуть прогресс и все настройки?", ". Bring back your progress and every setting?") : I18n.t("Сохранений пока нет. AlykardOS будет сам раз в день сохранять прогресс и настройки в твой приватный репозиторий angelos-save — на другом компьютере вернёшь их здесь же.", "No saves yet. AlykardOS will save your progress and settings into your private repository angelos-save once a day; on another computer you bring them back right here.")
+                    text: !Recovery.checked || Recovery.login === "" ? I18n.t("Ищу твоё сохранение AlykardOS…", "Looking for your AlykardOS save…") : Recovery.exists ? I18n.t("Нашёл твоё сохранение: ", "Found your save: ") + (Recovery.last || "?") + I18n.t(". Вернуть прогресс и все настройки?", ". Bring back your progress and every setting?") : I18n.t("Сохранений пока нет. AlykardOS будет сам раз в день сохранять прогресс и настройки в твой приватный репозиторий alykardos-save — на другом компьютере вернёшь их здесь же.", "No saves yet. AlykardOS will save your progress and settings into your private repository alykardos-save once a day; on another computer you bring them back right here.")
                 }
                 PxButton {
                     visible: Recovery.exists

@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.config
 
 // Recovery: the game's progress and every setting on the user's own GitHub (a private repo,
-// angelos-save) or in a file (scripts/recovery.py). With gh logged in it saves once a day by
+// alykardos-save) or in a file (scripts/recovery.py). With gh logged in it saves once a day by
 // itself (Config.recovery.auto); the setup wizard's GitHub step offers to restore a save it
 // finds, and so does Settings → Account → Recovery. gh keeps the login, AlykardOS no token.
 Singleton {
