@@ -100,7 +100,7 @@ Item {
     }
 
     // ---- how people write ----
-    readonly property var emotes: [":3", "))", ")))", "xD", "♡", "🥺", "KEKW", "OMEGALUL", "<3", "😭", "💀", "uwu", ">_<", "^^"]
+    readonly property var emotes: [":3", "))", ")))", "xD", "✦", "🥺", "KEKW", "OMEGALUL", "<3", "😭", "💀", "uwu", ">_<", "^^"]
     function pick(list) {
         return list[Math.floor(Math.random() * list.length)];
     }
@@ -206,20 +206,20 @@ Item {
     }
 
     // ---- what they say ----
-    readonly property var idleLines: [I18n.t("ждём ангела", "waiting for angel"), "brb?", I18n.t("кто тут", "who's here"), I18n.t("какие обои красивые", "love this wallpaper"), I18n.t("пароль не подсматриваем 👀", "no peeking at the password 👀"), I18n.t("пейте воду, чат", "drink water, chat"), "OMG kawaii", I18n.t("ангел возвращайся", "angel come back"), "♡♡♡", "internet angel ✧", I18n.t("перерыв затянулся", "long break huh"), "W", "lol", I18n.t("чат живой?", "chat alive?"), I18n.t("я просто посмотреть", "just lurking"), I18n.t("всем привет", "hi all"), I18n.t("о, я успел", "oh I made it"), I18n.t("что я пропустил", "what did I miss"), I18n.t("ору с этого стрима", "this stream lmao"), I18n.t("а музыку можно громче", "turn the music up"), I18n.t("я спать скоро", "going to sleep soon"), I18n.t("у кого ещё ночь", "who else is up at night"), I18n.t("ангел лучшая", "angel is the best"), I18n.t("скучно без неё", "boring without her"), I18n.t("кто-нибудь знает когда она вернётся", "anyone know when she's back"), I18n.t("сижу с чаем", "sitting here with tea"), I18n.t("лайк поставил", "liked"), I18n.t("я с работы смотрю тихонько", "watching from work quietly")]
+    readonly property var idleLines: [I18n.t("ждём ангела", "waiting for angel"), "brb?", I18n.t("кто тут", "who's here"), I18n.t("какие обои красивые", "love this wallpaper"), I18n.t("пароль не подсматриваем 👀", "no peeking at the password 👀"), I18n.t("пейте воду, чат", "drink water, chat"), "OMG kawaii", I18n.t("ангел возвращайся", "angel come back"), "✦✦✦", "internet angel ✧", I18n.t("перерыв затянулся", "long break huh"), "W", "lol", I18n.t("чат живой?", "chat alive?"), I18n.t("я просто посмотреть", "just lurking"), I18n.t("всем привет", "hi all"), I18n.t("о, я успел", "oh I made it"), I18n.t("что я пропустил", "what did I miss"), I18n.t("ору с этого стрима", "this stream lmao"), I18n.t("а музыку можно громче", "turn the music up"), I18n.t("я спать скоро", "going to sleep soon"), I18n.t("у кого ещё ночь", "who else is up at night"), I18n.t("ангел лучшая", "angel is the best"), I18n.t("скучно без неё", "boring without her"), I18n.t("кто-нибудь знает когда она вернётся", "anyone know when she's back"), I18n.t("сижу с чаем", "sitting here with tea"), I18n.t("лайк поставил", "liked"), I18n.t("я с работы смотрю тихонько", "watching from work quietly")]
     readonly property var replyLines: [I18n.t("реал", "real"), "+", I18n.t("ахахах", "lmao"), I18n.t("база", "based"), I18n.t("согл", "agreed"), I18n.t("ты тут каждый день лол", "you're here every day lol"), I18n.t("привет!!", "hi!!"), I18n.t("не, ну это правда", "no but that's true"), I18n.t("чё", "what"), I18n.t("ору", "dying"), I18n.t("ты чего", "you ok"), "^", I18n.t("плюсую", "this")]
     readonly property var questionLines: [I18n.t("кто с первого дня тут?", "who's here since day one?"), I18n.t("а вы откуда все?", "where's everyone from?"), I18n.t("чат, что слушаете?", "chat, what are you listening to?"), I18n.t("кто тоже не спит?", "who else can't sleep?")]
-    readonly property var emoteOnly: ["♡", "♡♡♡", "KEKW", ":3", "🥺", ")))", "uwu", "💀", "OMEGALUL", "<3 <3"]
-    readonly property var loneBot: [I18n.t("зрителей: 0. все с чего-то начинали ♡", "viewers: 0. everyone starts somewhere ♡"), I18n.t("эхо… эхо…", "echo… echo…"), I18n.t("стрим идёт, даже если никто не смотрит", "the stream is on even if nobody watches"), I18n.t("день {d}. зрители придут, обещаю", "day {d}. viewers will come, promise")]
+    readonly property var emoteOnly: ["✦", "✦✦✦", "KEKW", ":3", "🥺", ")))", "uwu", "💀", "OMEGALUL", "<3 <3"]
+    readonly property var loneBot: [I18n.t("зрителей: 0. все с чего-то начинали ✦", "viewers: 0. everyone starts somewhere ✦"), I18n.t("эхо… эхо…", "echo… echo…"), I18n.t("стрим идёт, даже если никто не смотрит", "the stream is on even if nobody watches"), I18n.t("день {d}. зрители придут, обещаю", "day {d}. viewers will come, promise")]
     readonly property var typingLines: [I18n.t("она печатает", "she's typing"), I18n.t("вижу сердечки", "I see hearts"), I18n.t("давай давай", "go go go"), I18n.t("чат тихо", "chat quiet"), I18n.t("вернулась!!", "she's back!!"), I18n.t("ОНА ТУТ", "SHE'S HERE")]
     readonly property var fastLines: [I18n.t("скорость печати 😳", "that typing speed 😳"), I18n.t("пальцы-молнии", "lightning fingers"), "COMBO!!", I18n.t("спидран пароля", "password speedrun")]
     readonly property var eraseLines: [I18n.t("стирает… сомневается", "erasing… doubting"), I18n.t("опечатка бывает", "typo happens"), "backspace arc", I18n.t("думай думай", "think think")]
     readonly property var capsLines: [I18n.t("КАПС", "CAPS"), I18n.t("капс включён!!", "caps lock is on!!"), I18n.t("ПОЧЕМУ МЫ КРИЧИМ", "WHY ARE WE YELLING")]
-    readonly property var winLines: ["GG", "♡♡♡", I18n.t("УРА", "YAY"), I18n.t("она вернулась!!", "she's back!!"), I18n.t("с возвращением", "welcome back"), "W", "LETSGO"]
+    readonly property var winLines: ["GG", "✦✦✦", I18n.t("УРА", "YAY"), I18n.t("она вернулась!!", "she's back!!"), I18n.t("с возвращением", "welcome back"), "W", "LETSGO"]
     readonly property var failLines: ["F", "F", "F", "💀", I18n.t("мимо", "miss"), "KEKW", I18n.t("ахахах", "lmao"), I18n.t("бывает", "it happens")]
     readonly property var mouseLines: [I18n.t("мышка дёрнулась 👀", "the mouse moved 👀"), I18n.t("кто-то есть?", "someone there?"), I18n.t("кот прошёл по столу", "a cat walked on the desk")]
     readonly property var replayLines: [I18n.t("о повтор", "oh a replay"), I18n.t("что там ничего не видно 😭", "can't see a thing 😭"), I18n.t("блюр спасает приватность", "blur saves privacy"), I18n.t("я помню этот момент", "I remember this"), I18n.t("клипните кто-нибудь", "someone clip it")]
-    readonly property var scLines: [I18n.t("на кофе ♡", "for coffee ♡"), I18n.t("спасибо за стримы", "thanks for the streams"), I18n.t("ангел ты лучшая", "angel you're the best"), I18n.t("за обои", "for the wallpaper"), I18n.t("купи себе пиццу", "buy yourself a pizza")]
+    readonly property var scLines: [I18n.t("на кофе ✦", "for coffee ✦"), I18n.t("спасибо за стримы", "thanks for the streams"), I18n.t("ангел ты лучшая", "angel you're the best"), I18n.t("за обои", "for the wallpaper"), I18n.t("купи себе пиццу", "buy yourself a pizza")]
 
     // what was on screen when it locked: said once each, by whoever
     property var contextLeft: []
@@ -228,7 +228,7 @@ Item {
         const out = [];
         const kindLines = ({
                 "game": [I18n.t("{app} на паузе? я только зашёл", "{app} paused? just got here"), I18n.t("GG в {app}?", "GG in {app}?"), I18n.t("опять {app} до утра", "{app} till dawn again")],
-                "code": [I18n.t("в {app} что-то не собирается, ушла за чаем", "something in {app} won't build, went for tea"), I18n.t("кодит в {app} ♡", "coding in {app} ♡"), I18n.t("коммит хоть сделала?", "did you at least commit?")],
+                "code": [I18n.t("в {app} что-то не собирается, ушла за чаем", "something in {app} won't build, went for tea"), I18n.t("кодит в {app} ✦", "coding in {app} ✦"), I18n.t("коммит хоть сделала?", "did you at least commit?")],
                 "terminal": [I18n.t("в терминале что-то крутилось 👀", "something was running in the terminal 👀"), "sudo make me a sandwich"],
                 "browser": [I18n.t("вкладок открыто: да", "tabs open: yes"), I18n.t("что гуглила 👀", "what were you googling 👀")],
                 "chat": [I18n.t("в {app} кто-то ждёт ответа", "someone in {app} waits for a reply"), I18n.t("не отвечай им побудь с нами", "don't answer them, stay with us")],
@@ -266,7 +266,7 @@ Item {
         contextLeft = contextLines();
         post(viewers > 0 ? I18n.t("стрим начался · день {d}", "stream started · day {d}") : I18n.t("стрим начался · день {d} · пока никого", "stream started · day {d} · nobody yet"), "bot");
         if (viewers > 0)
-            wave([I18n.t("привет", "hi"), I18n.t("приветик", "hiii"), "o/", I18n.t("первый", "first"), "♡"], Math.min(4, viewers), 900);
+            wave([I18n.t("привет", "hi"), I18n.t("приветик", "hiii"), "o/", I18n.t("первый", "first"), "✦"], Math.min(4, viewers), 900);
         next.restart();
     }
 
@@ -285,7 +285,7 @@ Item {
             root.peak = Math.max(root.peak, root.viewers);
             for (const m of [10, 50, 100, 500, 1000, 2000])
                 if (before < m && root.viewers >= m && root.elapsed > 3)
-                    root.alert("milestone", I18n.t("%1 зрителей!!", "%1 viewers!!").arg(m), I18n.t("спасибо, что вы тут ♡", "thank you for being here ♡"));
+                    root.alert("milestone", I18n.t("%1 зрителей!!", "%1 viewers!!").arg(m), I18n.t("спасибо, что вы тут ✦", "thank you for being here ✦"));
             const m = root.elapsed / 60;
             if (root.elapsed % 60 === 0 && [1, 5, 15, 30, 60, 120].includes(m))
                 root.say(m === 1 ? [I18n.t("уже минуту AFK", "a minute AFK already")] : m < 30 ? [I18n.t("уже %1 мин без ангела", "%1 min without angel").arg(m), I18n.t("стример ты где??", "streamer where are you??")] : [I18n.t("%1 минут… чат засыпает 💤", "%1 minutes… chat is falling asleep 💤").arg(m)], [I18n.t("перерыв: %1 мин", "break: %1 min").arg(m)]);
@@ -375,13 +375,13 @@ Item {
             alert("raid", I18n.t("РЕЙД! %1", "RAID! %1").arg(p.nick), I18n.t("ведёт %1 зрителей", "brings %1 viewers").arg(n));
             target += n;
             viewers += n;
-            wave([I18n.t("РЕЙД", "RAID"), I18n.t("привет из рейда", "hi from the raid"), "o/", "♡"], 5, 600);
+            wave([I18n.t("РЕЙД", "RAID"), I18n.t("привет из рейда", "hi from the raid"), "o/", "✦"], 5, 600);
         } else if (viewers > 10 && r < 0.4) {
             const p = person();
-            alert("follow", I18n.t("новый подписчик", "new follower"), p.nick + " ♡");
+            alert("follow", I18n.t("новый подписчик", "new follower"), p.nick + " ✦");
         } else if (viewers > 20 && r < 0.5) {
             const p = people[Math.floor(Math.random() * Math.min(10, people.length))];
-            alert("sub", I18n.t("%1 с нами уже %2 мес.", "%1 subscribed for %2 months").arg(p.nick).arg(Math.max(1, p.months)), I18n.t("спасибо за поддержку ♡", "thank you for the support ♡"));
+            alert("sub", I18n.t("%1 с нами уже %2 мес.", "%1 subscribed for %2 months").arg(p.nick).arg(Math.max(1, p.months)), I18n.t("спасибо за поддержку ✦", "thank you for the support ✦"));
         }
     }
 
@@ -698,7 +698,7 @@ Item {
         }
         PxText {
             anchors.verticalCenter: parent.verticalCenter
-            text: Config.lock.streamTitle || (root.seen.app ? I18n.t("ушла из %1 на перерыв ♡ скоро вернусь", "left %1 for a break ♡ brb").arg(root.seen.app) : I18n.t("ангел ушёл на перерыв ♡ скоро вернусь", "angel is on a break ♡ be right back"))
+            text: Config.lock.streamTitle || (root.seen.app ? I18n.t("ушла из %1 на перерыв ✦ скоро вернусь", "left %1 for a break ✦ brb").arg(root.seen.app) : I18n.t("ангел ушёл на перерыв ✦ скоро вернусь", "angel is on a break ✦ be right back"))
             color: "#ffffff"
             style: Text.Outline
             styleColor: Theme.edge

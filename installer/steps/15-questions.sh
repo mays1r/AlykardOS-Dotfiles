@@ -173,6 +173,6 @@ review() {
               "$(_ 'Change the answers' 'Изменить ответы')" "$(_ 'Quit — nothing changed' 'Выйти — ничего не изменено')")"
   case "$answer" in
     2) ANGELOS_SELF_UPDATED=1 exec bash "$ROOT/install.sh" "${ARGS[@]}" ;;
-    3) say "$(_ 'Nothing changed. See you ♡' 'Ничего не изменено. До встречи ♡')"; exit 0 ;;
+    3) say "$(_ 'Nothing changed. See you ✦' 'Ничего не изменено. До встречи ✦')"; exit 0 ;;
   esac
 }

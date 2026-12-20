@@ -129,7 +129,7 @@ Item {
             if (root.mood === "sleep" && length <= 1)
                 root.set("idle", I18n.t("а? я не сплю!", "huh? I'm awake!"), 1200);
             else if (length > 0)
-                root.set("peek", I18n.t("не подглядываю ♡", "not peeking ♡"), 2500);
+                root.set("peek", I18n.t("не подглядываю ✦", "not peeking ✦"), 2500);
             else
                 root.set("idle", "", 0);
         }

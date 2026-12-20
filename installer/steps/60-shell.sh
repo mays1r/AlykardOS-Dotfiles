@@ -214,7 +214,7 @@ setup_fish_shell() {
     as_root chsh -s "$fish" "$user" ||
       { warn "$(_ "Could not change the login shell: chsh -s $fish" "Не удалось сменить оболочку входа: chsh -s $fish")"; return 0; }
   fi
-  say "$(_ 'fish is your login shell from the next login ♡' 'fish — оболочка входа со следующего входа ♡')"
+  say "$(_ 'fish is your login shell from the next login ✦' 'fish — оболочка входа со следующего входа ✦')"
   fish_prompt_fallback
 }
 

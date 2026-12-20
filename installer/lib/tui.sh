@@ -14,7 +14,7 @@
 
 # ── palette (truecolor; NEEDY-GIRL pastel) ───────────────────────────────────
 
-P_PINK='#ef8194' P_HOT='#dc536d' P_LILAC='#c6c8d2' P_CREAM='#f7edde' P_DIM='#c4b7b7'
+P_PINK='#ff5964' P_HOT='#e63747' P_LILAC='#cb817c' P_CREAM='#f7edde' P_DIM='#c4b7b7'
 
 TUI=0
 tui_detect() {
@@ -44,12 +44,12 @@ off() { ((COLOR)) && printf '\033[0m'; return 0; }
 # a random line of the "stream chat" (en/ru)
 # shellcheck disable=SC2034  # read through the nameref in chat_line
 CHAT_EN=(
-  "chat is going feral rn ♡"
+  "chat is going feral rn ✦"
   "don't close the stream, we're installing!!"
   "+1000 followers if this config validates"
   "brb, pacman is thinking. so am i"
   "the wallpapers are so cute i might cry"
-  "like, subscribe and reboot ♡"
+  "like, subscribe and reboot ✦"
   "omg a pixel font in 2026?? iconic"
   "mods, pin the backup folder pls"
   "no thoughts, only niri"
@@ -57,12 +57,12 @@ CHAT_EN=(
 )
 # shellcheck disable=SC2034  # read through the nameref in chat_line
 CHAT_RU=(
-  "чат, держитесь, ставим!! ♡"
+  "чат, держитесь, ставим!! ✦"
   "не закрывайте стрим, идёт установка"
   "+1000 подписчиков, если конфиг пройдёт проверку"
   "pacman думает. я тоже"
   "обои такие милые, я сейчас заплачу"
-  "лайк, подписка, перезагрузка ♡"
+  "лайк, подписка, перезагрузка ✦"
   "пиксельный шрифт в 2026?? легенда"
   "модеры, закрепите папку с бэкапами"
   "ни одной мысли, только niri"
@@ -258,7 +258,7 @@ ui_input() {
 
 # ── progress ─────────────────────────────────────────────────────────────────
 
-# ui_progress N TOTAL LABEL: ♥♥♥♥♡♡♡♡♡♡ 40%  label — on a terminal only (logs stay as they were)
+# ui_progress N TOTAL LABEL: ◆◆◆◆✦✦✦✦✦✦ 40%  label — on a terminal only (logs stay as they were)
 ui_progress() {
   ((INTERACTIVE && TTY_OUT)) || return 0
   local n="$1" total="$2" label="$3" width=10 full bar="" i pct

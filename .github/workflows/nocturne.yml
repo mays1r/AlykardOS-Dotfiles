@@ -42,6 +42,13 @@ jobs:
           runuser -u alykard -- bash -c 'mkdir -p ~/.config/angelos; echo "{}" > ~/.config/angelos/settings.json'
           runuser -u alykard -- ./install.sh
           grep -Fx '{}' "$h/.config/angelos/settings.json"
+          test -f "$h/.config/systemd/user/niri-game-mode.service"
+          test -f "$h/.config/quickshell/angelos/scripts/login-devices.py"
+          grep -q 'Ctrl+Escape' "$h/.config/niri/cfg/keybinds-common.kdl"
+      - name: Nocturne integration checks
+        run: |
+          cd /home/alykard/src
+          runuser -u alykard -- env SKIP_INSTALL_TEST=1 CHECK_ONLY=plugin-studio,telegram-push,setup-apps,programs,author-tools,files,browsers bash scripts/check.sh
       - name: Quickshell offscreen UI
         env:
           LEAK_MAX_KB: 8192

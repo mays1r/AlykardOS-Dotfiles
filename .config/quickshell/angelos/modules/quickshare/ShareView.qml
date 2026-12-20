@@ -314,7 +314,7 @@ Item {
                                 horizontalAlignment: Text.AlignHCenter
                                 elide: Text.ElideRight
                                 kind: "tiny"
-                                text: (QuickShare.isTrusted(dev.modelData.fp) || dev.kdc && dev.modelData.paired ? "♥ " : "") + dev.modelData.alias
+                                text: (QuickShare.isTrusted(dev.modelData.fp) || dev.kdc && dev.modelData.paired ? "◆ " : "") + dev.modelData.alias
                             }
                             PxProgress {
                                 visible: dev.active

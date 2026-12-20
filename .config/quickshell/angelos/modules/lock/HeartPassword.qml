@@ -308,7 +308,7 @@ Item {
         PxText {
             id: comboLabel
             anchors.centerIn: parent
-            text: "COMBO ×" + root.combo + (root.heaven ? " ✦" : " ♡")
+            text: "COMBO ×" + root.combo + (root.heaven ? " ✦" : " ✦")
             color: "#ffffff"
             font.bold: true
         }

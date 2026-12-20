@@ -439,7 +439,7 @@ Scope {
                                 visible: Angel.menuOpen
                                 color: Angel.demon ? Theme.hellText : Theme.text
                                 width: parent.width - closeBtn.width - Theme.u * 2
-                                text: !Angel.menuOpen ? "" : Angel.menuMode === "assistant" ? (Angel.assistant && Angel.assistant.helperTitle || I18n.t("AI-помощник", "AI assistant")) : Angel.menuMode === "ask" ? (Angel.demon ? I18n.t("Спрашивай. Может, отвечу.", "Go on, ask. Maybe I'll answer.") : I18n.t("Спроси что угодно — и про настройки тоже ♡", "Ask me anything, settings included ♡")) : (Angel.demon ? I18n.t("Ну? Чего тебе? Ангела хочешь — «Спросить…», и проси красиво.", "Well? What do you want? Want your angel — “Ask…”, and beg nicely.") : I18n.t("Чем помочь? ♡", "How can I help? ♡"))
+                                text: !Angel.menuOpen ? "" : Angel.menuMode === "assistant" ? (Angel.assistant && Angel.assistant.helperTitle || I18n.t("AI-помощник", "AI assistant")) : Angel.menuMode === "ask" ? (Angel.demon ? I18n.t("Спрашивай. Может, отвечу.", "Go on, ask. Maybe I'll answer.") : I18n.t("Спроси что угодно — и про настройки тоже ✦", "Ask me anything, settings included ✦")) : (Angel.demon ? I18n.t("Ну? Чего тебе? Ангела хочешь — «Спросить…», и проси красиво.", "Well? What do you want? Want your angel — “Ask…”, and beg nicely.") : I18n.t("Чем помочь? ✦", "How can I help? ✦"))
                                 wrapMode: Text.Wrap
                             }
                             PxButton {

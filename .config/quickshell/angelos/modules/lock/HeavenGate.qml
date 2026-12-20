@@ -67,9 +67,9 @@ Item {
         return ch === "#" ? c.goldLo : ch === "h" ? (y < 2 ? "#ffffff" : c.halo) : "";
     }
     // the keystone heart, 9 wide
-    readonly property var keystone: [".##...##.", "#hh#.#hh#", "#hhh#hhh#", "#hhhhhhh#", ".#hhhhh#.", "..#hhh#..", "...#h#...", "....#...."]
+    readonly property var keystone: ["..#####..", ".#hhhhh#.", "#hhhhhhh#", "#h##h##h#", "#h##h##h#", ".#hh#hh#.", "..#h#h#..", "..#####.."]
     // the doors' heart, 10 wide, split by the seam
-    readonly property var doorHeart: [".##....##.", "#hh#..#hh#", "#hhh##hhh#", "#hhhhhhhh#", ".#hhhhhh#.", "..#hhhh#..", "...#hh#...", "....##...."]
+    readonly property var doorHeart: ["..######..", ".#hhhhhh#.", "#hhhhhhhh#", "#h##hh##h#", "#h##hh##h#", ".#hh##hh#.", "..#h##h#..", "..######.."]
 
     function paintCell(ctx, x, y, col) {
         ctx.fillStyle = col;

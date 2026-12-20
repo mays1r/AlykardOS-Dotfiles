@@ -22,7 +22,7 @@ SerpDialog {
             "label": I18n.t("Нет", "No")
         },
         {
-            "label": I18n.t("Да, помогу ♡", "Yes, I'll help ♡"),
+            "label": I18n.t("Да, помогу ✦", "Yes, I'll help ✦"),
             "icon": "heart",
             "kind": "primary"
         }

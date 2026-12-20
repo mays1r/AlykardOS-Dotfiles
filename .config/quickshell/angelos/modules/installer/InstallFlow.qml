@@ -85,7 +85,7 @@ Scope {
             "id": "net",
             "icon": Wifi.online ? "wifi" : "wifiOff",
             "title": I18n.t("Подключись к сети", "Connect to the network"),
-            "text": Wifi.online ? I18n.t("Сеть есть ♡", "Online ♡") : I18n.t("AlykardOS скачивается во время установки. Выбери Wi‑Fi или вставь кабель.", "AlykardOS is downloaded while it installs. Pick a Wi‑Fi network or plug in a cable."),
+            "text": Wifi.online ? I18n.t("Сеть есть ✦", "Online ✦") : I18n.t("AlykardOS скачивается во время установки. Выбери Wi‑Fi или вставь кабель.", "AlykardOS is downloaded while it installs. Pick a Wi‑Fi network or plug in a cable."),
             "blocks": ["network/status", "network/wifi"],
             "rest": false,
             "attention": Wifi.online ? "next" : "none",
@@ -114,7 +114,7 @@ Scope {
         {
             "id": "progress",
             "icon": root.done ? "check" : root.error ? "warn" : "package",
-            "title": root.done ? I18n.t("08:00, день первый ♡", "08:00, day one ♡") : root.error ? I18n.t("Не получилось", "It didn't work") : I18n.t("Ставлю AlykardOS…", "Installing AlykardOS…"),
+            "title": root.done ? I18n.t("08:00, день первый ✦", "08:00, day one ✦") : root.error ? I18n.t("Не получилось", "It didn't work") : I18n.t("Ставлю AlykardOS…", "Installing AlykardOS…"),
             "text": root.done ? I18n.t("AlykardOS установлена. Вынь флешку и перезагрузись — дальше первый запуск.", "AlykardOS is installed. Take the stick out and restart; then the first start.") : root.error ? I18n.t("Можно повторить или вернуться и выбрать другой диск.", "Try again, or go back and pick another disk.") : I18n.t("Минут 5–15: всё скачивается по сети. Компьютер не выключай.", "5–15 minutes: everything comes over the network. Don't switch the computer off."),
             "back": !!root.error,
             "attention": root.done || root.error ? "next" : "none",

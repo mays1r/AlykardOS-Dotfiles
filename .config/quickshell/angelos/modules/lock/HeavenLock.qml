@@ -326,7 +326,7 @@ Item {
                 font.bold: true
             }
             PxText {
-                text: LockStream.claimable ? I18n.t("сегодняшняя — при входе · серия: %1", "today's comes with the unlock · streak: %1").arg(LockStream.streak) : I18n.t("получено сегодня ♡ · серия: %1", "claimed today ♡ · streak: %1").arg(LockStream.streak)
+                text: LockStream.claimable ? I18n.t("сегодняшняя — при входе · серия: %1", "today's comes with the unlock · streak: %1").arg(LockStream.streak) : I18n.t("получено сегодня ✦ · серия: %1", "claimed today ✦ · streak: %1").arg(LockStream.streak)
                 kind: "tiny"
                 color: root.dim
             }
@@ -497,7 +497,7 @@ Item {
                 PxText {
                     anchors.verticalCenter: parent.verticalCenter
                     readonly property var next: HeavenStars.level < 30 ? HeavenStars.passReward(HeavenStars.level + 1) : null
-                    text: !next ? "MAX ♡" : next.kind === "frame" ? I18n.t("→ рамка", "→ a frame") : "→ +" + next.stars + "✦"
+                    text: !next ? "MAX ✦" : next.kind === "frame" ? I18n.t("→ рамка", "→ a frame") : "→ +" + next.stars + "✦"
                     kind: "tiny"
                     color: root.dim
                 }
@@ -530,7 +530,7 @@ Item {
         out.push({
             "icon": "bell",
             "title": I18n.t("Пока тебя не было", "While you were away"),
-            "text": root.missedNow > 0 ? I18n.t("уведомлений: %1", "notifications: %1").arg(root.missedNow) + (apps.length ? " · " + apps.slice(0, 3).join(", ") : "") : I18n.t("тишина ♡", "all quiet ♡")
+            "text": root.missedNow > 0 ? I18n.t("уведомлений: %1", "notifications: %1").arg(root.missedNow) + (apps.length ? " · " + apps.slice(0, 3).join(", ") : "") : I18n.t("тишина ✦", "all quiet ✦")
         });
         if (Lyrics.title)
             out.push({
@@ -558,7 +558,7 @@ Item {
         out.push(LockStream.streak >= 7 ? {
             "icon": "heart",
             "title": I18n.t("Событие: неделя на небесах", "Event: a week in heaven"),
-            "text": I18n.t("серия входов %1 дней ♡", "a %1-day login streak ♡").arg(LockStream.streak)
+            "text": I18n.t("серия входов %1 дней ✦", "a %1-day login streak ✦").arg(LockStream.streak)
         } : {
             "icon": "heart",
             "title": I18n.t("Небесный день %1", "Heaven day %1").arg(LockStream.days),

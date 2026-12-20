@@ -152,7 +152,7 @@ Variants {
                     anchors.bottom: parent.bottom
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottomMargin: Theme.u * 10
-                    text: I18n.t("любая клавиша или мышь — вернуться ♡", "press any key or move the mouse ♡")
+                    text: I18n.t("любая клавиша или мышь — вернуться ✦", "press any key or move the mouse ✦")
                     kind: "tiny"
                     color: Theme.textDim
                     opacity: 0.6

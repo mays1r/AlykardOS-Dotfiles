@@ -102,7 +102,7 @@ restart_notify() {
   setsid -f bash -c '[[ "$(notify-send -a AlykardOS -i system-software-update -u critical --wait \
       -A restart="$2" -A later="$3" "$4" "$5" 2>/dev/null)" == restart ]] && exec "$1" restart' _ "$1" \
     "$(_ 'Restart the shell' 'Перезагрузить оболочку')" "$(_ 'Later' 'Позже')" \
-    "$(_ 'AlykardOS is updated ♡' 'AlykardOS обновлён ♡')" \
+    "$(_ 'AlykardOS is updated ✦' 'AlykardOS обновлён ✦')" \
     "$(_ 'The previous version is still running. Restart the shell now? Windows and apps stay open.' \
          'Работает ещё прошлая версия. Перезагрузить оболочку сейчас? Окна и программы останутся открытыми.')" \
     </dev/null >/dev/null 2>&1

@@ -215,7 +215,7 @@ case "${1:-}" in
     rm -f "$err"
     mkdir -p -- "$CONF/angelos"
     printf 'repo=%s\nremote=%s\n' "$DEST" "$URL" >"$CONF/angelos/dotfiles-source"
-    say "$(_ "done ♡" "готово ♡")"
+    say "$(_ "done ✦" "готово ✦")"
     exit 0 ;;
   --restore)
     D="${2:?snapshot}"
@@ -360,5 +360,5 @@ say "$(_ "niri: the config is valid" "niri: конфиг валиден")"
 
 trap - ERR
 python3 "$TXN" finish "$B" --status ok --stage "done" 2>&1 || say "$(_ "could not record the outcome in $B" "не удалось записать итог в $B")"
-say "$(_ "done ♡" "готово ♡")"
+say "$(_ "done ✦" "готово ✦")"
 printf 'UPDATED %s %s %s\n' "$old" "$new" "$(git rev-list --count "$old..$new" 2>/dev/null || echo 0)"

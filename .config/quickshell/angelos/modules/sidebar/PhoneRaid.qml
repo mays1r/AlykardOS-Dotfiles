@@ -168,7 +168,7 @@ Item {
         width: parent.width
         PxText {
             width: parent.width / 3
-            text: "♡".repeat(Math.max(0, root.lives))
+            text: "✦".repeat(Math.max(0, root.lives))
             kind: "tiny"
             color: root.phone.trim
         }

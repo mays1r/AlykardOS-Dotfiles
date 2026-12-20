@@ -1574,14 +1574,14 @@ IpcHandler {
     }
     function testNotify(): void {
         if (!Shell.dev) {
-            Quickshell.execDetached(["notify-send", "-a", "AlykardOS", I18n.t("Привет ♡", "Hello ♡"), I18n.t("тестовое уведомление", "test notification")]);
+            Quickshell.execDetached(["notify-send", "-a", "AlykardOS", I18n.t("Привет ✦", "Hello ✦"), I18n.t("тестовое уведомление", "test notification")]);
             return;
         }
         Notifs.popups = Notifs.popups.concat([
             {
                 "id": 900000 + Math.floor(Math.random() * 99999),
                 "appName": "AlykardOS",
-                "summary": I18n.t("Привет, это тест ♡", "Hello, this is a test ♡"),
+                "summary": I18n.t("Привет, это тест ✦", "Hello, this is a test ✦"),
                 "body": I18n.t("Уведомление в стиле <b>NGO</b>: пиксели, розовый и сердечки. <i>Клик</i> — закрыть.", "An <b>NGO</b> notification: pixels, pink and hearts. <i>Click</i> to dismiss."),
                 "actions": [
                     {

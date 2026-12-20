@@ -262,7 +262,7 @@ Item {
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             PxText {
-                                text: root.greeting + ", " + (Quickshell.env("USER") || "angel") + " ♡"
+                                text: root.greeting + ", " + (Quickshell.env("USER") || "angel") + " ✦"
                                 kind: "title"
                             }
                             PxText {
@@ -279,7 +279,7 @@ Item {
                             width: parent.width - go.width - parent.spacing
                             busy: root.lockScope.busy
                             reactions: root.reactions
-                            placeholder: I18n.t("пароль ♡", "password ♡")
+                            placeholder: I18n.t("пароль ✦", "password ✦")
                             onAccepted: root.lockScope.submit(text)
                             onHurried: root.lockScope.hurry()
                             onTyped: (length, added) => root.lockScope.typed(length, added)
@@ -494,7 +494,7 @@ Item {
         PxText {
             id: stampText
             anchors.centerIn: parent
-            text: root.lockScope.fx === "crt" ? I18n.t("СТРИМ ОКОНЧЕН ♡ спасибо, что смотрели", "STREAM ENDED ♡ thanks for watching") : I18n.t("♡ С ВОЗВРАЩЕНИЕМ ♡", "♡ WELCOME BACK ♡")
+            text: root.lockScope.fx === "crt" ? I18n.t("СТРИМ ОКОНЧЕН ✦ спасибо, что смотрели", "STREAM ENDED ✦ thanks for watching") : I18n.t("✦ С ВОЗВРАЩЕНИЕМ ✦", "✦ WELCOME BACK ✦")
             kind: "big"
             color: "#ffffff"
             style: Text.Outline
@@ -630,7 +630,7 @@ Item {
                 }
                 PxText {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: !root.got || !root.lockScope.previewing ? "" : root.got.fresh ? I18n.t("НОВОЕ! ♡", "NEW! ♡") : I18n.t("повтор · +%1 ✦", "duplicate · +%1 ✦").arg(root.got.refund)
+                    text: !root.got || !root.lockScope.previewing ? "" : root.got.fresh ? I18n.t("НОВОЕ! ✦", "NEW! ✦") : I18n.t("повтор · +%1 ✦", "duplicate · +%1 ✦").arg(root.got.refund)
                     color: root.got && root.got.fresh ? Theme.accent : Theme.textDim
                     font.bold: true
                 }

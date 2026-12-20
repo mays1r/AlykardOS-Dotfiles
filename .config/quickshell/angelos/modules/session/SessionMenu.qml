@@ -145,7 +145,7 @@ PanelWindow {
 
             PxText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: I18n.t("Что сделать с компьютером? ♡", "What would you like to do? ♡")
+                text: I18n.t("Что сделать с компьютером? ✦", "What would you like to do? ✦")
                 kind: "title"
             }
 

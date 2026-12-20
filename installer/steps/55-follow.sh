@@ -126,7 +126,7 @@ PY
     fi
     exit $rc' sh "${pkgs[*]}" "$(id -un)" "$fish" "${theme:+$built/angelos}" "$root_sddm" "$(id -u)" "$hid" "$mem" </dev/null; then
     applied=1
-    say "$(_ "the system is as the author has it ♡" "система как у автора ♡")${fish:+ $(_ "(fish from the next login)" "(fish — со следующего входа)")}"
+    say "$(_ "the system is as the author has it ✦" "система как у автора ✦")${fish:+ $(_ "(fish from the next login)" "(fish — со следующего входа)")}"
   else
     warn "$(_ "the system part did not finish (no password, or see above) — the next update tries again" "системная часть не закончилась (нет пароля или см. выше) — следующее обновление попробует снова")"
   fi

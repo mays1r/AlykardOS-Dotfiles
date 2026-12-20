@@ -533,13 +533,13 @@ PanelWindow {
                     width: parent.width - Theme.u * 16
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: I18n.t("Enter — выполнить в sh ♡\n", "Enter runs it in sh ♡\n") + win.query.slice(1).trim()
+                    text: I18n.t("Enter — выполнить в sh ✦\n", "Enter runs it in sh ✦\n") + win.query.slice(1).trim()
                     dim: true
                 }
                 PxText {
                     visible: !win.command && win.results.length === 0 && win.query.trim() !== ""
                     anchors.centerIn: parent
-                    text: I18n.t("ничего не нашлось… ♡", "nothing found… ♡")
+                    text: I18n.t("ничего не нашлось… ✦", "nothing found… ✦")
                     dim: true
                 }
 
@@ -821,7 +821,7 @@ PanelWindow {
                     }
                     PxText {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: win.command ? I18n.t("команда", "command") : I18n.t("ищу ♡", "searching ♡")
+                        text: win.command ? I18n.t("команда", "command") : I18n.t("ищу ✦", "searching ✦")
                         dim: true
                     }
                 }

@@ -366,7 +366,7 @@ Item {
                 anchors.fill: parent
                 spacing: root.k * 2
                 PxText {
-                    text: root.hell ? I18n.t("АД GSM", "HELL GSM") : I18n.t("НЕБО ♡", "HEAVEN ♡")
+                    text: root.hell ? I18n.t("АД GSM", "HELL GSM") : I18n.t("НЕБО ✦", "HEAVEN ✦")
                     kind: "tiny"
                     color: root.trim
                 }
@@ -825,7 +825,7 @@ Item {
                 root.back();
                 root.back();
                 root.go("info", {
-                    "text": I18n.t("Отправлено ♡", "Sent ♡")
+                    "text": I18n.t("Отправлено ✦", "Sent ✦")
                 });
             }
             function key(k) {
@@ -891,7 +891,7 @@ Item {
     // multi-tap: each key's letters, ru and en
     readonly property var taps: ({
             "ru": {
-                "1": ".,!?-1♡",
+                "1": ".,!?-1✦",
                 "2": "абвг2",
                 "3": "дежз3",
                 "4": "ийкл4",
@@ -903,7 +903,7 @@ Item {
                 "0": " 0"
             },
             "en": {
-                "1": ".,!?-1♡",
+                "1": ".,!?-1✦",
                 "2": "abc2",
                 "3": "def3",
                 "4": "ghi4",
@@ -985,7 +985,7 @@ Item {
                         PhoneLine.send(root.cur.to, text, "", root.cur.re || null);
                         root.back();
                         root.go("info", {
-                            "text": I18n.t("Отправлено ♡", "Sent ♡")
+                            "text": I18n.t("Отправлено ✦", "Sent ✦")
                         });
                     }
                     return true;

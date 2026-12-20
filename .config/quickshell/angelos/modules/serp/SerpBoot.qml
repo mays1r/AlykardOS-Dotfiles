@@ -65,7 +65,7 @@ Item {
             text: root.p < 0.42 ? I18n.t("Пробуждение…", "Waking up…")
                 : root.p < 0.60 ? I18n.t("Собираю острова…", "Gathering the islands…")
                 : root.p < 0.78 ? I18n.t("Наливаю стекло…", "Pouring the glass…")
-                : I18n.t("Готово ♡", "Ready ♡")
+                : I18n.t("Готово ✦", "Ready ✦")
             size: root.m * 0.024
             color: Qt.alpha(Serp.text, 0.78)
         }

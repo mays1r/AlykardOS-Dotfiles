@@ -218,13 +218,13 @@ Item {
                             if (p < at)
                                 show = false;
                             else if (p < at + 0.25) {
-                                glyph = "♡";
+                                glyph = "✦";
                                 color = Theme.accent;
                             }
                         } else if (out) {
                             const f = root.clamp((p - s * 0.5) / 0.5);
                             if (f > 0) {
-                                glyph = "♡";
+                                glyph = "✦";
                                 color = Theme.accent;
                                 dy = -f * chh * 4;
                                 alpha = 1 - f;

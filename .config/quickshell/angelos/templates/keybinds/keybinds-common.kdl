@@ -3,6 +3,7 @@
 // (cfg/keybinds-pixel.kdl, cfg/keybinds-macos.kdl): a key there replaces the one here,
 // for that theme only. Settings → Keyboard shows these read-only.
 binds {
+    Ctrl+Escape repeat=false hotkey-overlay-title="AlykardOS · Start" { spawn-sh "alykard ipc call angelos startMenu ''"; }
     Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
     Mod+Shift+Return                    repeat=false hotkey-overlay-title="AlykardOS: обои" { spawn-sh "angelos ipc call angelos settings wallpaper"; }
     Mod+S                               repeat=false allow-inhibiting=false hotkey-overlay-title="AlykardOS: настройки" { spawn-sh "angelos ipc call angelos settings appearance"; }

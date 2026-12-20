@@ -231,7 +231,7 @@ fi
 # a terminal SSH brought from elsewhere (xterm-kitty, foot, ghostty) has no terminfo on a fresh Arch
 if [[ -t 1 ]] && ! tput longname >/dev/null 2>&1; then export TERM=xterm-256color; fi
 # the Linux console (Ctrl+Alt+F3 on a fresh system): 16 colours and a small font — no Cyrillic in
-# the kernel's own one, so cyr-sun16 from kbd comes first; plain glyphs instead of ♡ and frames
+# the kernel's own one, so cyr-sun16 from kbd comes first; plain glyphs instead of ✦ and frames
 CONSOLE=0
 [[ "${TERM:-}" == linux ]] && CONSOLE=1
 if ((CONSOLE)) && [[ -t 1 ]] && ! grep -qs '^FONT=' /etc/vconsole.conf; then setfont cyr-sun16 2>/dev/null || true; fi
@@ -239,7 +239,7 @@ TTY_OUT=0
 [[ -t 1 ]] && TTY_OUT=1
 COLOR=0
 ((TTY_OUT)) && [[ -z "${NO_COLOR:-}" ]] && COLOR=1
-G_HEART='♡' G_FULL='♥'
+G_HEART='✦' G_FULL='◆'
 ((CONSOLE)) && G_HEART='*' G_FULL='#'
 
 # ── Output helpers (English, or Russian when the locale is ru_*) ─────────────

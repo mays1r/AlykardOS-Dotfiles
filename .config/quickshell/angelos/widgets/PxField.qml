@@ -119,7 +119,7 @@ Item {
         font.hintingPreference: root.mac || Theme.desktop10 ? Font.PreferVerticalHinting : Font.PreferFullHinting
         renderType: script || root.mac || Theme.desktop10 ? Text.QtRendering : Text.NativeRendering
         echoMode: root.password ? TextInput.Password : TextInput.Normal
-        passwordCharacter: "♥"
+        passwordCharacter: "◆"
         selectByMouse: true
         onAccepted: {
             root.accepted();

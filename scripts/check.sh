@@ -151,7 +151,7 @@ py_test() {
 
 check_author_tools() {
   if bash "$ROOT/.config/quickshell/angelos/tests/author/run.sh" >"$WORK/author.log" 2>&1; then
-    pass "author's tools: only for an account GitHub lets in (stand-in gh)"
+    pass "Nocturne refuses private owner downloads, including with a logged-in gh"
   else
     sed 's/^/    /' "$WORK/author.log"
     fail "author's tools: tests/author/run.sh"
