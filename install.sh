@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AlykardOS · Nocturne by mays1r (CachyOS / Arch), based on AngelOS.
+# AlykardOS · Nocturne by mays1r (CachyOS / Arch).
 # bash install.sh --check : validate this checkout without installing it.
 #
 # Run it with no arguments for the interactive setup: a pastel "stream" in the terminal

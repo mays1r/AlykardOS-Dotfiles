@@ -288,7 +288,7 @@ Singleton {
         const ink = Theme.mix(Theme.hellAccent, Theme.hellEdge, 0.55);
         return {
             "style": FastfetchLogo.style,
-            "windowTitle": I18n.exe("AngelOS"),
+            "windowTitle": I18n.exe("AlykardOS"),
             "lang": I18n.english ? "en" : "ru",
             "anim": FastfetchLogo.animSeconds,      // its picture moves for a moment (scripts/fastfetch_anim.py)
             "circle": HellLook.circle,

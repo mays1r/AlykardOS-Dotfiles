@@ -62,7 +62,7 @@ Singleton {
         {
             "id": "window",
             "name": I18n.t("Окошко", "Window"),
-            "hint": I18n.t("показания в рамке Y2K-окна ", "the readings in a Y2K window frame, ") + I18n.exe("AngelOS")
+            "hint": I18n.t("показания в рамке Y2K-окна ", "the readings in a Y2K window frame, ") + I18n.exe("AlykardOS")
         },
         {
             "id": "mini",
@@ -109,7 +109,7 @@ Singleton {
             "dim": Theme.hex(Theme.textDim),
             "pink": Theme.hex(Theme.mix(Theme.accent, "#ffffff", 0.35)),
             "lilac": Theme.hex(Theme.mix(Theme.accent2, "#ffffff", 0.35)),
-            "windowTitle": I18n.exe("AngelOS"),     // the window style's title: AngelOS.exe / .sh / .bin
+            "windowTitle": I18n.exe("AlykardOS"),     // the window style's title: AlykardOS.exe / .sh / .bin
             "lang": I18n.english ? "en" : "ru"      // the words in the pictures (the receipt, her lines)
         })
     function args(cmd, style) {

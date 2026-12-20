@@ -28,7 +28,7 @@ Singleton {
         "Уведомления": "Notifications",
         "Плагины": "Plugins",
         "Настройки": "Settings",
-        "Настройки AlykardOS": "AngelOS settings",
+        "Настройки AlykardOS": "AlykardOS settings",
         "AlykardOS · Настройки": "AlykardOS · Settings",
         "Программы…": "Applications…",
         "Терминал": "Terminal",

@@ -12,7 +12,7 @@ import qs.modules.settings.kit
 // the telemetry answer with exactly what goes.
 CatPage {
     heading: I18n.t("Спонсор", "Sponsor")
-    subtitle: I18n.t("Сборка mays1r на базе AngelOS от MixaDoDs", "Maintained by mays1r, based on AngelOS by MixaDoDs")
+    subtitle: I18n.t("AlykardOS · Nocturne — mays1r", "AlykardOS · Nocturne by mays1r")
     Component.onCompleted: {
         Telemetry.loadSponsors();
         Telemetry.loadPreview();

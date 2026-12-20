@@ -45,7 +45,7 @@ summary() {
   if [[ "$DESKTOP_SHELL" == angelos ]]; then
     say "$(_ 'AlykardOS: on the first login a setup wizard and interface tips open by themselves;' \
              'AlykardOS: при первом входе сами откроются мастер настройки и подсказки по интерфейсу;')"
-    say "$(_ '  later: Mod+S — settings, `angelos help` — CLI' '  потом: Mod+S — настройки, `angelos help` — CLI')"
+    say "$(_ '  later: Mod+S — settings, `alykard help` — CLI' '  потом: Mod+S — настройки, `alykard help` — CLI')"
     say "$(_ '  next updates: Settings → Updates' '  следующие обновления: Настройки → Обновления')"
     [[ -z "$QS_STATE" || "$QS_STATE" == ok ]] ||
       warn "$(_ 'AlykardOS: Quickshell needs an update (see the warning above)' 'AlykardOS: Quickshell нужно обновить (см. предупреждение выше)')"
@@ -120,12 +120,12 @@ restart_shell() {
      confirm "$(_ 'AlykardOS is still running the previous version. Restart it now?' \
                   'AlykardOS ещё работает на прошлой версии. Перезапустить его сейчас?')" y; then
     if "$bin" restart; then say "$(_ 'AlykardOS restarted' 'AlykardOS перезапущен')"
-    else warn "$(_ 'Could not restart AlykardOS: run `angelos restart`' 'Не удалось перезапустить AlykardOS: выполните `angelos restart`')"; fi
+    else warn "$(_ 'Could not restart AlykardOS: run `alykard restart`' 'Не удалось перезапустить AlykardOS: выполните `alykard restart`')"; fi
   elif ((!INTERACTIVE)) && [[ -n "${WAYLAND_DISPLAY:-}" ]] && restart_notify "$bin"; then
     say "$(_ 'AlykardOS asks in a notification whether to restart it now' 'AlykardOS спросит в уведомлении, перезапустить ли его сейчас')"
   else
-    warn "$(_ 'AlykardOS is still running the previous version: run `angelos restart` or log in again' \
-              'AlykardOS ещё работает на прошлой версии: выполните `angelos restart` или перезайдите в систему')"
+    warn "$(_ 'AlykardOS is still running the previous version: run `alykard restart` or log in again' \
+              'AlykardOS ещё работает на прошлой версии: выполните `alykard restart` или перезайдите в систему')"
   fi
 }
 

@@ -327,7 +327,7 @@ def paper_picture(style, emblem_rows, emblem_pal, colors, hell, lang, text_rows,
     heads = {
         "receipt": ("♡ " + tr(lang, "МАГАЗИН ANGELOS", "ANGELOS STORE") + " ♡", "⛧ " + tr(lang, "ДОГОВОР", "CONTRACT") + " ⛧"),
         "scroll": ("✦ " + tr(lang, "СВИТОК ГЕРОЯ", "THE HERO'S SCROLL") + " ✦", "⛧ " + tr(lang, "СВИТОК ГРЕШНИКА", "THE SINNER'S SCROLL") + " ⛧"),
-        "bios": ("AngelOS BIOS v2004", "⛧ AngelOS BIOS v2004 ⛧"),
+        "bios": ("AlykardOS BIOS v2004", "⛧ AlykardOS BIOS v2004 ⛧"),
     }
     head = heads[style][1 if hell else 0]
     if style != "bios":
@@ -335,7 +335,7 @@ def paper_picture(style, emblem_rows, emblem_pal, colors, hell, lang, text_rows,
     lines.append(bg + fg(accent, True) + bg + (" " + head + " " * PAPER)[:PAPER] if style == "bios" else bg + fg(accent, True) + bg + centred(head, PAPER))
     lines[-1] += "\x1b[0m"
     if style == "bios":
-        lines.append(bg + fg(ink) + bg + (" (C) 2004 AngelOS" + " " * PAPER)[:PAPER] + "\x1b[0m")
+        lines.append(bg + fg(ink) + bg + (" (C) 2004 AlykardOS" + " " * PAPER)[:PAPER] + "\x1b[0m")
         lines.append(blank)
     top = len(lines)
     for _ in range(text_rows):
@@ -381,7 +381,7 @@ def picture(style, emblem_rows, emblem_pal, colors, hell, emblem=""):
         badge = "\x1b[1;38;2;255;255;255m\x1b[48;2;230;33;23m"
         live = badge + (" ⛧ LIVE " if hell else " ● LIVE ") + "\x1b[0m"
         inner = w + 4
-        who = (hell.get("circleWord", "Circle") + " " + hell.get("roman", "")).strip() if hell and hell.get("roman") else tr(lang, "AngelOS-тян", "AngelOS-chan")
+        who = (hell.get("circleWord", "Circle") + " " + hell.get("roman", "")).strip() if hell and hell.get("roman") else tr(lang, "AlykardOS-тян", "AlykardOS-chan")
         tail = " " + who + " "
         out = [edge + "╭─" + "\x1b[0m" + live + edge + "─" * (inner - 9) + "╮\x1b[0m"]
         out += [edge + "│\x1b[0m" + " " * inner + edge + "│\x1b[0m"]
@@ -398,7 +398,7 @@ def picture(style, emblem_rows, emblem_pal, colors, hell, emblem=""):
         pal = hell.get("palette") or emblem_pal
         k = 2 if style in ("angel", "compact", "window") else 1
         art, w = half_blocks(scaled(rows, k), pal)
-        head = "⛧ %s %s ⛧" % (hell.get("circleWord", "Circle").upper(), hell.get("roman", "")) if hell.get("roman") else "⛧ AngelOS ⛧"
+        head = "⛧ %s %s ⛧" % (hell.get("circleWord", "Circle").upper(), hell.get("roman", "")) if hell.get("roman") else "⛧ AlykardOS ⛧"
         name = str(hell.get("name", "")).upper()
         caps = [(fg(hell.get("keys", accent), True) + head + "\x1b[0m", len(head))]
         if hell.get("roman") and name:
@@ -408,12 +408,12 @@ def picture(style, emblem_rows, emblem_pal, colors, hell, emblem=""):
     if style == "angel":
         data = json.loads((ROOT / "data" / "fastfetch" / "angel.json").read_text())
         art, w = half_blocks(data["rows"], data["palette"])
-        word = "✧ AngelOS ✧"
+        word = "✧ AlykardOS ✧"
         text, W, H, x = logo_text(art, w, [(fg(accent, True) + word + "\x1b[0m", len(word))])
         return text, W, H, {"layers": [layer(data["rows"], data["palette"], 0, x, fx=motion("heart", data["rows"], colors, hell))], "texts": []}
     # compact, window: the Start emblem at twice the size (one pixel was too small to see)
     art, w = half_blocks(scaled(emblem_rows, 2), emblem_pal)
-    word = "AngelOS"
+    word = "AlykardOS"
     text, W, H, x = logo_text(art, w, [(fg(accent, True) + word + "\x1b[0m", len(word))])
     return text, W, H, {"layers": [layer(emblem_rows, emblem_pal, 0, x, 2, fx=motion("emblem", emblem_rows, colors, hell, emblem))], "texts": []}
 
@@ -508,7 +508,7 @@ def modules(style, colors, hell):
         return [{"type": "command", "key": " ", "text": gear(fmt, nth=i, lang=lang)} for i in range(SLOTS)]
 
     if style == "mini":
-        head = "{#%s}%s AngelOS{#} {#%s}·{#} {user-name}@{host-name}" % (sgr(accent, True), "⛧" if hell else "♡", sgr(dim))
+        head = "{#%s}%s AlykardOS{#} {#%s}·{#} {user-name}@{host-name}" % (sgr(accent, True), "⛧" if hell else "♡", sgr(dim))
         return [{"type": "title", "format": head}] + circle + [
             {"type": "os", "key": "os", "format": "{pretty-name}"},
             {"type": "uptime", "key": "up", "format": UPTIME},
@@ -522,7 +522,7 @@ def modules(style, colors, hell):
 
     if style == "window":
         bar = "─" * 15
-        name = str(colors.get("windowTitle") or (hell or {}).get("windowTitle") or "AngelOS.exe")
+        name = str(colors.get("windowTitle") or (hell or {}).get("windowTitle") or "AlykardOS.exe")
         top = "{#%s}╭─{#} {#%s}%s %s{#} {#%s}%s ─ □ ✕{#}" % (sgr(accent), sgr(title, True), "⛧" if hell else "♡", name, sgr(accent), bar)
         side = "│ "
         mods = [{"type": "custom", "format": top},
