@@ -1,0 +1,28 @@
+name: Nocturne desktop checks
+on:
+  push:
+    branches: [nocturne-import, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    container:
+      image: archlinux:latest
+      options: --init
+    steps:
+      - name: Arch desktop packages
+        run: |
+          pacman -Syu --noconfirm --needed git dbus diffutils python python-pillow python-numpy python-gobject python-cairo quickshell qt6-declarative qt6-5compat qt6-imageformats qt6-svg qt6-multimedia qt6-multimedia-ffmpeg niri noto-fonts ripgrep hunspell imagemagick
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Hardware profiles and Niri validation
+        run: |
+          bash install.sh --check
+      - name: Quickshell offscreen UI
+        env:
+          LEAK_MAX_KB: 8192
+        run: bash .config/quickshell/angelos/scripts/test-ui.sh

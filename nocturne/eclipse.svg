@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2560" height="1440" viewBox="0 0 1600 900">
+<defs>
+ <radialGradient id="sky" cx=".5" cy=".52" r=".57"><stop stop-color="#9d3042"/><stop offset=".27" stop-color="#532331"/><stop offset=".63" stop-color="#211922"/><stop offset="1" stop-color="#101017"/></radialGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff4d9"/><stop offset=".4" stop-color="#ff9679"/><stop offset="1" stop-color="#850e2a"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#8a3341"/><stop offset="1" stop-color="#17121a"/></linearGradient>
+ <path id="spire" d="M-21 0V-160L-16-230L-12-175L-8-197L0-314L8-197L12-175L16-230L21-160V0Z"/>
+ <path id="star" d="M0-10L1-1L6 0L1 1L0 10L-1 1L-6 0L-1-1Z"/>
+ <g id="abbey"><use xlink:href="#spire"/><use xlink:href="#spire" transform="translate(-31 0) scale(.65)"/><use xlink:href="#spire" transform="translate(30 0) scale(.8)"/><path d="M-84 0V-80L-39-130H37L80-80V0Z"/><path fill="#cf6159" d="M-9-138v30h3v-30zM6-138v30h3v-30zM-29-84v15h2v-15zM29-84v15h2v-15z"/></g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="none" stroke="#e49d83" opacity=".39"><circle cx="800" cy="397" r="259"/><circle cx="800" cy="397" r="249"/><path d="M800 65V820M230 397H1370M612 211L988 583M988 211L612 583" opacity=".4"/></g>
+<circle cx="800" cy="397" r="185" fill="url(#rim)"/><circle cx="800" cy="403" r="181" fill="#130f17"/>
+<g fill="#ead6b1"><use xlink:href="#star" x="800" y="138"/><use xlink:href="#star" x="541" y="397"/><use xlink:href="#star" x="1059" y="397"/><use xlink:href="#star" x="376" y="255"/><use xlink:href="#star" x="1156" y="184"/><use xlink:href="#star" x="951" y="97"/><use xlink:href="#star" x="519" y="150"/></g>
+<path fill="url(#mist)" d="M0 392L290 530 441 489 587 573 644 542 812 601 951 535 982 547 1191 442 1320 536 1600 358V900H0Z"/>
+<g fill="#24141f"><use xlink:href="#abbey" transform="translate(390 668) scale(.82)"/><use xlink:href="#abbey" transform="translate(1190 671) scale(1.09)"/><use xlink:href="#abbey" transform="translate(1280 661) scale(.59)"/><path d="M0 453L240 534 410 606 581 692 790 723 984 641 1086 589 1280 607 1600 424V900H0Z"/></g>
+<path fill="#16131c" d="M0 419L197 521 245 519 306 576 452 647 492 645 617 718 817 774 1059 662 1145 650 1382 512 1414 515 1600 403V900H0Z"/>
+<path fill="#0d0d14" d="M0 520L221 596 298 679 400 688 624 784 767 724 852 724 989 777 1134 695 1223 688 1405 579 1600 527V900H0Z"/>
+<g transform="translate(800 0)">
+<path fill="#b53f4c" d="M-4 356Q-51 342-95 368T-172 348Q-125 423-82 391T-4 375Z"/>
+<path fill="#e6decd" d="M-6 352L0 272L6 352L1 373H-1ZM-15 396H15L7 703L0 743L-7 703Z"/>
+<path fill="#827585" d="M0 396H15L7 703L0 743Z"/>
+<path fill="#ccad85" d="M-7 336H7V385L84 368L98 388L18 395L0 425L-18 395L-98 388L-84 368L-7 385Z"/>
+<path fill="#79132c" d="M0 363L12 387L0 407L-12 387Z"/>
+</g></svg>
