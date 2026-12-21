@@ -66,7 +66,7 @@ Scope {
                 root.check("same-palette", accent === String(Theme.accent));
             } else if (phase === 3) {
                 Config.halo.contour = "native";
-                root.check("halo-restored", Halo.skin === Config.halo.skin && u.barShape === "arc");
+                root.check("halo-restored", Halo.skin === Config.halo.skin && Config.settingsUi.barShape === "arc");
                 Shell.settingsOpen = false;
             } else if (phase === 4) {
                 Config.settingsUi.look = "p5";
