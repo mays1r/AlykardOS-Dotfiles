@@ -4,7 +4,8 @@ set -eu
 [ "$(/usr/bin/id -un)" = alykard ] && [ "$HOME" = /home/alykard ] || exit 1
 cd "$HOME"
 export ALUCARD_ROOT="$HOME/.local/share/alucard-os"
-export PATH="$ALUCARD_ROOT/bin:/usr/bin:/bin"
+export PATH="$ALUCARD_ROOT/bin:/usr/local/bin:/usr/bin:/bin"
+[ -f "$HOME/.alucard-profile" ] || exit 1
 export XDG_CURRENT_DESKTOP=niri XDG_SESSION_TYPE=wayland
 export XDG_CONFIG_HOME="$HOME/.config/alucard"
 mkdir -p "$XDG_CONFIG_HOME" "$HOME/.local/state/alucard"

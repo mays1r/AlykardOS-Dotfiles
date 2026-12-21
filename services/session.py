@@ -35,12 +35,21 @@ def write(path, data):
     tmp.replace(path)
 
 
+def reduced(settings):
+    if "reduced" in settings:
+        return settings["reduced"]
+    return run("gsettings", "get", "org.gnome.desktop.interface", "enable-animations") == "false"
+
+
 def apply(settings):
     color = COLORS.get(settings.get("theme"), COLORS["blood"])
     text = 'layout { focus-ring { active-color "' + color + '"; }; }\n'
-    if settings.get("reduced"):
+    if reduced(settings):
         text += "animations { off; }\n"
     write(KDL / "motion.kdl", text)
+    if run("niri", "validate", "-c", str(KDL / "config.kdl")) is None:
+        write(KDL / "motion.kdl", "// No overrides\n")
+        raise SystemExit("Invalid Niri settings")
     run("niri", "msg", "action", "load-config-file")
 
 
@@ -89,8 +98,7 @@ if __name__ == "__main__":
         devices(settings)
     elif action == "read":
         data = read()
-        if "reduced" not in data:
-            data["reduced"] = run("gsettings", "get", "org.gnome.desktop.interface", "enable-animations") == "false"
+        data["reduced"] = reduced(data)
         data["gpu"] = "Intel UHD" if "i3-1215U" in Path("/proc/cpuinfo").read_text() and any(
             p.read_text().strip() == "0x8086" for p in Path("/sys/class/drm").glob("card[0-9]*/device/vendor")) else "Auto"
         print(json.dumps(data))

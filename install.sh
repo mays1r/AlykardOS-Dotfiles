@@ -33,6 +33,7 @@ if ! as_user test -d "$dir/.git"; then
 fi
 as_user bash -c 'cd "$HOME/.local/share/alucard-os" && bash install.sh --check'
 as_user mkdir -p "$dest/.config/alucard"
+as_user touch "$dest/.alucard-profile"
 # Запускать пользовательский код разрешено только владельцу этого профиля.
 for path in /usr/local/bin/alucard-session /usr/share/wayland-sessions/alucard.desktop; do
     [[ ! -L $path && ( ! -e $path || -f $path ) ]] || fail "Unexpected path $path"

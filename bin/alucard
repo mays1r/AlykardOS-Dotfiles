@@ -5,6 +5,9 @@ shell="$root/.config/quickshell/alucard/shell.qml"
 cd "$HOME"
 case ${1:-help} in
     boot)
+        export ALUCARD_ROOT="$root"
+        # Драйвер Qt выбирается автоматически, включая системы с NVIDIA.
+        export QSG_RENDER_LOOP=threaded
         python3 "$root/services/session.py" login &
         exec qs -p "$shell" ;;
     term) exec kitty --config "$root/.config/kitty/kitty.conf" "$root/bin/alucard" greet ;;
