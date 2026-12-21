@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Runtime
-        run: pacman -Syu --needed --noconfirm git niri kitty python quickshell qt6-declarative qt6-svg ttf-dejavu dbus
+        run: pacman -Syu --needed --noconfirm git niri kitty python quickshell qt6-declarative qt6-svg ttf-dejavu dbus sway
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -26,8 +26,8 @@ jobs:
           mkdir -p "$XDG_CONFIG_HOME"
           python3 services/session.py save '{"theme":"steel","reduced":true}'
           niri validate -c .config/niri/config.kdl
-          export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software ALUCARD_CHECK=1 ALUCARD_ROOT="$PWD"
-          timeout 20 dbus-run-session -- qs -p "$PWD/.config/quickshell/alucard/shell.qml" > "$HOME/output" 2>&1 || { cat "$HOME/output"; exit 1; }
-          cat "$HOME/output"
-          grep -q 'Alucard UI OK' "$HOME/output"
-          if grep -E 'TypeError|ReferenceError|Binding loop|Unable to assign|Cannot assign|Cannot read property' "$HOME/output"; then exit 1; fi
+          useradd -m desktop
+          cp -a . /home/desktop/src
+          chown -R desktop:desktop /home/desktop/src
+          cd /home/desktop/src
+          runuser -u desktop -- env -i HOME=/home/desktop PATH=/usr/bin:/bin LANG=C.UTF-8 dbus-run-session -- bash tests/wayland.sh
