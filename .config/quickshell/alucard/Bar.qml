@@ -5,14 +5,14 @@ Rectangle {
     required property var ui
     color: ui.base
     property bool tall: ui.vertical
-    border.color: ui.line
+    border.width: 0
     Grid {
         x: 7; y: 7
         columns: bar.tall ? 1 : 5
         spacing: 6
         Action {
             ui: bar.ui
-            width: bar.tall || bar.width<920 ? 38 : 144
+            width: bar.tall || bar.width<980 ? 38 : 144
             height: 36
             selected: true
             label: width<50 ? "" : "     Alucard OS"
@@ -40,15 +40,9 @@ Rectangle {
         Action { ui: bar.ui; width: 38; height: 36; onInvoked: bar.ui.run("term")
             Crest { ui: bar.ui; width: 21; height: 21; kind: "term"; anchors.centerIn: parent }
         }
-        Action { ui: bar.ui; width: 38; height: 36; label: bar.ui.theme==="blood" ? "☾" : bar.ui.theme==="steel" ? "❄" : "☀"; onInvoked: bar.ui.run("demo") }
-        Action { ui: bar.ui; width: bar.tall || bar.width<920 ? 38 : 120; height: 36
+        Action { ui: bar.ui; width: 38; height: 36; label: bar.ui.theme==="blood" ? "☾" : bar.ui.theme==="steel" ? "❄" : "☀"; onInvoked: bar.ui.toggle("themes") }
+        Action { ui: bar.ui; width: bar.tall || bar.width<980 ? 38 : 120; height: 36
             label: width<50 ? "⚙" : bar.ui.tr("Настройки","Settings")
             onInvoked: bar.ui.toggle("settings") }
-    }
-    Halo {
-        visible: !bar.tall && bar.width>=550
-        anchors.centerIn: parent
-        width: Math.max(0,Math.min(376,bar.width-(bar.width<920 ? 408 : 660)))
-        ui: bar.ui
     }
 }

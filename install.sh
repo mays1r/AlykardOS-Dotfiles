@@ -12,6 +12,16 @@ check(){
 }
 if [[ ${1:-} == --check ]]; then check; exit; fi
 [[ $EUID != 0 ]] || fail 'Run from your regular account without sudo.'
+if [[ ${1:-} == --status ]]; then
+    dir="$dest/.local/share/alucard-os"
+    if ! sudo -Hu "$account" -- test -d "$dir/.git"; then
+        echo 'Dedicated Alucard OS checkout not found.'
+        exit 1
+    fi
+    sudo -Hu "$account" -- git -C "$dir" log -1 --format='%h %s'
+    grep '^Name=' /usr/share/wayland-sessions/alucard.desktop
+    exit
+fi
 check
 [[ $(id -un) != "$account" ]] || fail 'Use your regular admin account to register the session.'
 [[ ${1:-} == --create || ${1:-} == --session || $# == 0 ]] || fail 'Use --create, --session or --check.'
@@ -30,6 +40,9 @@ as_user test -f "$dest/.alucard-profile" || as_user test -f "$dest/.nocturne-pro
 dir="$dest/.local/share/alucard-os"
 if ! as_user test -d "$dir/.git"; then
     as_user git clone --single-branch --depth 1 -b alucard-os "$repo" "$dir"
+else
+    [[ $(as_user git -C "$dir" remote get-url origin) == "$repo" ]] || fail 'Unexpected session repository.'
+    as_user bash "$dir/bin/alucard" update
 fi
 as_user bash -c 'cd "$HOME/.local/share/alucard-os" && bash install.sh --check'
 as_user mkdir -p "$dest/.config/alucard"

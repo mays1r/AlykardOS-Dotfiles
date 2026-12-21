@@ -9,7 +9,9 @@ Rectangle {
     signal invoked()
     height: 38
     color: selected ? ui.wine : mouse.containsMouse ? ui.line : ui.base
-    border.color: selected ? ui.accent : ui.line
+    radius: 7
+    border.width: 0
+    Behavior on color { enabled: box.ui.motion; ColorAnimation { duration: 120 } }
     Text {
         anchors.centerIn: parent
         width: parent.width-8

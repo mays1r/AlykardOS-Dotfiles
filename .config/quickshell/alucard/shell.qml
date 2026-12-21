@@ -49,7 +49,8 @@ ShellRoot {
                 ui.restore({theme:"eclipse",edge:"bottom",ru:false})
                 root.transition("shutdown")
             } else if (phase===3) ui.page="settings"
-            else if (phase===4) ui.page="power"
+            else if (phase===4) ui.page="themes"
+            else if (phase===5) ui.page="power"
             else {
                 if (ui.theme==="eclipse" && ui.edge==="bottom" && !ui.motion && ui.title==="Alucard OS")
                     console.log("Alucard UI OK")
@@ -141,6 +142,7 @@ ShellRoot {
         target: "alucard"
         function logout(): void { ui.run("logout") }
         function start(): void { ui.toggle("start") }
+        function themes(): void { ui.toggle("themes") }
         function settings(): void { ui.toggle("settings") }
         function demo(): void { ui.run("demo") }
         function theme(name: string): void { ui.choose(name) }
@@ -189,13 +191,15 @@ ShellRoot {
             }
             PanelWindow {
                 screen: output.modelData
-                visible: ui.vertical || output.modelData.width<550
+                visible: true
                 color: "transparent"
                 anchors.top: true
-                implicitWidth: Math.min(404,output.modelData.width-60)
-                implicitHeight: 52
-                exclusiveZone: 0
-                Halo { anchors.centerIn: parent; width: parent.width-20; ui: root.modelState }
+                WlrLayershell.layer: WlrLayer.Top
+                implicitWidth: Math.min(410,output.modelData.width-60)
+                implicitHeight: 82
+                exclusionMode: ExclusionMode.Ignore
+                mask: Region { item: island.hitArea }
+                Halo { id: island; anchors.horizontalCenter: parent.horizontalCenter; y: 7; width: parent.width-12; ui: root.modelState }
             }
         }
     }

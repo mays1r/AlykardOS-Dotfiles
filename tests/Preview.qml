@@ -12,7 +12,8 @@ Window {
         anchors.fill: parent
         Desk.Wall { anchors.fill: parent; stateModel: modelState }
         Desk.Bar { width: parent.width; height: 50; ui: modelState }
-        Desk.Menu { x: 36; y: 112; width: 416; ui: modelState }
+        Desk.Halo { y: 7; width: 398; anchors.horizontalCenter: parent.horizontalCenter; ui: modelState }
+        Desk.Menu { x: 36; anchors.verticalCenter: parent.verticalCenter; width: 470; ui: modelState }
     }
     property int current: 0
     Timer {

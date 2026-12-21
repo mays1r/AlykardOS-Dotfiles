@@ -30,7 +30,7 @@ case ${1:-help} in
         printf '\n  \033[95m%s   %s\033[0m   /   Alucard OS\n  %s   ·   %s\n\n' "$2" "$3" "$USER" "$(uname -r)"
         export PS1="\\[\\e[95m\\]$2 \\[\\e[0m\\]\\w  › "
         exec bash --norc -i ;;
-    start|settings|demo|logout) exec qs -p "$shell" ipc call alucard "$1" ;;
+    start|settings|themes|demo|logout) exec qs -p "$shell" ipc call alucard "$1" ;;
     theme) exec qs -p "$shell" ipc call alucard theme "${2:?Choose hellsing, berserk or claymore}" ;;
     update)
         cd "$root"
@@ -43,5 +43,5 @@ case ${1:-help} in
         bash "$tmp/install.sh" --check
         git merge --ff-only FETCH_HEAD
         echo 'Updated. Sign out and back in.' ;;
-    *) echo 'alucard start | settings | term | demo | theme hellsing|berserk|claymore | update' ;;
+    *) echo 'alucard start | settings | themes | term | demo | theme hellsing|berserk|claymore | update' ;;
 esac

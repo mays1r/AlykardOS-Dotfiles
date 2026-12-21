@@ -24,6 +24,7 @@ hotkey-overlay { skip-at-startup; }
 spawn-at-startup "alucard" "boot"
 binds {
     Mod+Return { spawn "alucard" "term"; }
+    Mod+T repeat=false { spawn "alucard" "themes"; }
     Mod+S repeat=false { spawn "alucard" "settings"; }
     Ctrl+Escape repeat=false { spawn "alucard" "start"; }
     Mod+Space repeat=false { spawn "alucard" "start"; }

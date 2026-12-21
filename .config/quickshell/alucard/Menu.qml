@@ -6,8 +6,9 @@ Rectangle {
     width: 468
     height: content.height+48
     color: ui.panel
+    radius: 16
     border.color: ui.line
-    Rectangle { width: parent.width; height: 2; color: card.ui.accent }
+
     Column {
         id: content
         x: 24; y: 24
@@ -17,7 +18,7 @@ Rectangle {
             spacing: 10
             Text {
                 width: content.width-104
-                text: "Alucard OS"
+                text: card.ui.page==="themes" ? card.ui.tr("Темы","Themes") : "Alucard OS"
                 font.family: "DejaVu Serif"
                 font.pixelSize: 28
                 font.letterSpacing: 1.4
@@ -27,9 +28,10 @@ Rectangle {
                 onInvoked: {card.ui.ru=!card.ui.ru; card.ui.save()} }
             Action { ui: card.ui; width: 32; label: "×"; onInvoked: card.ui.page="" }
         }
-        Text {
-            text: card.ui.mark+"    " + "Майсир" + "    /    NIRI    /    "+card.ui.gpu
-            color: card.ui.accent; font.letterSpacing: 1.5; font.pixelSize: 11
+        Themes {
+            visible: card.ui.page!=="power"
+            width: parent.width
+            ui: card.ui
         }
         Rectangle { width: parent.width; height: 1; color: card.ui.line }
         Column {
@@ -56,26 +58,6 @@ Rectangle {
         Column {
             visible: card.ui.page==="settings"
             width: parent.width; spacing: 11
-            Text { text: card.ui.tr("Тема","Theme"); color: card.ui.dim; font.pixelSize: 13 }
-            Row {
-                spacing: 6
-                Repeater {
-                    model: ["blood","eclipse","steel"]
-                    Action {
-                        required property string modelData
-                        required property int index
-                        ui: card.ui
-                        width: (content.width-12)/3; height: 58
-                        label: card.ui.names[modelData]
-                        selected: card.ui.theme===modelData
-                        Rectangle {
-                            anchors.bottom: parent.bottom; height: 4; width: parent.width
-                            color: card.ui.palette[parent.modelData][2]
-                        }
-                        onInvoked: card.ui.choose(modelData)
-                    }
-                }
-            }
             Text { text: card.ui.tr("Положение панели","Panel edge"); color: card.ui.dim; font.pixelSize: 13 }
             Row {
                 spacing: 6
