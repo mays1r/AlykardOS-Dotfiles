@@ -1113,6 +1113,7 @@ PanelWindow {
             // open: a desktop widget's pixel window (as clock.sh, music.sh), the title bar ours
             PxWindow {
                 id: frame
+                frameContour: Halo.contour === "blade" ? "blade" : Halo.contour === "capsule" ? "arc" : "native"
                 visible: win.expanded && !Serp.on  // serp-skin: the island above instead
                 anchors.fill: parent
                 hell: win.hell

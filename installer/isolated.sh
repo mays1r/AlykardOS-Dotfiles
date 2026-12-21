@@ -126,7 +126,7 @@ provision() {
       git fetch origin main
       git merge --ff-only FETCH_HEAD
       ./install.sh --check
-      if [[ -f .git/HEAD && -f "$HOME/.config/angelos/settings.json" ]]; then
+      if [[ -f "$HOME/.config/angelos/settings.json" ]]; then
         backup=$(mktemp -d "$HOME/nocturne-backup.XXXXXXXX")
         cp -p "$HOME/.config/angelos/settings.json" "$backup/settings.json"
         echo "Saved preferences in $backup"

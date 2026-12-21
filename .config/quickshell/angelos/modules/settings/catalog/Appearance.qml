@@ -258,6 +258,112 @@ CatPage {
         CatNote {
             text: I18n.t("Каждый элемент настраивается отдельно. Общая палитра сохраняется. «Исходная» возвращает форму текущего скина.", "Each element keeps the desktop palette. Original restores the shape supplied by your skin.")
         }
+        CatCustom {
+            wide: true
+            CatBox {
+                // The preview uses the same frame and pill primitives as the desktop.
+                Item {
+                    width: parent.width
+                    height: Theme.u * 61
+                    PxBox {
+                        anchors.fill: parent
+                        color: Theme.toneFor("sunken", parent)
+                        flat: true
+                    }
+                    PxPill {
+                        id: contourDemo
+                        readonly property string style: Halo.contour
+                        width: Math.min(parent.width * 0.54, Theme.u * 86)
+                        height: Theme.u * 14
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: flatTop ? 0 : Theme.u * 3
+                        flatTop: style === "cut" || (style === "native" && Halo.skin === "notch")
+                        angled: style === "blade"
+                        radius: Theme.u * (angled ? 5 : style === "seal" ? 2 : flatTop ? 4 : 7)
+                        color: Theme.face
+                        edge: Theme.edge
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: Theme.u * 4
+                            PxText { text: "19:02"; kind: "tiny"; color: Theme.text }
+                            Repeater {
+                                model: [3,6,4,2]
+                                Rectangle {
+                                    required property int modelData
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: Theme.u
+                                    height: Theme.u * modelData
+                                    color: Theme.accent
+                                }
+                            }
+                        }
+                    }
+                    PxBox {
+                        x: parent.width * 0.10
+                        y: Theme.u * 20
+                        width: parent.width * 0.45
+                        height: Theme.u * 24
+                        contour: Config.settingsUi.windowShape
+                        color: Theme.face
+                        Rectangle {
+                            x: Theme.u * 4; y: Theme.u * 2
+                            width: parent.width * 0.54; height: Theme.u * 2
+                            color: Theme.textDim
+                        }
+                        PxBox {
+                            y: Theme.u * 7; x: Theme.u * 3
+                            width: Math.max(0, parent.width - 6 * Theme.u)
+                            height: Theme.u * 11
+                            color: Theme.accent
+                            contour: Config.settingsUi.buttonShape
+                        }
+                    }
+                    PxBox {
+                        x: parent.width * 0.63
+                        y: Theme.u * 23
+                        width: parent.width * 0.3
+                        height: Theme.u * 22
+                        color: Theme.face
+                        contour: Config.settingsUi.popupShape
+                        Column {
+                            anchors.centerIn: parent
+                            width: parent.width * 0.65
+                            spacing: Theme.u * 2
+                            Repeater {
+                                model: [0.75,1,0.6]
+                                Rectangle {
+                                    required property real modelData
+                                    width: parent.width * modelData
+                                    height: Theme.u * 2
+                                    color: Theme.textDim
+                                }
+                            }
+                        }
+                    }
+                    PxBox {
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: Theme.u * 2
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: parent.width * 0.95
+                        height: Theme.u * 12
+                        color: Theme.face
+                        contour: Config.settingsUi.barShape
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: Theme.u * 3
+                            Repeater {
+                                model: 5
+                                Rectangle {
+                                    required property int index
+                                    width: Theme.u * 4; height: width
+                                    color: index === 0 ? Theme.accent : Theme.textDim
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         CatChoice {
             label: I18n.t("Нимб", "Halo")
             hint: I18n.t("Форма закрытого Нимба. Музыка, жесты и анимации сохраняются. Исходный облик выбирается в разделе «Нимб».", "Closed Halo outline. Music, gestures and motion stay intact. Choose the original look under Halo.")

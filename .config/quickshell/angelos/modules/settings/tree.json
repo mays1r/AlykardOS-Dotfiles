@@ -521,9 +521,9 @@
           "hintRu": "светлая или тёмная, цветовая схема, скины",
           "hintEn": "light or dark, the colour scheme, skins",
           "blocks": [
-            "appearance/theme",
-            "appearance/contours",
             "appearance/settingslook",
+            "appearance/contours",
+            "appearance/theme",
             "appearance/skin"
           ],
           "more": [],

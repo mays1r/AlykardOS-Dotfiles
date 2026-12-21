@@ -48,7 +48,14 @@ jobs:
       - name: Blood, P5 and independent shapes
         run: |
           cd /home/alykard/src/.config/quickshell/angelos
-          runuser -u alykard -- bash tests/settingsnav/run.sh "$PWD" blood
+          install -d -o alykard -g alykard /tmp/blood-preview
+          runuser -u alykard -- env ANGELOS_TEST_SCREENSHOTS=/tmp/blood-preview bash tests/settingsnav/run.sh "$PWD" blood
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blood-preview
+          path: /tmp/blood-preview/blood.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Nocturne integration checks
         run: |
           cd /home/alykard/src

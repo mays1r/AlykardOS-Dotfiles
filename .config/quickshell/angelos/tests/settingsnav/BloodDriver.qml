@@ -21,6 +21,19 @@ Scope {
         }
         return null;
     }
+    property bool capturing: false
+    function capture() {
+        const dir = Quickshell.env("ANGELOS_TEST_SCREENSHOTS");
+        if (!dir) return;
+        capturing = true;
+        if (!window.contentItem.grabToImage(r => {
+            check("render-blood", r.saveToFile(dir + "/blood.png"));
+            capturing = false;
+        })) {
+            check("render-blood", false);
+            capturing = false;
+        }
+    }
     function check(label, ok) {
         console.log("TEST "+label+(ok ? " PASS" : " FAIL"));
     }
@@ -31,6 +44,7 @@ Scope {
         property int phase: 0
         property string accent: ""
         onTriggered: {
+            if (root.capturing) return;
             if (phase === 0) {
                 Config.settingsUi.skin = "classic";
                 Config.settingsUi.look = "blood";
@@ -46,17 +60,19 @@ Scope {
                     ["blade","arc","native","blade","arc"].forEach((v,i)=>choices[i].e.activated(v));
                 }
             } else if (phase === 2) {
+                root.capture();
                 const u = Config.settingsUi;
                 root.check("independent", Halo.contour === "blade" && u.barShape === "arc" && u.windowShape === "native" && u.buttonShape === "blade" && u.popupShape === "arc");
                 root.check("same-palette", accent === String(Theme.accent));
+            } else if (phase === 3) {
                 Config.halo.contour = "native";
                 root.check("halo-restored", Halo.skin === Config.halo.skin && u.barShape === "arc");
                 Shell.settingsOpen = false;
-            } else if (phase === 3) {
+            } else if (phase === 4) {
                 Config.settingsUi.look = "p5";
                 SettingsLook.take();
                 Shell.openSettings("theme");
-            } else if (phase === 4) {
+            } else if (phase === 5) {
                 const page = root.find(window.contentItem, "p5-view");
                 root.check("p5-page", page && page.pageReady && !!page.angel);
                 Shell.settingsOpen = false;
