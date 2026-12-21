@@ -8,6 +8,29 @@ ShellRoot {
     id: root
     readonly property string helper: Quickshell.env("ALUCARD_ROOT") + "/services/session.py"
     readonly property bool testing: Quickshell.env("ALUCARD_CHECK") === "1"
+    Timer {
+        running: root.testing
+        interval: 450
+        property int phase: 0
+        repeat: true
+        onTriggered: {
+            if (phase===0) {
+                ui.page="settings"
+                ui.run("demo")
+            } else if (phase===1) {
+                ui.restore({theme:"steel",edge:"left",reduced:true})
+                ui.page="start"
+            } else if (phase===2) {
+                ui.restore({theme:"eclipse",edge:"bottom",ru:false})
+                ui.page="settings"
+            } else {
+                if (ui.theme==="eclipse" && ui.edge==="bottom" && !ui.motion && ui.title==="Alucard OS")
+                    console.log("Alucard UI OK")
+                Qt.quit()
+            }
+            phase++
+        }
+    }
     StateModel {
         id: ui
         onSave: persist.restart()
