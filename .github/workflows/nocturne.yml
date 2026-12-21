@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Arch desktop packages
         run: |
-          pacman -Syu --noconfirm --needed git dbus diffutils python python-pillow python-numpy python-gobject python-cairo quickshell qt6-declarative qt6-5compat qt6-imageformats qt6-svg qt6-multimedia qt6-multimedia-ffmpeg niri noto-fonts ripgrep hunspell imagemagick
+          pacman -Syu --noconfirm --needed git dbus diffutils python python-pillow python-numpy python-gobject python-cairo quickshell qt6-declarative qt6-5compat qt6-imageformats qt6-svg qt6-multimedia qt6-multimedia-ffmpeg niri noto-fonts ripgrep hunspell imagemagick xorg-server-xvfb mesa
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -49,7 +49,11 @@ jobs:
         run: |
           cd /home/alykard/src/.config/quickshell/angelos
           install -d -o alykard -g alykard /tmp/blood-preview
-          runuser -u alykard -- env ANGELOS_TEST_SCREENSHOTS=/tmp/blood-preview bash tests/settingsnav/run.sh "$PWD" blood
+          runuser -u alykard -- Xvfb :88 -screen 0 1600x900x24 -nolisten tcp &
+          display_pid=$!
+          trap 'kill "$display_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          runuser -u alykard -- env DISPLAY=:88 QT_QPA_PLATFORM=xcb ANGELOS_TEST_SCREENSHOTS=/tmp/blood-preview bash tests/settingsnav/run.sh "$PWD" blood
       - uses: actions/upload-artifact@v4
         with:
           name: blood-preview

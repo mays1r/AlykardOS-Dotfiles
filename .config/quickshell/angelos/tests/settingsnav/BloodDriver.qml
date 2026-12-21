@@ -26,11 +26,12 @@ Scope {
         const dir = Quickshell.env("ANGELOS_TEST_SCREENSHOTS");
         if (!dir) return;
         capturing = true;
-        if (!window.contentItem.grabToImage(r => {
+        const view = root.find(window.contentItem, "blood-view");
+        if (!view || !view.grabToImage(r => {
             check("render-blood", r.saveToFile(dir + "/blood.png"));
             capturing = false;
         })) {
-            check("render-blood", false);
+            check("grab-blood", false);
             capturing = false;
         }
     }

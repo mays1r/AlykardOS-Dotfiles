@@ -60,7 +60,7 @@ command -v dbus-run-session >/dev/null && runner=(dbus-run-session --)
 env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-angel}" \
   XDG_CONFIG_HOME="$H/.config" XDG_STATE_HOME="$H/.local/state" \
   XDG_CACHE_HOME="$H/.cache" XDG_DATA_HOME="$H/.local/share" XDG_RUNTIME_DIR="$T/rt" \
-  QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \
+  DISPLAY="${DISPLAY:-}" QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \
   ANGELOS_TEST_SCREENSHOTS="${ANGELOS_TEST_SCREENSHOTS:-}" QT_SCALE_FACTOR="${QT_SCALE_FACTOR:-1}" \
   ANGELOS_DEV=1 ANGELOS_SCREENS=__none__ ANGELOS_TEST=1 QS_NO_RELOAD_POPUP=1 QS_DISABLE_CRASH_HANDLER=1 \
   "${runner[@]}" timeout 120 "$QS" -p "$T/root" >"$log" 2>&1
@@ -75,4 +75,7 @@ grep -q 'TEST DONE' "$log" || { echo "  ✕ the test did not finish (exit $code)
 errs=$(grep -E 'Appearance.qml|SettingsView|ComposedPage|NavDriver|BloodDriver|BloodRose|P5View|P5Row|SettingsLook|Desktop10Driver|Desktop10View' "$log" | grep -E 'TypeError|ReferenceError|Unable to assign|is not defined|Cannot read property|Binding loop' | sed 's/\x1b\[[0-9;]*m//g' | sort -u | head -10)
 [[ -z "$errs" ]] || { echo "  ✕ QML errors:"; printf '%s\n' "$errs" | sed 's/^/      /'; fail=1; }
 ((fail)) || echo "  ✓ $driver: $n checks"
+if ((fail)) && [[ $driver == BloodDriver ]]; then
+  grep -Ei 'grab|render|BloodDriver|QML|fail|error' "$log" | tail -25 | cut -c1-300
+fi
 exit $fail
