@@ -15,12 +15,23 @@ case ${1:-help} in
         fi
         python3 "$root/services/session.py" login &
         exec qs -p "$shell" ;;
-    term) exec kitty --config "$root/.config/kitty/kitty.conf" "$root/bin/alucard" greet ;;
+    term)
+        theme=$(python3 "$root/services/session.py" theme)
+        case "$theme" in
+            steel) bg=0a0d14; fg=ecf1fc; accent=c2cfde; shade=29445f; name=Claymore; mark=⚔ ;;
+            eclipse) bg=120c0b; fg=fff0de; accent=efa86a; shade=82370f; name=Berserk; mark=◉ ;;
+            *) bg=10090e; fg=f4ede4; accent=ff5663; shade=8e1126; name=Hellsing; mark=✠ ;;
+        esac
+        exec kitty --config "$root/.config/kitty/kitty.conf" --title "$mark  $name" \
+            -o "background=#$bg" -o "foreground=#$fg" -o "cursor=#$accent" \
+            -o "color5=#$accent" -o "color13=#$accent" -o "selection_background=#$shade" \
+            "$root/bin/alucard" greet "$mark" "$name" ;;
     greet)
-        printf '\033[38;2;220;38;58m    ╱╲    \033[97m ALUCARD OS\n\033[38;2;220;38;58m   ╱◉ ╲   \033[37m %s  ·  %s\n\033[38;2;220;38;58m   ╲╋ ╱   \033[37m %s\n\033[38;2;220;38;58m    ╲╱\033[0m\n\n' "$USER" "$(uname -r)" "$(date +%F)"
+        printf '\n  \033[95m%s   %s\033[0m   /   Alucard OS\n  %s   ·   %s\n\n' "$2" "$3" "$USER" "$(uname -r)"
+        export PS1="\\[\\e[95m\\]$2 \\[\\e[0m\\]\\w  › "
         exec bash --norc -i ;;
-    start|settings|demo) exec qs -p "$shell" ipc call alucard "$1" ;;
-    theme) exec qs -p "$shell" ipc call alucard theme "${2:?Choose blood, steel or eclipse}" ;;
+    start|settings|demo|logout) exec qs -p "$shell" ipc call alucard "$1" ;;
+    theme) exec qs -p "$shell" ipc call alucard theme "${2:?Choose hellsing, berserk or claymore}" ;;
     update)
         cd "$root"
         [[ $(git branch --show-current) == alucard-os && -z $(git status --porcelain) ]] || { echo 'Use a clean alucard-os checkout.' >&2; exit 1; }
@@ -32,5 +43,5 @@ case ${1:-help} in
         bash "$tmp/install.sh" --check
         git merge --ff-only FETCH_HEAD
         echo 'Updated. Sign out and back in.' ;;
-    *) echo 'alucard start | settings | term | demo | theme blood|steel|eclipse | update' ;;
+    *) echo 'alucard start | settings | term | demo | theme hellsing|berserk|claymore | update' ;;
 esac

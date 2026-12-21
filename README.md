@@ -15,15 +15,17 @@ Run from your regular account. Select **alykard → Niri (Alucard OS)** at login
 **Super+S** settings · **Super+Return** terminal · **Ctrl+Esc** Start · **Super+Shift+E** sign out
 
 ```sh
-alucard theme steel
+alucard theme claymore
 alucard demo
 alucard update
 ```
 
+Choose **Hellsing**, **Berserk** or **Claymore** with Super+S or `alucard theme berserk`. Wallpaper, panel and Halo switch live. Open a new Kitty window with Super+Return for the matching terminal. The saved theme appears after sign-in, on sign-out and before confirmed shutdown from Start. The system greeter and boot splash stay unchanged.
+
 ### Qt previews
 
-Vesper, Claymore and Eclipse. Rendered with sample data using the desktop components.
+Hellsing, Claymore and Berserk. Rendered with sample data using the desktop components.
 
-![Vesper](docs/blood.png)
+![Hellsing](docs/blood.png)
 ![Claymore](docs/steel.png)
-![Eclipse](docs/eclipse.png)
+![Berserk](docs/eclipse.png)

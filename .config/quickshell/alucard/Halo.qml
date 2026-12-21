@@ -30,7 +30,7 @@ Item {
     }
     Text {
         anchors.centerIn: parent
-        text: "☾    " + halo.ui.clock + "    ✦"
+        text: halo.ui.mark+"    " + halo.ui.clock + "    ✦"
         color: halo.ui.ink
         font.pixelSize: 14
         opacity: halo.expanded ? 0 : 1
@@ -47,7 +47,7 @@ Item {
                 NumberAnimation { duration: halo.expanded ? 160 : 65 }
             }
         }
-        Text { text: "✧"; font.pixelSize: 25; color: halo.ui.accent }
+        Crest { ui: halo.ui; width: 25; height: 25; anchors.verticalCenter: parent.verticalCenter }
         Column {
             width: Math.max(0,halo.width-86)
             Repeater {

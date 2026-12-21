@@ -47,7 +47,8 @@ binds {
     Mod+E { spawn "xdg-open" "."; }
     Mod+L { spawn "swaylock" "-c" "100b0d"; }
     Print { screenshot; }
-    Mod+Shift+E { quit; }
+    Mod+Shift+E { spawn "alucard" "logout"; }
+    Mod+Ctrl+Shift+E { quit; }
     XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
     XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
 }

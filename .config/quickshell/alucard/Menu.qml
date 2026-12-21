@@ -28,7 +28,7 @@ Rectangle {
             Action { ui: card.ui; width: 32; label: "×"; onInvoked: card.ui.page="" }
         }
         Text {
-            text: "✦    " + "Майсир" + "    /    NIRI    /    "+card.ui.gpu
+            text: card.ui.mark+"    " + "Майсир" + "    /    NIRI    /    "+card.ui.gpu
             color: card.ui.accent; font.letterSpacing: 1.5; font.pixelSize: 11
         }
         Rectangle { width: parent.width; height: 1; color: card.ui.line }
@@ -37,29 +37,36 @@ Rectangle {
             spacing: 8
             visible: card.ui.page==="start"
             Repeater {
-                model: [["term","Терминал","Terminal"],["files","Файлы","Files"],["web","Репозиторий","Repository"],["settings","Настройки","Settings"],["logout","Выйти","Log out"]]
+                model: [["term","Терминал","Terminal"],["files","Файлы","Files"],["web","Репозиторий","Repository"],["settings","Настройки","Settings"],["logout","Выйти","Log out"],["power","Выключить…","Shut down…"]]
                 Action {
                     required property var modelData
                     ui: card.ui; width: content.width
-                    label: card.ui.tr(modelData[1],modelData[2])
+                    label: (modelData[0]==="term" ? card.ui.mark+"   " : "") + card.ui.tr(modelData[1],modelData[2])
                     onInvoked: { card.ui.page=""; card.ui.run(modelData[0]) }
                 }
             }
         }
         Column {
+            visible: card.ui.page==="power"
+            spacing: 12
+            Text { color: card.ui.ink; text: card.ui.tr("Выключить компьютер? Сохрани работу.","Shut down the computer? Save your work.") }
+            Action { ui: card.ui; width: content.width; label: card.ui.tr("Отмена","Cancel"); onInvoked: card.ui.page="" }
+            Action { ui: card.ui; width: content.width; selected: true; label: card.ui.tr("Выключить компьютер","Shut down"); onInvoked: card.ui.run("shutdown") }
+        }
+        Column {
             visible: card.ui.page==="settings"
             width: parent.width; spacing: 11
-            Text { text: card.ui.tr("Палитра","Palette"); color: card.ui.dim; font.pixelSize: 13 }
+            Text { text: card.ui.tr("Тема","Theme"); color: card.ui.dim; font.pixelSize: 13 }
             Row {
                 spacing: 6
                 Repeater {
-                    model: ["blood","steel","eclipse"]
+                    model: ["blood","eclipse","steel"]
                     Action {
                         required property string modelData
                         required property int index
                         ui: card.ui
                         width: (content.width-12)/3; height: 58
-                        label: ["Vesper","Claymore","Eclipse"][index]
+                        label: card.ui.names[modelData]
                         selected: card.ui.theme===modelData
                         Rectangle {
                             anchors.bottom: parent.bottom; height: 4; width: parent.width

@@ -9,7 +9,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 KDL = ROOT / ".config/niri"
 STATE = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "desktop.json"
-COLORS = {"blood": "#fc4657", "steel": "#c2cfde", "eclipse": "#efa86a"}
+COLORS = {"blood": "#ff5663", "steel": "#c2cfde", "eclipse": "#efa86a"}
 
 
 def run(*args):
@@ -93,6 +93,8 @@ if __name__ == "__main__":
         settings = json.loads(sys.argv[2])
         write(STATE, json.dumps(settings))
         apply(settings)
+    elif action == "theme":
+        print(read().get("theme", "blood"))
     elif action == "login":
         settings = read()
         # В старых версиях Niri оставляем Ctrl+Esc.
