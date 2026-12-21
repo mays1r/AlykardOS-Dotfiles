@@ -228,8 +228,6 @@ Singleton {
             Theme.realm = want;
             return;
         }
-        if (want === (burning ? burnTo : Theme.realm))
-            return;
         // the quiet switch (Angel.instant, C1): straight over, no burn
         if (Angel.instant || Motion.still) {
             burnAnim.stop();
@@ -238,6 +236,8 @@ Singleton {
             Theme.realm = want;
             return;
         }
+        if (want === (burning ? burnTo : Theme.realm))
+            return;
         burnTo = want;
         burnAnim.restart();
     }

@@ -804,6 +804,8 @@ Singleton {
         }
         transition = "";
         swap = 0;
+        // The instant path must also cancel an unfinished widget transition.
+        DesktopWidgets.settleRealm();
         instantDone.restart();
     }
     Timer {
@@ -938,6 +940,9 @@ Singleton {
     }
     function breakScreen() {
         holdWidgets = false;
+        // Publish the target in this frame. Otherwise a frame can observe
+        // neither the character transition nor the pending widget animation.
+        DesktopWidgets.settleRealm();
         if (!fxHere())
             return;
         if (!Story.calm)

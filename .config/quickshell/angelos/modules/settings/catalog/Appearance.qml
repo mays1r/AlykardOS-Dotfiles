@@ -365,7 +365,7 @@ CatPage {
             }
         }
         CatChoice {
-            label: I18n.t("Нимб", "Halo")
+            label: I18n.t("Контур острова", "Island contour")
             hint: I18n.t("Форма закрытого Нимба. Музыка, жесты и анимации сохраняются. Исходный облик выбирается в разделе «Нимб».", "Closed Halo outline. Music, gestures and motion stay intact. Choose the original look under Halo.")
             combo: true
             model: [
