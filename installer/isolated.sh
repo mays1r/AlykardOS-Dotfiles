@@ -117,6 +117,25 @@ provision() {
   if ! as_profile /usr/bin/test -d "$checkout/.git"; then
     as_profile /usr/bin/git clone -- "$repo" "$checkout"
   fi
+  if [[ $1 == --restore ]]; then
+    as_profile /usr/bin/bash -euc '
+      cd "$HOME/AlykardOS-Dotfiles"
+      [[ $(git remote get-url origin) == "$1" && $(git branch --show-current) == main && -z $(git status --porcelain) ]] || {
+        echo "Expected a clean AlykardOS-Dotfiles checkout on main. No files changed." >&2; exit 1;
+      }
+      git fetch origin main
+      git merge --ff-only FETCH_HEAD
+      ./install.sh --check
+      if [[ -f .git/HEAD && -f "$HOME/.config/angelos/settings.json" ]]; then
+        backup=$(mktemp -d "$HOME/nocturne-backup.XXXXXXXX")
+        cp -p "$HOME/.config/angelos/settings.json" "$backup/settings.json"
+        echo "Saved preferences in $backup"
+      fi
+      ./install.sh
+    ' bash "$repo"
+    install_session
+    return
+  fi
   as_profile /usr/bin/bash -c 'cd "$HOME/AlykardOS-Dotfiles" && ./install.sh --check && ./install.sh'
   echo "Set the password for the separate alykard login (also resets it on --resume)."
   sudo /usr/bin/passwd "$account"
@@ -124,8 +143,8 @@ provision() {
 }
 case "${1:-}" in
   --audit) audit; exit 0 ;;
-  --create|--resume|--session) provision "$1"; exit 0 ;;
-  --help|-h) echo 'Original login: --audit | --check | --create | --resume | --session. Dedicated alykard login: ./install.sh'; exit 0 ;;
+  --create|--resume|--session|--restore) provision "$1"; exit 0 ;;
+  --help|-h) echo 'Original login: --audit | --check | --create | --resume | --session | --restore. Dedicated alykard login: ./install.sh'; exit 0 ;;
   "") isolated_home ;;
   *) stop 'Unknown option. Use --help.' ;;
 esac

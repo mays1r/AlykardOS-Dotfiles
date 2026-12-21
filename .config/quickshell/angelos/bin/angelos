@@ -1,7 +1,7 @@
 #!/bin/sh
 # AlykardOS control. `alykard help` lists IPC functions.
 #   alykard launcher | settings [page] | setup [skip] | lock | session | clipboard | lyrics
-#   alykard settingsView win11|p5 | settingsSkin classic|windose|stream
+#   alykard settingsView win11|p5|blood | settingsSkin classic|windose|stream
 #   alykard theme light|dark|auto|toggle | wallpaper <path|random>
 #   alykard startMenu | sidebar | idle | lockPreview | fontPreset arcade|soft|block|angelos
 #   alykard browser — the default browser (Mod+B; Settings → Default apps), an installed one when it isn't

@@ -15,12 +15,13 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string picked: Quickshell.env("ANGELOS_SETTINGS_OLD") === "1" ? "win11" : Config.settingsUi.look === "p5" ? "p5" : "win11"
+    readonly property string picked: Quickshell.env("ANGELOS_SETTINGS_OLD") === "1" ? "win11" : ["p5", "blood"].includes(Config.settingsUi.look) ? Config.settingsUi.look : "win11"
     property string look: "win11"
-    readonly property bool p5: look === "p5"
+    readonly property bool blood: look === "blood"
+    readonly property bool p5: look === "p5" || blood
     // the P5 look opens over the whole desktop (SettingsOverlay); Golden Gate and hell's dresses
     // keep a window (the same exceptions as SettingsView.p5)
-    readonly property bool overDesk: p5 && !Theme.desktop10 && Config.settingsUi.skin !== "goldengate" && !(Angel.demon && HellLook.settingsPick !== "")
+    readonly property bool overDesk: p5 && !Theme.desktop10 && !["goldengate", "serp"].includes(Config.settingsUi.skin) && !(Angel.demon && HellLook.settingsPick !== "")
 
     function take() {
         if (!Shell.settingsOpen)

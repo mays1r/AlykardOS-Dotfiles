@@ -45,6 +45,10 @@ jobs:
           test -f "$h/.config/systemd/user/niri-game-mode.service"
           test -f "$h/.config/quickshell/angelos/scripts/login-devices.py"
           grep -q 'Ctrl+Escape' "$h/.config/niri/cfg/keybinds-common.kdl"
+      - name: Blood, P5 and independent shapes
+        run: |
+          cd /home/alykard/src/.config/quickshell/angelos
+          runuser -u alykard -- bash tests/settingsnav/run.sh "$PWD" blood
       - name: Nocturne integration checks
         run: |
           cd /home/alykard/src

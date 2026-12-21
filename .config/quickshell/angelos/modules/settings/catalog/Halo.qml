@@ -64,7 +64,7 @@ CatPage {
                         Item {
                             id: lookTile
                             required property var modelData
-                            readonly property bool picked: Halo.skin === modelData.id
+                            readonly property bool picked: Config.halo.contour === "native" && Halo.skin === modelData.id
                             width: Theme.u * 78
                             height: Theme.u * 34
                             PxPill {
@@ -159,7 +159,7 @@ CatPage {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: Config.halo.skin = lookTile.modelData.id
+                                onClicked: { Config.halo.contour = "native"; Config.halo.skin = lookTile.modelData.id }
                             }
                         }
                     }

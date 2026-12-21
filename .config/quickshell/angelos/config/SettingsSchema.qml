@@ -832,6 +832,7 @@ JsonAdapter {
         // the look (modules/halo HaloWindow `skin`): ears | notch | float | tamagotchi
         // (classic, win98, neon, lcd and ticker were dropped 16.10: Halo.skin falls back to notch)
         property string skin: "notch"
+        property string contour: "native"
         property string musicView: "cover"  // the open Halo's song tile: cover (a square picture) | cassette (reels turning) | vinyl (a spinning record)
         property bool redesignOnce: false
         property bool notify: true          // a notification: 3 s in the pill (its icon, the app, the title), the text when you point at it; the corner popup then stays away (critical ones still come)
@@ -938,7 +939,12 @@ JsonAdapter {
         property string desktop10PreviousSkin: "classic" // fallback if the saved mode cannot start
         // the Settings window's look (services/SettingsLook): win11 (the Windows 11 view, the default
         // while P5 is being redone) | p5 (the P5 window over the desk); asked once (SettingsLookPrompt)
-        property string look: "win11"
+        // These are contours, never palette or desktop mode changes.
+        property string barShape: "native"
+        property string windowShape: "native"
+        property string buttonShape: "native"
+        property string popupShape: "native"
+        property string look: "win11" // win11 | p5 | blood
         property bool lookAsked: false
         property bool dollRest: true        // P5: the character stands as a flat silhouette at rest (off: always in her colours)
         property bool skinChosen: false     // the look was picked (the wizard, or the banner on the settings home)

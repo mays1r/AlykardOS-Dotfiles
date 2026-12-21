@@ -251,6 +251,68 @@ CatPage {
             }
         }
     }
+    CatGroup {
+        name: "contours"
+        title: I18n.t("Форма элементов", "Element shapes")
+        icon: "palette"
+        CatNote {
+            text: I18n.t("Каждый элемент настраивается отдельно. Общая палитра сохраняется. «Исходная» возвращает форму текущего скина.", "Each element keeps the desktop palette. Original restores the shape supplied by your skin.")
+        }
+        CatChoice {
+            label: I18n.t("Нимб", "Halo")
+            hint: I18n.t("Форма закрытого Нимба. Музыка, жесты и анимации сохраняются. Исходный облик выбирается в разделе «Нимб».", "Closed Halo outline. Music, gestures and motion stay intact. Choose the original look under Halo.")
+            combo: true
+            model: [
+                {label: I18n.t("Исходная", "Original"), value: "native"},
+                {label: I18n.t("Капсула", "Capsule"), value: "capsule"},
+                {label: I18n.t("Клинок", "Blade"), value: "blade"},
+                {label: I18n.t("Печать", "Seal"), value: "seal"},
+                {label: I18n.t("Вырез", "Notch"), value: "cut"}
+            ]
+            currentValue: Config.halo.contour
+            onActivated: v => Config.halo.contour = v
+        }
+        CatChoice {
+            label: I18n.t("Панель задач", "Taskbar")
+            model: [
+                {label: I18n.t("Исходная", "Original"), value: "native"},
+                {label: I18n.t("Срез", "Cut"), value: "blade"},
+                {label: I18n.t("Дуга", "Arc"), value: "arc"}
+            ]
+            currentValue: Config.settingsUi.barShape
+            onActivated: v => Config.settingsUi.barShape = v
+        }
+        CatChoice {
+            label: I18n.t("Окна оболочки", "Shell windows")
+            model: [
+                {label: I18n.t("Исходная", "Original"), value: "native"},
+                {label: I18n.t("Срез", "Cut"), value: "blade"},
+                {label: I18n.t("Дуга", "Arc"), value: "arc"}
+            ]
+            currentValue: Config.settingsUi.windowShape
+            onActivated: v => Config.settingsUi.windowShape = v
+        }
+        CatChoice {
+            label: I18n.t("Кнопки", "Buttons")
+            model: [
+                {label: I18n.t("Исходная", "Original"), value: "native"},
+                {label: I18n.t("Срез", "Cut"), value: "blade"},
+                {label: I18n.t("Дуга", "Arc"), value: "arc"}
+            ]
+            currentValue: Config.settingsUi.buttonShape
+            onActivated: v => Config.settingsUi.buttonShape = v
+        }
+        CatChoice {
+            label: I18n.t("Меню панели", "Bar popups")
+            model: [
+                {label: I18n.t("Исходная", "Original"), value: "native"},
+                {label: I18n.t("Срез", "Cut"), value: "blade"},
+                {label: I18n.t("Дуга", "Arc"), value: "arc"}
+            ]
+            currentValue: Config.settingsUi.popupShape
+            onActivated: v => Config.settingsUi.popupShape = v
+        }
+    }
     // how the Settings window looks (services/SettingsLook); Golden Gate has System Settings instead
     CatGroup {
         name: "settingslook"
@@ -259,20 +321,13 @@ CatPage {
         present: Config.settingsUi.skin !== "goldengate"
         CatChoice {
             label: I18n.t("Вид окна настроек", "Settings window look")
-            hint: I18n.t("Привычный — окно как в Windows 11. Новый — Persona 5 на весь экран. Сменится, когда закроешь настройки.", "Familiar: a window like Windows 11. New: Persona 5 over the whole screen. Changes once Settings are closed.")
+            hint: I18n.t("Blood — полноэкранная готическая версия P5. Закрой настройки и открой снова, чтобы сменить вид.", "Blood is a Gothic full-screen take on P5. Close and reopen Settings to switch views.")
             model: [
-                {
-                    "label": I18n.t("Привычный", "Familiar"),
-                    "value": "win11",
-                    "icon": "window"
-                },
-                {
-                    "label": I18n.t("Новый (P5)", "New (P5)"),
-                    "value": "p5",
-                    "icon": "sparkle"
-                }
+                {label: I18n.t("Привычный", "Familiar"), value: "win11", icon: "window"},
+                {label: "P5", value: "p5", icon: "sparkle"},
+                {label: "Blood", value: "blood", icon: "moon"}
             ]
-            currentValue: Config.settingsUi.look === "p5" ? "p5" : "win11"
+            currentValue: ["p5", "blood"].includes(Config.settingsUi.look) ? Config.settingsUi.look : "win11"
             onActivated: v => {
                 Config.settingsUi.look = v;
                 Config.settingsUi.lookAsked = true;

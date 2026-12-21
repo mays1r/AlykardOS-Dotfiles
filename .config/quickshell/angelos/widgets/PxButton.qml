@@ -102,6 +102,7 @@ Item {
     }
     PxBox {
         anchors.fill: parent
+        contour: root.hell ? "native" : Config.settingsUi.buttonShape
         visible: !root.flatChrome && !root.barInk && !root.bare && root.settingsSkin === "classic" && (!root.flat || mouse.containsMouse || root.checked)
         sunken: root.down
         hell: root.hell

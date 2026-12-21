@@ -16,6 +16,10 @@ Item {
     property int bevel: Theme.desktop10 ? 1 : settingsSkin === "windose" ? Math.max(1, Math.floor(Theme.u / 2)) : Theme.u
     property bool sunken: false
     property bool outline: true
+    // Only opt-in hosts use contours. Keep the native inset and hit area.
+    property string contour: "native"
+    readonly property bool shaped: contour === "blade" || contour === "arc"
+    readonly property int curve: contour === "arc" ? Math.max(0, Math.min(width / 2, height / 2, Theme.u * 5)) : 0
     property int cornerStep: 0           // optional two-step pixel corners
     // (Desktop 10: Windows 10's one flat pixel of outline, no bevel)
     property bool flat: settingsSkin === "windose" || p5 || (Theme.zine && !hell) || Theme.desktop10
@@ -31,7 +35,7 @@ Item {
 
     // hard pixel shadow (right + bottom strips so translucent boxes stay clean)
     Rectangle {
-        visible: root.shadow
+        visible: root.shadow && !root.shaped
         x: root.width
         y: root.shadowSize
         width: root.shadowSize
@@ -39,7 +43,7 @@ Item {
         color: root.shadowColor
     }
     Rectangle {
-        visible: root.shadow
+        visible: root.shadow && !root.shaped
         x: root.shadowSize
         y: root.height
         width: root.width
@@ -48,14 +52,15 @@ Item {
     }
 
     Rectangle {
-        visible: root.cornerStep === 0
+        visible: root.cornerStep === 0 && root.contour !== "blade"
+        radius: root.curve
         anchors.fill: parent
         color: root.color
         border.width: root.ob
         border.color: root.edgeColor
     }
     Loader {
-        active: root.cornerStep > 0
+        active: root.cornerStep > 0 || root.contour === "blade"
         anchors.fill: parent
         sourceComponent: Shape {
             ShapePath {
@@ -70,6 +75,10 @@ Item {
                         const edge = root.ob / 2;
                         const w = root.width - 2 * edge;
                         const h = root.height - 2 * edge;
+                        if (root.contour === "blade") {
+                            const d = Math.max(0, Math.min(w / 4, h / 3, Theme.u * 4));
+                            return [[0,d],[d,0],[w,0],[w,h-d],[w-d,h],[0,h],[0,d]].map(([x,y]) => Qt.point(edge+x,edge+y));
+                        }
                         // Upper-left, then mirror it around the other three corners.
                         const corner = [[0, 2], [1, 2], [1, 1], [2, 1], [2, 0]];
                         const reverse = corner.slice().reverse();
@@ -85,7 +94,7 @@ Item {
         }
     }
     Rectangle {
-        visible: !root.flat
+        visible: !root.flat && !root.shaped
         x: root.ob + root.cornerStep
         y: root.ob
         width: root.width - 2 * x
@@ -93,7 +102,7 @@ Item {
         color: root.sunken ? root.loColor : root.hiColor
     }
     Rectangle {
-        visible: !root.flat
+        visible: !root.flat && !root.shaped
         x: root.ob
         y: root.ob + root.cornerStep
         width: root.bevel
@@ -101,7 +110,7 @@ Item {
         color: root.sunken ? root.loColor : root.hiColor
     }
     Rectangle {
-        visible: !root.flat
+        visible: !root.flat && !root.shaped
         x: root.ob + Math.max(root.bevel, root.cornerStep)
         y: root.height - root.ob - root.bevel
         width: root.width - x - root.ob - root.cornerStep
@@ -109,7 +118,7 @@ Item {
         color: root.sunken ? root.hiColor : root.loColor
     }
     Rectangle {
-        visible: !root.flat
+        visible: !root.flat && !root.shaped
         x: root.width - root.ob - root.bevel
         y: root.ob + Math.max(root.bevel, root.cornerStep)
         width: root.bevel

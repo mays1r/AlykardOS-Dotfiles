@@ -30,6 +30,7 @@ Item {
     property bool translucent: true
     property bool compact: false
     property int cornerStep: 0
+    property string frameContour: Config.settingsUi.windowShape
     property bool decor: true
     property bool titleRow: true           // false: the bar is bare, the host draws its own (the Halo)
     property bool active: true
@@ -52,6 +53,7 @@ Item {
         id: frame
         anchors.fill: parent
         cornerStep: root.cornerStep
+        contour: root.hell || root.cornerStep > 0 ? "native" : root.frameContour
         hell: root.hell
         color: root.windose ? Theme.windosePaper : root.streamSkin ? Theme.streamBg : root.hell && root.bodyColor.a > 0 ? Theme.hellPanel : root.bodyColor
         edgeColor: root.windose ? Theme.windoseLine : root.hell ? Theme.hellEdge : Theme.edge

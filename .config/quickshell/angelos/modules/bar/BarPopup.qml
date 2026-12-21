@@ -75,6 +75,7 @@ PopupWindow {
 
     PxWindow {
         id: win
+        frameContour: Config.settingsUi.popupShape
         visible: !root.mac && !root.flatChrome
         width: root.contentWidth
         height: root.implicitHeight - Theme.u * 3

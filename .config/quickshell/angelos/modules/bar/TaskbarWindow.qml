@@ -101,6 +101,7 @@ PanelWindow {
     Region {
         id: blurRegion
         item: box
+        radius: box.curve
     }
 
     // the pointer over the taskbar, in screen coordinates (Pointer: the demon's
@@ -115,6 +116,7 @@ PanelWindow {
 
     PxBox {
         id: box
+        contour: win.hell || Theme.desktop10 ? "native" : Config.settingsUi.barShape
         width: win.vertical ? win.thick : parent.width
         height: win.vertical ? parent.height : win.thick
         x: win.edge === "left" ? -win.slide : win.edge === "right" ? win.slide : 0
@@ -127,7 +129,7 @@ PanelWindow {
         Rectangle {
             // a thin see-through line on the side facing the desktop, like Windows 11's: it
             // parts the wallpaper from the bar without standing out (the text colour, faint)
-            visible: !win.hell && !Theme.desktop10
+            visible: !win.hell && !Theme.desktop10 && !box.shaped
             width: win.vertical ? Theme.u : parent.width
             height: win.vertical ? parent.height : Theme.desktop10 ? 1 : Theme.u
             x: win.edge === "left" ? box.width - box.inset - Theme.u : -box.inset

@@ -515,13 +515,14 @@
         },
         {
           "id": "theme",
-          "ru": "Тема",
-          "en": "Colours and theme",
+          "ru": "Темы",
+          "en": "Colours and themes",
           "icon": "palette",
           "hintRu": "светлая или тёмная, цветовая схема, скины",
           "hintEn": "light or dark, the colour scheme, skins",
           "blocks": [
             "appearance/theme",
+            "appearance/contours",
             "appearance/settingslook",
             "appearance/skin"
           ],

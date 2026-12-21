@@ -897,7 +897,7 @@ IpcHandler {
     // the Settings window's look: `angelos settingsView win11|p5` (no argument: which one; under
     // Golden Gate it is System Settings whatever is picked). Comes with the next opening
     function settingsView(view: string): string {
-        const looks = ["win11", "p5"];
+        const looks = ["win11", "p5", "blood"];
         const v = String(view || "").trim().toLowerCase();
         if (v === "")
             return (GoldenGate.on ? "mac" : SettingsLook.picked) + "  (" + looks.join(" | ") + ")";

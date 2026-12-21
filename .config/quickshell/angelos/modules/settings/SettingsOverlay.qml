@@ -35,6 +35,7 @@ PanelWindow {
     readonly property string shotPath: WorkspaceAnim.runtimeDir + "/settings-freeze.ppm"
     property int serial: 0
     function freeze(fresh) {
+        if (SettingsLook.blood) { frozen = ""; grabbing = false; return; }
         if ((win.visible && !fresh) || !win.shownOn)
             return;
         grabbing = true;

@@ -74,10 +74,10 @@ PanelWindow {
             PxText {
                 width: parent.width
                 wrapMode: Text.Wrap
-                text: I18n.t("Привычный — окно как в Windows 11: разделы слева, настройки справа. Новый — Persona 5 на весь экран, его ещё доделываем. Сменить потом: Настройки → Внешний вид → Вид окна настроек.", "Familiar: a window like Windows 11, sections on the left, settings on the right. New: Persona 5 over the whole screen, still being finished. To change it later: Settings → Appearance → Settings window look.")
+                text: I18n.t("Окно с разделами слева или полноэкранное меню P5 и Blood. Сменить вид можно в разделе «Темы».", "Choose a window with a sidebar or full-screen P5 or Blood. Change it later under Colours and themes.")
             }
-            Row {
-                anchors.right: parent.right
+            Flow {
+                width: parent.width
                 spacing: Theme.u * 3
                 PxButton {
                     text: I18n.t("Позже", "Later")
@@ -85,7 +85,12 @@ PanelWindow {
                     onClicked: win.later = true
                 }
                 PxButton {
-                    text: I18n.t("Новый (P5)", "New (P5)")
+                    text: "Blood"
+                    icon: "moon"
+                    onClicked: SettingsLook.choose("blood")
+                }
+                PxButton {
+                    text: "P5"
                     icon: "sparkle"
                     onClicked: SettingsLook.choose("p5")
                 }

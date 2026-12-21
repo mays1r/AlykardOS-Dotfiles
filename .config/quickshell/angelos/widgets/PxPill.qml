@@ -13,6 +13,7 @@ Item {
     property real radius: height / 2
     // square top corners, no outline along the top: glued to the screen's edge (the Halo's notch)
     property bool flatTop: false
+    property bool angled: false
     readonly property int u: Theme.u
 
     PillShape {
@@ -44,7 +45,7 @@ Item {
                 id: step
                 required property int index
                 // how far row `index` (from the top) stands in from the side
-                readonly property int inset: Math.round(shape.n - Math.sqrt(shape.n * shape.n - Math.pow(shape.n - index - 0.5, 2)))
+                readonly property int inset: root.angled ? shape.n - index : Math.round(shape.n - Math.sqrt(shape.n * shape.n - Math.pow(shape.n - index - 0.5, 2)))
                 Rectangle {
                     x: root.flatTop ? 0 : step.inset * root.u
                     y: step.index * root.u

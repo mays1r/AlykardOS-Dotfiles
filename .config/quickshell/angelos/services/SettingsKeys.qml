@@ -57,6 +57,11 @@ Singleton {
             "appearance.fontBody": ["Шрифты", "Fonts"],
             "appearance.fontMono": ["Шрифты", "Fonts"],
             "settingsUi.skin": ["Скин рабочего стола", "Desktop skin"],
+            "settingsUi.barShape": ["Форма панели", "Bar shape"],
+            "settingsUi.windowShape": ["Форма окон оболочки", "Shell window shape"],
+            "settingsUi.buttonShape": ["Форма кнопок", "Button shape"],
+            "settingsUi.popupShape": ["Форма меню панели", "Bar popup shape"],
+            "halo.contour": ["Форма Нимба", "Halo shape"],
             "settingsUi.look": ["Вид окна настроек", "Settings window look"]
         })
     function labelOf(path) {

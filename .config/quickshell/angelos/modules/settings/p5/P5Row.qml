@@ -18,6 +18,7 @@ Item {
     property bool selected: false
     property var pal: ({})
     property int order: 0               // its place for the rows' entrance
+    property bool smoothEntry: false
     property real enter: 1              // 0 → 1: the rows slide in one after another
     signal pick
     // asked with the pointer's place on screen: did it really move (P5View.pointerMoved)
@@ -198,7 +199,7 @@ Item {
     // the entrance: in from the left, leaning, one after another
     // (the first fourteen one after another, the rest with the fourteenth: all of them land)
     readonly property real inT: Math.max(0, Math.min(1, enter * 8 - Math.min(order, 14) * 0.45))
-    readonly property real inQ: Math.floor(inT * 4) / 4
+    readonly property real inQ: smoothEntry ? 1 - Math.pow(1-inT, 3) : Math.floor(inT * 4) / 4
 
     // a custom part keeps its paper when picked (its own controls are ink on paper): an
     // accent edge and rim say it is picked
@@ -624,7 +625,7 @@ Item {
         Timer {
             id: nudge
             property bool on: false
-            running: root.selected && !Motion.still
+            running: !root.smoothEntry && root.selected && !Motion.still
             repeat: true
             interval: 250
             onTriggered: on = !on

@@ -11,6 +11,8 @@ DIR="$(cd "${1:-"$(dirname "$0")/../.."}" && pwd)"
 driver=NavDriver
 if [[ ${2:-} == desktop10 ]]; then
   driver=Desktop10Driver
+elif [[ ${2:-} == blood ]]; then
+  driver=BloodDriver
 elif [[ -n ${2:-} ]]; then
   exit 2
 fi
@@ -70,7 +72,7 @@ while read -r _ name res detail; do
   if [[ "$res" == PASS ]]; then [[ -n "${ANGELOS_SNAV_VERBOSE:-}" ]] && printf '  ✓ %s %s\n' "$name" "$detail"; else printf '  ✕ %s %s\n' "$name" "$detail"; fail=1; fi
 done < <(sed -n 's/.*\(TEST [^ ]* \(PASS\|FAIL\).*\)/\1/p' "$log")
 grep -q 'TEST DONE' "$log" || { echo "  ✕ the test did not finish (exit $code): $(tail -3 "$log" | tr '\n' ' ' | cut -c1-300)"; fail=1; }
-errs=$(grep -E 'SettingsView|ComposedPage|NavDriver|Desktop10Driver|Desktop10View' "$log" | grep -E 'TypeError|ReferenceError|Unable to assign|is not defined|Cannot read property|Binding loop' | sed 's/\x1b\[[0-9;]*m//g' | sort -u | head -10)
+errs=$(grep -E 'SettingsView|ComposedPage|NavDriver|BloodDriver|BloodRose|P5View|P5Row|SettingsLook|Desktop10Driver|Desktop10View' "$log" | grep -E 'TypeError|ReferenceError|Unable to assign|is not defined|Cannot read property|Binding loop' | sed 's/\x1b\[[0-9;]*m//g' | sort -u | head -10)
 [[ -z "$errs" ]] || { echo "  ✕ QML errors:"; printf '%s\n' "$errs" | sed 's/^/      /'; fail=1; }
 ((fail)) || echo "  ✓ $driver: $n checks"
 exit $fail

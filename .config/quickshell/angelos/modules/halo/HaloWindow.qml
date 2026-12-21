@@ -657,7 +657,7 @@ PanelWindow {
     readonly property real wantW: expanded ? cardW : main || vol || seeking || rest ? Math.min(width - u * 40, closedW) + (lifted ? u * 4 : 0) : ring.width
     readonly property real wantH: expanded ? cardTop + cardBoxH + frame.chrome + u * 4 : main || vol || seeking || rest ? closedH + (lifted ? u * 2 : 0) : ring.height
     // open it is a desktop widget's window (square, PxWindow); closed the look's pill
-    readonly property real wantR: expanded ? 0 : Serp.on ? Serp.radius : px(8)  // serp-skin
+    readonly property real wantR: expanded ? 0 : inBar ? px(8) : Halo.contour === "blade" ? px(5) : Halo.contour === "seal" ? px(2) : Halo.contour === "cut" ? px(4) : Serp.on ? Serp.radius : px(8)  // serp-skin
     // the open card's content starts under the window's title bar
     readonly property real cardTop: Serp.on ? Serp.px(38) : frame.chrome + frame.titleHeight + u * 4  // serp-skin: the slim header
     // Flash objects change even when two notifications reuse the same key.
@@ -770,8 +770,8 @@ PanelWindow {
     // the widgets' see-through plate, a little denser: it lies over windows
     readonly property color baseFace: hell ? Theme.hellPanel : Qt.alpha(Theme.face, Math.max(0.9, Theme.panelAlpha))
     // (the notch is black on a dark theme; by day the text is dark, so the day's plate)
-    readonly property color face: skin === "bar" ? GoldenGate.barGlass : skin === "notch" && (Theme.dark || hell) ? "#000000" : skin === "tamagotchi" ? Qt.tint(baseFace, "#402f6f9f") : baseFace
-    readonly property color line: skin === "bar" ? GoldenGate.glassEdge : skin === "notch" ? "transparent" : hell ? Theme.hellEdge : Theme.edge
+    readonly property color face: skin === "bar" ? GoldenGate.barGlass : skin === "notch" && Halo.contour === "native" && (Theme.dark || hell) ? "#000000" : skin === "tamagotchi" ? Qt.tint(baseFace, "#402f6f9f") : baseFace
+    readonly property color line: skin === "bar" ? GoldenGate.glassEdge : skin === "notch" && Halo.contour === "native" ? "transparent" : hell ? Theme.hellEdge : Theme.edge
     readonly property color inkColor: hell ? "#ff4d4d" : Serp.on ? Serp.text : Theme.text  // serp-skin
     readonly property color textInk: Serp.on ? Serp.text : Theme.text  // serp-skin
     readonly property color textInkDim: Serp.on ? Serp.subtext1 : Theme.textDim  // serp-skin
@@ -990,6 +990,7 @@ PanelWindow {
             width: pill.width
             height: pill.height
             radius: pill.radius
+            angled: pill.angled
             x: pill.x + win.u * (win.skin === "float" ? 3 : 2)
             y: pill.y + win.u * (win.skin === "float" ? 3 : 2)
             color: Qt.alpha(Theme.shadow, Theme.shadowAlpha)
@@ -1007,6 +1008,7 @@ PanelWindow {
             x: win.slack
             y: win.pillY
             flatTop: win.glued
+            angled: !win.inBar && !Serp.on && Halo.contour === "blade"
             // ears at rest: the pill itself is see-through, its three pieces have their own; open:
             // the window draws it
             color: win.earsRest || win.expanded || Serp.on ? "transparent" : win.face  // serp-skin
