@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+shell="$root/.config/quickshell/alucard/shell.qml"
+cd "$HOME"
+case ${1:-help} in
+    boot)
+        python3 "$root/services/session.py" login &
+        exec qs -p "$shell" ;;
+    term) exec kitty --config "$root/.config/kitty/kitty.conf" "$root/bin/alucard" greet ;;
+    greet)
+        printf '\033[38;2;220;38;58m    ╱╲    \033[97m ALUCARD OS\n\033[38;2;220;38;58m   ╱◉ ╲   \033[37m %s  ·  %s\n\033[38;2;220;38;58m   ╲╋ ╱   \033[37m %s\n\033[38;2;220;38;58m    ╲╱\033[0m\n\n' "$USER" "$(uname -r)" "$(date +%F)"
+        exec bash --norc -i ;;
+    start|settings|demo) exec qs -p "$shell" ipc call alucard "$1" ;;
+    theme) exec qs -p "$shell" ipc call alucard theme "${2:?Choose blood, steel or eclipse}" ;;
+    update)
+        cd "$root"
+        [[ $(git branch --show-current) == alucard-os && -z $(git status --porcelain) ]] || { echo 'Use a clean alucard-os checkout.' >&2; exit 1; }
+        git fetch --quiet origin alucard-os
+        git merge-base --is-ancestor HEAD FETCH_HEAD || { echo 'Local changes detected.' >&2; exit 1; }
+        tmp=$(mktemp -d)
+        trap 'rm -rf -- "$tmp"' EXIT
+        git archive FETCH_HEAD | tar -x -C "$tmp"
+        bash "$tmp/install.sh" --check
+        git merge --ff-only FETCH_HEAD
+        echo 'Updated. Sign out and back in.' ;;
+    *) echo 'alucard start | settings | term | demo | theme blood|steel|eclipse | update' ;;
+esac

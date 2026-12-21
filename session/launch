@@ -1,0 +1,13 @@
+#!/bin/sh
+# Alucard OS session
+set -eu
+[ "$(/usr/bin/id -un)" = alykard ] && [ "$HOME" = /home/alykard ] || exit 1
+cd "$HOME"
+export ALUCARD_ROOT="$HOME/.local/share/alucard-os"
+export PATH="$ALUCARD_ROOT/bin:/usr/bin:/bin"
+export XDG_CURRENT_DESKTOP=niri XDG_SESSION_TYPE=wayland
+export XDG_CONFIG_HOME="$HOME/.config/alucard"
+mkdir -p "$XDG_CONFIG_HOME" "$HOME/.local/state/alucard"
+exec >>"$HOME/.local/state/alucard/login.log" 2>&1
+date -Is
+exec /usr/bin/niri --session -c "$ALUCARD_ROOT/.config/niri/config.kdl"

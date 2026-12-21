@@ -1,0 +1,6 @@
+[Desktop Entry]
+# Alucard OS session
+Name=Niri (Alucard OS)
+Type=Application
+DesktopNames=niri;
+Exec=/usr/local/bin/alucard-session

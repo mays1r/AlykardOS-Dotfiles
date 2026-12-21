@@ -1,7 +1,0 @@
-// ────────────── Startup Applications ──────────────
-// https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
-
-    spawn-at-startup "@HOME@/.local/bin/alykard" "start"
-    spawn-at-startup "python3" "@HOME@/.config/quickshell/angelos/scripts/login-devices.py"
-    spawn-at-startup "systemctl" "--user" "start" "niri-game-mode.service"
-    spawn-sh-at-startup "test ! -x ~/.local/bin/voxtype || systemctl --user start voxtype-indicator.service"
