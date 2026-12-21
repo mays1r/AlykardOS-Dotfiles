@@ -80,6 +80,13 @@ def devices(settings):
             break
 
 
+def graphics(cpu, drm):
+    vendors = {p.read_text().strip() for p in drm.glob("card[0-9]*/device/vendor")}
+    if "0x10de" in vendors:
+        return "NVIDIA"
+    return "Intel UHD" if "i3-1215U" in cpu and vendors == {"0x8086"} else "Auto"
+
+
 if __name__ == "__main__":
     action = sys.argv[1]
     if action == "save":
@@ -99,6 +106,7 @@ if __name__ == "__main__":
     elif action == "read":
         data = read()
         data["reduced"] = reduced(data)
-        data["gpu"] = "Intel UHD" if "i3-1215U" in Path("/proc/cpuinfo").read_text() and any(
-            p.read_text().strip() == "0x8086" for p in Path("/sys/class/drm").glob("card[0-9]*/device/vendor")) else "Auto"
+        data["gpu"] = os.environ.get("ALUCARD_GPU", "Auto")
         print(json.dumps(data))
+    elif action == "gpu":
+        print(graphics(Path("/proc/cpuinfo").read_text(), Path("/sys/class/drm")))

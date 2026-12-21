@@ -7,7 +7,12 @@ case ${1:-help} in
     boot)
         export ALUCARD_ROOT="$root"
         # Драйвер Qt выбирается автоматически, включая системы с NVIDIA.
-        export QSG_RENDER_LOOP=threaded
+        ALUCARD_GPU=$(python3 "$root/services/session.py" gpu)
+        export ALUCARD_GPU
+        if [[ $ALUCARD_GPU == "Intel UHD" ]]; then
+            export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+            export QSG_RENDER_LOOP="${QSG_RENDER_LOOP:-threaded}"
+        fi
         python3 "$root/services/session.py" login &
         exec qs -p "$shell" ;;
     term) exec kitty --config "$root/.config/kitty/kitty.conf" "$root/bin/alucard" greet ;;

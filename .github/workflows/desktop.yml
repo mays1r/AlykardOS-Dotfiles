@@ -26,6 +26,7 @@ jobs:
           mkdir -p "$XDG_CONFIG_HOME"
           python3 services/session.py save '{"theme":"steel","reduced":true}'
           niri validate -c .config/niri/config.kdl
+          if getcap /usr/bin/sway | grep -q cap_; then setcap -r /usr/bin/sway; fi
           useradd -m desktop
           cp -a . /home/desktop/src
           chown -R desktop:desktop /home/desktop/src

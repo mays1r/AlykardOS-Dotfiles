@@ -43,3 +43,14 @@ for status in ("connected", "connecting", "unavailable"):
 assert not attempts
 assert session.reduced({"reduced": True})
 print("Login policy passed")
+
+from tempfile import TemporaryDirectory
+with TemporaryDirectory() as tmp:
+    drm = Path(tmp)
+    cpu = "Intel Core i3-1215U"
+    for idx, vendor in enumerate(["0x8086", "0x10de"]):
+        path = drm / f"card{idx}/device"
+        path.mkdir(parents=True)
+        (path / "vendor").write_text(vendor)
+        assert session.graphics(cpu, drm) == ["Intel UHD", "NVIDIA"][idx]
+print("GPU selection passed")
